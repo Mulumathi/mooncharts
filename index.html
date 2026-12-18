@@ -36,8 +36,11 @@ nav a[aria-current]{background:var(--tint);color:var(--brand);font-weight:600}
 .band{background:linear-gradient(180deg,var(--tint),var(--bg));color:var(--ink);padding:44px 0 28px}
 .band h1{font-size:clamp(32px,4.4vw,54px);max-width:19ch;letter-spacing:-.03em}
 .band p{color:var(--mut);max-width:60ch;margin:14px 0 0;font-size:18px}
-.band .top{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
-.note{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mut);max-width:46ch}
+.band .top{position:relative;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.moon{width:min(380px,34vw);height:auto;flex:none;margin:-10px 0 -6px}
+@media(max-width:900px){.moon{display:none}}
+.band .top{align-items:center}
+.note{order:3;flex-basis:100%;max-width:none!important;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mut);max-width:46ch}
 .idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
 .idx button{all:unset;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:2px;box-sizing:border-box;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
 @media(hover:hover){.idx button:hover{transform:translateY(-2px);border-color:var(--brand)}}
@@ -106,7 +109,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 </head>
 <body>
 <header><div class="w">
-  <a class="logo" href="#overview"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--brand)"/><path d="M17.5 6.5a7.5 7.5 0 1 0 4 13.6A6.2 6.2 0 0 1 17.5 6.5Z" fill="#fff"/></svg>Mooncharts</a>
+  <a class="logo" href="#overview"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="var(--brand)"/><circle cx="15" cy="15" r="8.5" fill="#fff"/><circle cx="12" cy="12.5" r="2" fill="#c9d8fb"/><circle cx="18.5" cy="17" r="2.6" fill="#c9d8fb"/><circle cx="13" cy="19" r="1.2" fill="#c9d8fb"/></svg>Mooncharts</a>
   <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#options">Options</a><a href="#futures">Futures</a><a href="#screeners">Screeners</a><a href="#levels">Levels</a><a href="#learn">Learn</a></nav>
   <div class="feed" id="feed"><i></i><span>Loading feed</span></div>
 </div></header>
@@ -115,6 +118,15 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
   <div class="top">
     <div><h1>Options, futures and stock screeners for the Indian market</h1>
     <p>Open-interest positioning, futures build-up, breakouts and key levels for Nifty, Bank Nifty, Sensex and every F&amp;O stock.</p></div>
+    <svg class="moon" viewBox="0 0 420 320" role="img" aria-label="Full moon with a rising chart line">
+      <defs><radialGradient id="mg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3ebff"/><stop offset="1" stop-color="#b9cbfa"/></radialGradient>
+      <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#1d4ed8" stop-opacity=".16"/><stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="230" cy="160" r="158" fill="url(#gl)"/>
+      <circle cx="230" cy="160" r="118" fill="url(#mg)" stroke="#a9bef7" stroke-width="1.5"/>
+      <g fill="#a9bef7" opacity=".55"><circle cx="188" cy="118" r="20"/><circle cx="272" cy="196" r="27"/><circle cx="262" cy="104" r="11"/><circle cx="196" cy="214" r="13"/><circle cx="302" cy="142" r="8"/><circle cx="226" cy="162" r="7"/></g>
+      <path d="M14 268 L86 232 L132 250 L196 188 L244 206 L318 122 L352 138 L404 70" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="404" cy="70" r="9" fill="#1d4ed8" stroke="#fff" stroke-width="3"/>
+    </svg>
     <div class="note" id="note" hidden></div>
   </div>
   <div class="idx" id="idx" style="margin-top:20px"></div>
