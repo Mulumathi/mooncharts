@@ -244,6 +244,91 @@ window.COURSES = [
 <p>Every indicator is a calculation on price and volume. None of them knows anything the chart does not. Pick two that you understand and ignore the rest.</p>
 <ul class="kp"><li>Indicators summarise the past. They confirm; they do not forecast.</li><li>More indicators do not mean more information.</li></ul>`}
  ]},
+{id:"model", title:"The market maker model", level:"Intermediate", blurb:"A step-by-step guide to one popular way of reading a full price swing: where stops collect, how a fall is built, how it turns, and where a trade fits. Illustrated stage by stage.",
+ ch:[
+ {t:"Liquidity: where the orders are", m:4, h:`
+<p>Every trade needs someone on the other side. A large buyer cannot simply click "buy": there have to be enough sell orders waiting, or the price runs away from them. Places where many orders wait are called <b>liquidity</b>.</p>
+<p>The most predictable orders in any market are stop-losses, because traders put them in the same obvious places.</p>
+<ul><li>Traders who are long place sell stops just <b>below</b> a recent low. That pool is called <b>sell-side liquidity</b>.</li><li>Traders who are short place buy stops just <b>above</b> a recent high. That is <b>buy-side liquidity</b>.</li><li>Breakout traders add to both pools with entry orders at the same prices.</li></ul>
+<figure data-fig="liq"></figure>
+<p>When price pushes a little beyond an obvious high or low, those stops fire, a burst of volume trades, and price often snaps back. This is a <b>liquidity sweep</b>, also called a stop hunt. It does not need a villain. It happens because that is where the orders were.</p>
+<div class="rule"><b>Rule 1</b><p>Before any trade, mark the obvious highs and lows on the chart. Ask where your own stop would go, and assume everyone else's is there too.</p></div>
+<p>The market maker model, taught widely by the trading educator known as ICT, is a way of describing a whole swing as a trip from one pool of liquidity to another. The next chapters walk through it one stage at a time.</p>
+<ul class="kp"><li>Stops cluster above highs and below lows.</li><li>A sweep is a brief move through such a level that fails to continue.</li></ul>`},
+ {t:"The buy model in six stages", m:5, h:`
+<p>The buy model describes a fall that is built in steps, a turn at a level that mattered beforehand, and a climb back to where it started. Read the chart from left to right.</p>
+<figure data-fig="mm"></figure>
+<ol class="stg">
+<li><b>Original consolidation.</b> Price moves sideways in a range. Buy stops build up above its highs. The whole model ends by coming back for them.</li>
+<li><b>Redistribution.</b> Price steps down and pauses, steps down and pauses. Each pause leaves a lower high with fresh stops above it.</li>
+<li><b>The reversal.</b> The final low is made inside a support zone from a higher timeframe, usually just after sweeping an obvious low. Price leaves quickly.</li>
+<li><b>Low-risk buy.</b> The first pullback after the turn is confirmed. Risk is smallest here because the stop sits just under the reversal low.</li>
+<li><b>Re-accumulation.</b> Price climbs in steps, pausing near the same levels where it paused on the way down.</li>
+<li><b>The return.</b> Price is back at the original range and trades through the stops above it. The model is complete.</li>
+</ol>
+<p>The left half, stages 1 to 3, is called the <b>sell side of the curve</b>. The right half, stages 4 to 6, is the <b>buy side of the curve</b>. The practical point of the model is simple: do nothing on the left, look for the turn, and trade the right.</p>
+<ul class="kp"><li>The left side builds the targets that the right side later reaches.</li><li>The same shape appears on a 5-minute chart and a daily chart. Pick one timeframe to trade and one higher timeframe for the level.</li></ul>`},
+ {t:"The left side: how the fall is built", m:4, h:`
+<p>It begins with a range. Both sides get comfortable and stops pile up above the highs and below the lows. Mark the highs: that is the model's final target.</p>
+<p>Then price leaves the range downward in a staircase: drop, pause, drop, pause. Each pause is a small rally that fails below the previous one.</p>
+<figure data-fig="mmleft"></figure>
+<p>Every pause traps somebody. Traders who bought the dip are stopped out on the next leg. Traders who sold short during the pause put their stops just above it. Those stops stay there, and you will need them later: they are the stepping stones for the way back up.</p>
+<p>This is where most money is lost with this model. Each bounce looks like the bottom and feels cheap. People buy the second step, then the third.</p>
+<div class="rule"><b>Rule 2</b><p>While each bounce makes a lower high, the structure is still pointing down. Do not buy on the left side.</p></div>
+<h4>What to do instead</h4>
+<ul><li>Mark each lower high as it forms. Number them.</li><li>Look left on the daily or hourly chart for the next support zone below. That is where a turn is most likely to be worth watching.</li><li>Wait. The left side can have two steps or five.</li></ul>
+<ul class="kp"><li>Lower highs are the evidence that sellers are still in control.</li><li>The stops above each lower high become the targets on the right side.</li></ul>`},
+ {t:"The turn: how to recognise it", m:5, h:`
+<p>A turn is only worth trading if it happens somewhere that mattered before price arrived. Three things should line up.</p>
+<figure data-fig="mmturn"></figure>
+<h4>a. A higher-timeframe level</h4>
+<p>Before the fall reaches it, you should already have a zone marked from the daily or hourly chart: an old low, the origin of a previous strong rally, or an unfilled gap. A reversal in the middle of nowhere is only a bounce.</p>
+<h4>b. A sweep of an obvious low</h4>
+<p>Price dips under a low that everyone can see, triggers the sell stops, and fails to continue. The large wick or fast rejection shows that the selling was absorbed.</p>
+<h4>c. A change in structure</h4>
+<p>Price then closes above the high of the last down-move. Until that close, the staircase of lower highs is intact and nothing has changed. This close is often called a change in the state of delivery.</p>
+<p>A fourth, optional clue: two closely related markets disagree. If Nifty makes a new low and Bank Nifty refuses to, or the reverse, the selling is not broad. Traders call this a divergence between correlated markets.</p>
+<div class="rule"><b>Rule 3</b><p>No level, no trade. A sharp bounce without a higher-timeframe level, a sweep and a close above the last lower high is not a reversal yet.</p></div>
+<ul class="kp"><li>Level first, then sweep, then the close that breaks structure.</li><li>You will miss the exact low. That is the price of confirmation.</li></ul>`},
+ {t:"The right side: entry, stop and targets", m:5, h:`
+<p>Once the turn is confirmed, the model gives a plan with every number defined before entry.</p>
+<figure data-fig="mmright"></figure>
+<h4>Entry</h4>
+<p>Do not chase the first rally. Wait for the first pullback after the structure break and buy as it holds above the reversal low. This is the low-risk buy: the idea is wrong only if the low breaks, and that low is close.</p>
+<h4>Stop</h4>
+<p>Just below the reversal low. If price trades there, the turn has failed and there is nothing to argue about.</p>
+<h4>Targets</h4>
+<p>Each lower high from the left side, in reverse order, then the original range high. Those are the places where buy stops are resting, so they are where the rally is most likely to pause.</p>
+<div class="ex"><b>Example in points</b><p>Reversal low 25,200. Entry on the pullback at 25,290, stop at 25,180: risk 110 points. First target, the nearest lower high, 25,480: reward 190 points, or 1.7R. Final target, the original range high, 25,900: 610 points, or 5.5R. Taking part of the position off at the first target and moving the stop to entry removes the risk from the rest.</p></div>
+<h4>On the way up</h4>
+<p>Expect the climb to pause near the levels where the fall paused. These re-accumulations are a second chance to enter, with the stop under the pause.</p>
+<div class="rule"><b>Rule 4</b><p>Size the trade from the distance to the stop, not from how confident the pattern looks. Use the position-size calculator in the Risk course.</p></div>
+<ul class="kp"><li>Entry on the first pullback, stop under the reversal low, targets at the old lower highs.</li><li>If the first target gives less than about 1.5 times the risk, skip the trade.</li></ul>`},
+ {t:"The sell model", m:3, h:`
+<p>Turn everything upside down and you have the sell model. It starts with a range, climbs in steps, turns at a resistance zone from a higher timeframe, and falls back through the range.</p>
+<figure data-fig="mmsell"></figure>
+<ol class="stg">
+<li><b>Original consolidation.</b> Sell stops build below the range lows.</li>
+<li><b>Re-accumulation.</b> Price steps up, leaving higher lows with stops beneath each one.</li>
+<li><b>The reversal.</b> The final high is made inside a higher-timeframe resistance zone, usually after sweeping an obvious high.</li>
+<li><b>Low-risk sell.</b> The first bounce after price closes below the last higher low.</li>
+<li><b>Redistribution.</b> Price falls in steps, pausing near the earlier pauses.</li>
+<li><b>The return.</b> Price trades through the stops below the original range.</li>
+</ol>
+<p>The rules are the same with the directions reversed: do not sell short on the left side while higher lows are forming, wait for the level, the sweep and the close below structure, then use the first bounce.</p>
+<p>For someone who does not trade futures, the sell model is still useful as a warning: it describes what a top looks like while you are holding shares, and when buying the dip is likely to fail.</p>
+<ul class="kp"><li>Buy model: fall, turn at support, return upward. Sell model: rise, turn at resistance, return downward.</li><li>Decide which one you are in from the higher timeframe, not the chart you trade on.</li></ul>`},
+ {t:"Using it honestly", m:4, h:`
+<p>The model is a way of organising what you see. It is not a law, and you should know its limits before risking money on it.</p>
+<h4>What is solid</h4>
+<ul><li>Stops do cluster at obvious highs and lows, and sweeps of those levels are common.</li><li>Defining entry, stop and targets before the trade, with the stop close to the entry, is sound practice under any method.</li><li>Waiting for a higher-timeframe level filters out many poor trades.</li></ul>
+<h4>What is not proven</h4>
+<ul><li>The story that large players deliberately engineer each stage is an interpretation. The same shapes can arise from ordinary order flow.</li><li>There is little independent, published testing of these rules. Most evidence is hand-picked charts, where the model is always clearest after the fact.</li><li>In real time the stages are ambiguous. A "reversal" often becomes one more pause on the left side.</li></ul>
+<h4>How to test it yourself</h4>
+<ol><li>Pick one market and one timeframe pair, for example Nifty on 15-minute with the daily chart for levels.</li><li>Write the rules down exactly: what counts as a level, a sweep and a structure break.</li><li>Go back through three months of charts bar by bar and record every setup, including the ones that failed.</li><li>Work out the win rate and the average win and loss in R. The Risk course shows how to turn those into expectancy.</li><li>Only trade it live, with small size, if the recorded result is positive after costs.</li></ol>
+<div class="rule"><b>Rule 5</b><p>A setup you have not counted is a story. Count fifty of them before you believe it.</p></div>
+<ul class="kp"><li>Use the model to plan trades, not to predict with certainty.</li><li>Your own records are the only evidence that matters for your trading.</li></ul>`}
+ ]},
 {id:"risk", title:"Risk and discipline", level:"Essential", blurb:"The part that decides whether you are still trading in a year. Position size, stops, expectancy and leverage, with a calculator.",
  ch:[
  {t:"Position size", m:4, h:`
