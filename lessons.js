@@ -329,7 +329,7 @@ window.COURSES = [
 <div class="rule"><b>Rule 5</b><p>A setup you have not counted is a story. Count fifty of them before you believe it.</p></div>
 <ul class="kp"><li>Use the model to plan trades, not to predict with certainty.</li><li>Your own records are the only evidence that matters for your trading.</li></ul>`}
  ]},
-{id:"entry", title:"Entry models, tested on NSE", level:"Advanced", blurb:"Two popular entry models from liquidity trading, explained on real Nifty and Bank Nifty charts and tested on NSE data, with the trades that failed shown next to the ones that worked.",
+{id:"entry", title:"Entry models, tested on NSE", level:"Advanced", blurb:"Two popular entry models from liquidity trading, explained on real Nifty and Bank Nifty charts and tested on five years of NSE data. Neither works as a mechanical rule. Here is the evidence, and what the models are still good for.",
  ch:[
  {t:"What an entry model is", m:5, h:`
 <p>An entry model is a written recipe for one kind of trade. It says what has to happen on the chart before you act, where you get in, where you admit you are wrong, and where you take profit. If two traders follow the same model on the same chart, they should take the same trade.</p>
@@ -347,7 +347,7 @@ window.COURSES = [
 <h4>Rules shared by both models</h4>
 <ul><li><b>Know the target before you enter.</b> No clear level to aim for, no trade.</li><li><b>Reward at least 1.5 times the risk</b> at entry, measured to the first target.</li><li><b>Do not put your stop where other people's stops are.</b> If there is an untouched obvious low just beyond your stop, price is likely to visit it.</li><li><b>Cancel an unfilled order once the target is reached.</b> The move has happened without you.</li><li><b>After two losses in a row in one direction, stop for the day.</b> The market may be trending against the model.</li></ul>
 <h4>Why we test on NSE</h4>
-<p>Most material on these models is written for crypto and forex, which trade around the clock. NSE does not. Every morning at 9:15 the index can jump straight over yesterday's levels, and on expiry days option positions pull prices around. A model that works on Bitcoin's 5-minute chart has to earn its place here. So each model below comes with its results on real Nifty and Bank Nifty candles, losses included.</p>
+<p>Most material on these models is written for crypto and forex, which trade around the clock. NSE does not. Every morning at 9:15 the index can jump straight over yesterday's levels, and on expiry days option positions pull prices around. So each model below comes with its results on five years of real Nifty and Bank Nifty candles. Neither model passed. We show the evidence rather than hide it, because a course that only shows winners is part of the reason most traders lose.</p>
 <ul class="kp"><li>A model is a recipe precise enough that two people would take the same trade.</li><li>Measure results in R so different trades can be compared.</li><li>Ideas from 24-hour markets have to be re-tested on NSE, where the open often gaps past the levels.</li></ul>`},
  {t:"Model 1: sweep, structure break, gap entry", m:7, h:`
 <p>The first model is the more selective of the two. It waits for three things in order: an obvious high or low is swept; price then turns hard enough to break the most recent swing in the other direction; and that turn leaves a gap in the candles, which becomes the entry.</p>
@@ -358,20 +358,23 @@ window.COURSES = [
 <p>Fig. 1 shows every stage. Bank Nifty gapped down on 7 October, straight through the swing low at 54,950 and the stops under it. Within an hour it had closed above 55,201, breaking the structure, and the fast move up left a large gap. Price drifted back into the gap and filled the buy order at 13:00. The idea was right, but the target, the next untouched high at 55,763, was too far for one session, and the trade was closed at the end of the day for +0.25R.</p>
 <figure data-real="m1miss"></figure>
 <p>Fig. 2 is the other common outcome. The read was correct: sweep of the high, break of structure, a gap left behind. But the gap was small and price never came back to it. It fell straight to the target, so the order was cancelled. On a chart afterwards this looks like a perfect setup. In real trading it was no trade at all.</p>
-<h4>Results on NSE</h4>
+<h4>Results on NSE: five years</h4>
+<p>We tested the rules above on every 15-minute candle from January 2022 to December 2026: 1,230 sessions for each index. We also tested two changes, written down before the test was run: a fixed target of 2R with unfilled orders cancelled after two hours, and the same rules on 5-minute candles.</p>
 <div class="tblw"><table><thead><tr><th></th><th>Nifty</th><th>Bank Nifty</th></tr></thead><tbody>
-<tr><td>Setups that met every rule</td><td>7</td><td>9</td></tr>
-<tr><td>Orders filled</td><td>4</td><td>3</td></tr>
-<tr><td>Missed (target reached first)</td><td>2</td><td>2</td></tr>
-<tr><td>Not filled by the close</td><td>1</td><td>4</td></tr>
-<tr><td>Total result of filled trades</td><td>−0.2R</td><td>−0.3R</td></tr></tbody></table></div>
-<p class="sm mut">Real 15-minute candles, 21 September to 17 December 2026.</p>
-<p>Sixteen setups in 122 index sessions, and only seven fills. Every filled trade ended at the close rather than at the stop or the target. There are simply too few trades to judge the model either way, but the numbers do show its practical problems on NSE:</p>
-<ul><li><b>It is rare</b> once every rule is applied strictly. Charts posted online are chosen from many weeks of watching.</li><li><b>The gap often does not get revisited.</b> When the turn is strong, price leaves the entry behind. Traders who chase instead of waiting give up the tight stop that made the model attractive.</li><li><b>Targets are often too far for one session,</b> because untouched swings can sit several days away. Intraday traders need a nearer first target or a plan to carry the position.</li><li><b>The sweep often happens in the opening gap,</b> as in Fig. 1, so the "obvious low" is passed while the market is closed.</li></ul>
-<div class="rule"><b>Our verdict</b><p>Not enough evidence yet. The ideas behind it are sound and it teaches you to read a turn well, but on 15-minute NSE charts it produces too few trades to rely on. We will test it on 5-minute charts and longer history next. The next model, which needs less judgement, did better.</p></div>
-<ul class="kp"><li>Three steps in order: sweep, a close beyond the last swing, a gap to enter in.</li><li>Wait for price to return to the gap; do not chase.</li><li>Expect many correct reads with no fill. That is the model working as designed.</li></ul>`},
+<tr><td>Setups that met every rule (15-min)</td><td>138</td><td>147</td></tr>
+<tr><td>Orders filled</td><td>53</td><td>63</td></tr>
+<tr><td>Missed: target reached before the fill</td><td>30</td><td>30</td></tr>
+<tr><td><b>Result, 15-min, as described</b></td><td><b>−5.7R</b></td><td><b>−0.2R</b></td></tr>
+<tr><td>Result, 15-min, 2R target</td><td>−5.6R (28 trades)</td><td>−1.3R (37 trades)</td></tr>
+<tr><td>Result, 5-min, 2R target</td><td>−45.7R (259 trades)</td><td>−11.9R (229 trades)</td></tr></tbody></table></div>
+<p class="sm mut">1,230 sessions per index, 3 January 2022 to 17 December 2026. After costs of 2 Nifty points and 6 Bank Nifty points per round trip. Stop and target touched in the same candle are counted as a loss.</p>
+<p>Every version loses money after costs, on both indices, and in both halves of the data (2022–2024 and 2025–2026). The 5-minute version, which produces the most trades, loses the most: smaller stops make costs a bigger share of each trade.</p>
+<p>The numbers also show why the model looks better on posted charts than in practice:</p>
+<ul><li><b>Most setups never become trades.</b> Of 138 Nifty setups, only 53 filled. In 30 more, price went to the target without coming back to the entry. Those are the "perfect" charts people post.</li><li><b>The trades that do fill are the weaker ones.</b> When the turn is strong, price does not come back to the gap. When it does come back, the turn was often not strong.</li><li><b>Targets are too far for one session.</b> Only 3 of the 116 filled trades across both indices reached the untouched swing target the same day.</li></ul>
+<div class="rule"><b>Our verdict</b><p>Followed mechanically, this model does not make money on Nifty or Bank Nifty, on 15-minute or 5-minute charts. Its parts are still useful for reading price, which the last chapter covers. Treat anyone who shows only winning examples of it with care.</p></div>
+<ul class="kp"><li>Three steps in order: sweep, a close beyond the last swing, a gap to enter in.</li><li>Over five years it lost after costs on both indices and on both timeframes tested.</li><li>Most "perfect" setups never fill; the ones that fill are the weaker ones.</li></ul>`},
  {t:"Model 2: the previous-day range deviation", m:7, h:`
-<p>This model is simpler than the first and, in our test, the better of the two. The idea: yesterday's high and low are the most watched levels on the chart. When price pushes beyond one of them and then cannot stay there, the push has probably used up the orders beyond the level, and the other side of yesterday's range becomes the target.</p>
+<p>This model is simpler than the first and needs no judgement at all, which makes it easy to test. The idea: yesterday's high and low are the most watched levels on the chart. When price pushes beyond one of them and then cannot stay there, the push has probably used up the orders beyond the level, and the other side of yesterday's range becomes the target.</p>
 <h4>The rules, exactly as tested</h4>
 <ol><li><b>Range:</b> the previous session's high and low.</li><li><b>Deviation:</b> today, price trades beyond one end of that range.</li><li><b>Reclaim:</b> a 15-minute candle <i>closes</i> back inside the range within 90 minutes of the first break. If price stays outside longer, treat it as a breakout and leave it alone.</li><li><b>Entry:</b> at the close of the candle that came back inside.</li><li><b>Stop:</b> just beyond the most extreme price reached outside the range.</li><li><b>Target:</b> the other end of the previous day's range.</li><li><b>Time exit:</b> if neither stop nor target is hit, close at the last candle of the day. One trade per day.</li></ol>
 <figure data-real="m2short"></figure>
@@ -383,39 +386,46 @@ window.COURSES = [
 <h4>When it fails</h4>
 <figure data-real="m2fail"></figure>
 <p>Fig. 6 is the trade every user of this model will meet. On 30 October Nifty opened above the previous day's high and the 09:30 candle closed back inside, but only by a fraction of a point. The short was stopped within fifteen minutes. This was not a failed rally; it was the first day of a run of about 2,000 points in a week.</p>
-<p>Two lessons. First, a model that sells into new highs will lose on the days a strong trend starts, and those days come without warning. Second, a reclaim by a hair is weak evidence. Requiring the close to be clearly inside the range (say a fifth of the way in) is a sensible refinement, but we have not tested it yet, so treat it as an idea rather than a rule.</p>
-<h4>Results on NSE</h4>
+<p>A model that sells into new highs will lose on the days a strong trend starts, and those days come without warning. A reclaim by a hair also looks like weak evidence, so we tested a stricter version that needs the close to be well inside the range. It did not help (see the table below).</p>
+<h4>Results on NSE: five years</h4>
+<p>Our first test covered three months and looked good: about +10R on each index. Three months is too short, so we fetched every 15-minute candle since January 2022 and ran the same rules, unchanged. We also tested one change fixed in advance: requiring the close back inside to be at least a fifth of the way into the range.</p>
 <div class="tblw"><table><thead><tr><th></th><th>Nifty</th><th>Bank Nifty</th></tr></thead><tbody>
-<tr><td>Trades</td><td>31</td><td>28</td></tr>
-<tr><td>Winning trades</td><td>15 (48%)</td><td>16 (57%)</td></tr>
-<tr><td>Full target reached</td><td>7</td><td>4</td></tr>
-<tr><td>Stopped out</td><td>12</td><td>11</td></tr>
-<tr><td>Closed at end of day</td><td>12</td><td>13</td></tr>
-<tr><td>Total result</td><td>+10.7R</td><td>+12.7R</td></tr>
-<tr><td>After allowing for costs*</td><td>about +9.6R</td><td>about +11.7R</td></tr>
-<tr><td>Short trades</td><td>19 trades, +12.8R</td><td>17 trades, +11.5R</td></tr>
-<tr><td>Long trades</td><td>12 trades, −2.1R</td><td>11 trades, +1.2R</td></tr>
-<tr><td>Longest losing run</td><td>3</td><td>3</td></tr></tbody></table></div>
-<p class="sm mut">Real 15-minute candles, 21 September to 17 December 2026 (61 sessions for each index). *Costs assumed at 2 Nifty points and 6 Bank Nifty points per round trip. Stop and target touched in the same candle are counted as a loss.</p>
-<p>Read this table carefully before getting excited.</p>
-<ul><li><b>The sample is small.</b> About 30 trades per index, from one three-month stretch. A handful of big winners (7.6R, 5.3R) make up much of the total.</li><li><b>Almost all of the profit came from shorts.</b> That held even though the period included a sharp rally in early November. It may say something about how Indian markets open, or it may be chance. More data will tell.</li><li><b>Most deviations happened in the very first candle.</b> 21 of Nifty's 31 trades started with the 9:15 candle trading beyond yesterday's range. On NSE this model is largely a trade on the opening gap failing.</li><li><b>Many trades ended at the close, not the target.</b> Holding to 3:15 rather than exiting at a fixed multiple was part of the result.</li></ul>
-<div class="rule"><b>Our verdict</b><p>Promising, not proven. The rules are simple enough to follow without judgement, and the first test is positive on both indices. We will re-run it as more history comes in and publish the update here, whatever it shows.</p></div>
-<ul class="kp"><li>Range = yesterday's high and low. Trade only the failure to stay outside, never the push itself.</li><li>Entry on the close back inside, stop beyond the extreme, target the far side.</li><li>On NSE the setup usually forms in the first 15 to 30 minutes.</li><li>It will lose on the first day of a strong trend. Size every trade so that three losses in a row are comfortable.</li></ul>`},
- {t:"Does it work on NSE? The wider test", m:5, h:`
-<p>The two intraday tests cover three months (21 September to 17 December 2026, 61 sessions per index). To see the bigger picture, we also tested the core idea, a swept level that is reclaimed, on <b>five years of daily candles</b>: 1,240 sessions from December 2021 to December 2026, on Nifty, Bank Nifty and 210 F&amp;O stocks.</p>
-<p>The daily version of the idea: today trades below yesterday's low but closes back above it. If the sweep marks the end of the selling, the next few days should do better than an ordinary day.</p>
-<div class="tblw"><table><thead><tr><th></th><th>Times it happened</th><th>Average next 5 days</th><th>Any day, next 5 days</th></tr></thead><tbody>
-<tr><td><b>Nifty</b></td><td>260 (about 52 a year)</td><td>+0.19%</td><td>+0.19%</td></tr>
-<tr><td><b>Bank Nifty</b></td><td>285</td><td>+0.38%</td><td>+0.27%</td></tr>
-<tr><td><b>210 F&amp;O stocks combined</b></td><td>56,547</td><td>+0.40%</td><td>+0.45%</td></tr></tbody></table></div>
-<p>On daily charts the swept and reclaimed low gives <b>no measurable edge</b>. Nifty after such a day did exactly what Nifty does on any day. Bank Nifty did slightly better, but by an amount that is well within chance. Across the F&amp;O stocks, the days after a reclaimed sweep were slightly <i>worse</i> than average. The sell-side version (a swept and rejected high) was followed by rises as often as on any other day.</p>
-<p>Two more numbers from the daily test are useful on their own:</p>
-<ul><li><b>The low usually does not hold.</b> After a swept and reclaimed low, Nifty traded below that day's low again within five sessions 62% of the time. A stop placed just under the sweep low on a daily chart is usually hit.</li><li><b>NSE gaps past its levels often.</b> Nifty opened above the previous day's high on 27% of days and below the previous day's low on 16%. On those days the sweep has happened before anyone can trade it.</li></ul>
-<h4>What this means</h4>
-<p>Put the daily and intraday results together and a consistent picture appears. The liquidity idea is not a signal you can mechanically follow on daily charts. Whatever edge exists seems to live <i>inside the day</i>, in the first hour or two after the open, when a failed gap beyond yesterday's range is resolved. That is why model 2 needs its tight time limit, and why its stop is so small.</p>
-<p>It also explains why so much material on these models looks better than it is: a chart chosen after the fact always shows a clean sweep and a clean reversal. Counting every case, including the ones that kept going, is what turns a pattern into evidence.</p>
-<div class="rule"><b>How these tests are run</b><p>Every result is measured from the close of the signal candle, so nothing uses information that was not available at the time. Rules are fixed before the test and applied to every case, with no hand-picking. We publish the losing trades with the winners and will update these pages as more data comes in.</p></div>
-<ul class="kp"><li>On five years of daily data, a swept and reclaimed low gives no edge on Nifty, Bank Nifty or F&amp;O stocks.</li><li>The intraday previous-day range model (model 2) is the one that showed promise, mostly on failed gaps at the open.</li><li>Treat any model, including these, as unproven until it has been counted over many cases.</li></ul>`}
+<tr><td>Trades</td><td>557</td><td>637</td></tr>
+<tr><td>Winning trades</td><td>41%</td><td>42%</td></tr>
+<tr><td>Result before costs</td><td>+19.5R</td><td>+38.6R</td></tr>
+<tr><td><b>Result after costs</b></td><td><b>−7.0R</b></td><td><b>+6.7R</b></td></tr>
+<tr><td>Average per trade after costs</td><td>−0.01R</td><td>+0.01R</td></tr>
+<tr><td>2022–2024</td><td>+17.6R</td><td>+20.3R</td></tr>
+<tr><td>2025–2026</td><td>−24.7R</td><td>−13.7R</td></tr>
+<tr><td>Worst drop from a peak</td><td>−50.4R</td><td>−37.7R</td></tr>
+<tr><td>Deeper-reclaim version</td><td>−4.4R (337 trades)</td><td>−35.7R (397 trades)</td></tr></tbody></table></div>
+<p class="sm mut">1,230 sessions per index, 3 January 2022 to 17 December 2026. Costs of 2 Nifty points and 6 Bank Nifty points per round trip. Stop and target touched in the same candle are counted as a loss.</p>
+<h4>Year by year, after costs</h4>
+<div class="tblw"><table><thead><tr><th></th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody>
+<tr><td><b>Nifty</b></td><td>+25.9R</td><td>−35.4R</td><td>+27.1R</td><td>−16.8R</td><td>−7.8R</td></tr>
+<tr><td><b>Bank Nifty</b></td><td>−1.0R</td><td>−1.9R</td><td>+23.2R</td><td>−26.9R</td><td>+13.2R</td></tr></tbody></table></div>
+<p>Over 1,194 trades the model makes almost exactly nothing after costs: about one-hundredth of R per trade, sometimes up and sometimes down. The swings from year to year (+27R, then −35R) are what chance alone produces with this many trades. Before costs there is a small positive result, but the cost of trading takes all of it.</p>
+<p>Note what happened to our first test. The three months we started with, September to December 2026, came out at +9.6R on Nifty. The whole of 2026 came out at −7.8R. A short sample showed a lucky stretch. This is the most common way traders and courses fool themselves, and we nearly did too.</p>
+<div class="rule"><b>Our verdict</b><p>No edge. Taken mechanically, the previous-day range deviation breaks even before costs and loses slightly after them, on both indices, over five years. The examples above are real trades, but they were picked to show the rules. The table is what following the rules every day would have produced.</p></div>
+<ul class="kp"><li>Range = yesterday's high and low; the trade is the failure to stay outside.</li><li>Three months of results looked strong. Five years showed no edge after costs.</li><li>It loses on the first day of a strong trend, and nothing in the rules warns you which day that is.</li></ul>`},
+ {t:"What the tests tell us", m:6, h:`
+<p>Here is everything we tested in this course, with the rules fixed before each test and every case counted.</p>
+<div class="tblw"><table><thead><tr><th>Test</th><th>Data</th><th>Nifty</th><th>Bank Nifty</th></tr></thead><tbody>
+<tr><td>Model 1, 15-min</td><td>5 years intraday</td><td>−5.7R</td><td>−0.2R</td></tr>
+<tr><td>Model 1, 5-min, 2R target</td><td>5 years intraday</td><td>−45.7R</td><td>−11.9R</td></tr>
+<tr><td>Model 2, 15-min</td><td>5 years intraday</td><td>−7.0R</td><td>+6.7R</td></tr>
+<tr><td>Swept and reclaimed daily low, next 5 days</td><td>5 years daily</td><td>+0.19% (any day +0.19%)</td><td>+0.38% (any day +0.27%)</td></tr></tbody></table></div>
+<p class="sm mut">Intraday results are after costs, over 1,230 sessions per index from January 2022 to December 2026. The daily test also covered 210 F&amp;O stocks: +0.40% after a reclaimed sweep against +0.45% on any day.</p>
+<p>The answer is the same in every test: <b>a sweep of an obvious high or low followed by a reversal is not, by itself, a profitable signal on NSE.</b> Not on daily, 15-minute or 5-minute charts, and not on Nifty, Bank Nifty or F&amp;O stocks.</p>
+<h4>Why the charts online look so convincing</h4>
+<ul><li><b>They are chosen afterwards.</b> Our own examples in this course are real trades and look clean, yet the same rules over five years made nothing.</li><li><b>Missed trades are shown as wins.</b> In Model 1 the cleanest setups are the ones where price never came back to the entry. On a chart they look like winners; in an account they are nothing.</li><li><b>Samples are short.</b> Our own three-month test showed about +10R. Five years showed nothing. Most published results we have seen cover a few weeks.</li><li><b>Costs are left out.</b> Model 2 was positive before costs and not after. Two points per Nifty trade sounds trivial; over 557 trades it decided the result.</li></ul>
+<h4>What the ideas are still good for</h4>
+<p>None of this means liquidity is a myth. Stops do collect at obvious highs and lows, and price does run through them: after a swept and reclaimed daily low, Nifty traded below that low again within five days 62% of the time. What the tests show is narrower. <i>Knowing where the stops are does not tell you which way price goes next.</i></p>
+<ul><li><b>Keep your own stop away from obvious levels.</b> A stop just under yesterday's low or a clean swing low sits where everyone else's does. This is the most practical lesson in the course.</li><li><b>Do not treat a move beyond yesterday's range at the open as an entry.</b> Nifty opened above the previous day's high on 27% of days and below the low on 16%. Some of those moves reverse and some run; the test shows no reliable way to tell in advance.</li><li><b>Use structure to describe, not to predict.</b> "Price swept the low and broke structure" is a useful description of what happened. On its own it is not a reason to trade.</li></ul>
+<h4>What we will test next</h4>
+<p>A pattern with no edge on its own might have one in the right conditions: with the trend, on expiry days, when open interest is building, or when volatility is low. We will test these one at a time with the same method: rules written down first, five years of data, results after costs, an early and a late period checked separately, and the outcome published whatever it is.</p>
+<div class="rule"><b>How these tests are run</b><p>Rules are fixed before each test and applied to every case with no hand-picking. Every result is measured from the close of the signal candle, so nothing uses information that was not available at the time. Costs are deducted from every trade. Stop and target touched in the same candle count as a loss.</p></div>
+<ul class="kp"><li>Over five years, sweep-and-reverse models showed no edge after costs on Nifty and Bank Nifty.</li><li>Hand-picked charts, missed trades shown as wins, short samples and ignored costs explain why they look convincing.</li><li>The useful lesson is defensive: keep your stop away from the obvious levels everyone else uses.</li></ul>`}
  ]},
 {id:"risk", title:"Risk and discipline", level:"Essential", blurb:"The part that decides whether you are still trading in a year. Position size, stops, expectancy and leverage, with a calculator.",
  ch:[
