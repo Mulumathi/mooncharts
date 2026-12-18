@@ -31,17 +31,20 @@ def daily(key):
         time.sleep(0.6)
     return [rows[d] for d in sorted(rows)]
 
-def intraday(key, days=90, mins=15):
-    """Oldest -> newest (time, o, h, l, c) 15-minute candles via the v3 API, a month at a time."""
-    end, rows = datetime.now(fa.IST).date(), {}
-    for m in range(0, days, 28):
-        to, frm = end - timedelta(days=m), end - timedelta(days=min(days, m + 28) - 1)
+def intraday(key, mins=15, start="2022-01-03"):
+    """Oldest -> newest (time, o, h, l, c) intraday candles via the v3 API, ~4 weeks per request, from January 2022."""
+    end, rows, first = datetime.now(fa.IST).date(), {}, datetime.fromisoformat(start).date()
+    to = end
+    while to > first:
+        frm = max(first, to - timedelta(days=27))
         r = fa.requests.get(f"https://api.upstox.com/v3/historical-candle/{quote(key, safe='')}/minutes/{mins}/{to.isoformat()}/{frm.isoformat()}",
                             headers=fa.headers(), timeout=30)
         if r.status_code != 200:
-            print("intraday failed", key, r.status_code, r.text[:150]); continue
-        for c in r.json()["data"]["candles"]:
-            rows[c[0][:16]] = (c[0][:16], c[1], c[2], c[3], c[4])
+            print("intraday failed", key, frm, r.status_code, r.text[:150])
+        else:
+            for c in r.json()["data"]["candles"]:
+                rows[c[0][:16]] = (c[0][:16], c[1], c[2], c[3], c[4])
+        to = frm - timedelta(days=1)
         time.sleep(0.6)
     return [rows[d] for d in sorted(rows)]
 
@@ -182,8 +185,12 @@ def main():
     res = {"built": datetime.now(fa.IST).isoformat(timespec="seconds"), "years": YEARS, "instruments": {}, "groups": {}}
     raw = {}
     for name, key in INDEX_KEYS.items():          # real candles for the Learn chart examples
-        raw[name] = {"d1": daily(key), "m15": intraday(key)}
-        print(name, len(raw[name]["d1"]), "daily,", len(raw[name]["m15"]), "15-min candles")
+        raw[name] = {"d1": daily(key), "m15": intraday(key, 15), "m5": intraday(key, 5)}
+        print(name, len(raw[name]["d1"]), "daily,", len(raw[name]["m15"]), "15-min,", len(raw[name]["m5"]), "5-min candles", raw[name]["m15"][:1])
+    if "--candles-only" in sys.argv:
+        Path("tests.json").write_text(json.dumps(json.loads(fa.requests.get("https://raw.githubusercontent.com/Mulumathi/mooncharts/tests/tests.json", timeout=60).text)))
+        Path("candles.json").write_text(json.dumps(raw, separators=(",", ":")))
+        publish_tests(); return
     Path("candles.json").write_text(json.dumps(raw, separators=(",", ":")))
     for name, key in list(INDEX_KEYS.items()) + [(s, sym[s]) for s in NAMED if s in sym]:
         try:
@@ -203,6 +210,9 @@ def main():
     res["groups"]["fo_stocks"] = {"stocks": len(fo), **pooled(fo)}
     Path("tests.json").write_text(json.dumps(res, indent=1))
     print("wrote tests.json")
+    publish_tests()
+
+def publish_tests():
     if "--no-push" not in sys.argv:
         g = lambda *a, **k: subprocess.run(["git", *a], check=True, capture_output=True, text=True, **k).stdout.strip()
         tree = g("mktree", input="".join(f"100644 blob {g('hash-object', '-w', n)}\t{n}\n" for n in ("tests.json", "candles.json")))

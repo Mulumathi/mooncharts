@@ -24,4 +24,4 @@ jobs:
         run: |
           git config user.name "mooncharts-feed"
           git config user.email "mooncharts-feed@users.noreply.github.com"
-          python -u backtest.py
+          python -u backtest.py --candles-only
