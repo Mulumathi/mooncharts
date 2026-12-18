@@ -16,3 +16,12 @@ Model 1 (sweep, structure break, gap entry)
 - M1-5m: M1-2R rules on 5-min candles (liquidity lookback 3 sessions, BOS within 3 hours, cancel after 2 hours).
 
 Nothing else will be tried. Whatever these show is what gets published.
+
+## Addendum: BTC and ETH (fixed before the crypto data is seen, 19 Dec 2026, 00:27 SGT)
+
+Data: Binance USDT-M perpetual futures, BTCUSDT and ETHUSDT, Jan 2022 to Dec 2026, 15-min and 5-min.
+Crypto trades 24/7, so a "session" is one UTC day (00:00-23:59 UTC). Previous-day range = previous UTC day.
+Time exit = last candle of the UTC day. All bar-count rules are unchanged (reclaim within 90 min,
+structure break within 3 hours, cancel after 2 hours). Liquidity lookback = 3 UTC days.
+Costs: 0.10% of price per round trip (taker fees on both sides plus slippage). Results also shown before costs.
+Same variants, same in-sample (2022-24) / out-of-sample (2025-26) split, same acceptance rule. Nothing else tried.
