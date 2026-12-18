@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mooncharts · Indian market levels</title>
+<meta name="claude:search" content="Mooncharts is a market levels website for Indian indices, F&O stocks and options. It shows pivot points, CPR, support and resistance, open interest walls, PCR, max pain and option Greeks for Nifty, Bank Nifty, Sensex and stocks, with an equity levels table and a learning section. It reads a data.json feed and looks like a clean green and white financial site.">
+<meta name="description" content="Pivot, CPR and open-interest levels for Nifty, Bank Nifty, Sensex and F&O stocks, with option chain analysis, Greeks and plain-language lessons.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d1513);--sf:light-dark(#f3f6f4,#15201d);--ink:light-dark(#10201c,#e9efec);--mut:light-dark(#55635e,#9bb0a8);
+--line:light-dark(#dfe5e2,#26332f);--brand:#00463c;--lime:#e6f5c8;--link:light-dark(#00594c,#8fd9b6);
+--up:light-dark(#0f7a45,#3fb97a);--dn:light-dark(#c0272d,#f0616d);--warn:light-dark(#8a5a00,#e0a93b);--oi:light-dark(#1d4ed8,#6ea8ff);
+--disp:"Inter Tight","Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:var(--link)}:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:1240px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.015em;line-height:1.1;margin:0}
+h2{font-size:26px}h3{font-size:17px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.sm{font-size:13px}
+/* header */
+header{position:sticky;top:0;z-index:9;background:var(--brand);color:#fff}
+header .w{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:8px;font:700 20px var(--disp);color:#fff;text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#d6e6e1;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:6px}
+nav a[aria-current]{background:rgba(255,255,255,.14);color:#fff}
+.feed{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--lime)}
+.feed i{width:8px;height:8px;border-radius:50%;background:#ffb347}.feed.live i{background:#7dffb0}
+/* band */
+.band{background:var(--brand);color:#fff;padding:28px 0 32px}
+.band h1{font-size:clamp(30px,4vw,48px);max-width:18ch}
+.band p{color:#cfe2dc;max-width:62ch;margin:10px 0 0}
+.band .top{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.note{background:rgba(255,255,255,.1);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--lime);max-width:46ch}
+.idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.idx button{all:unset;cursor:pointer;background:#fff;color:#10201c;border-radius:8px;padding:14px 16px;display:grid;gap:2px;box-sizing:border-box}
+.idx button[aria-pressed=true]{box-shadow:0 0 0 3px var(--lime)}
+.idx .n{font-size:13px;color:#55635e;font-weight:600}.idx .p{font:700 22px var(--disp)}
+.idx .c{font-size:13px;font-weight:600}.idx .up{color:#0f7a45}.idx .dn{color:#c0272d}
+.idx .l{font-size:13px;color:#55635e;border-top:1px solid #dfe5e2;margin-top:6px;padding-top:6px}
+/* sections */
+main section.view{padding:36px 0 56px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hd p{margin:4px 0 0;color:var(--mut);max-width:70ch}
+.card{border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--bg)}
+.card h3{margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card h3 small{font:400 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.stats div{padding:14px 16px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:700 22px var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats span{font-size:13px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button,.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true],.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mut);background:var(--sf);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+tr.pv td{background:var(--sf);font-weight:600}
+td.near{box-shadow:inset 0 0 0 2px var(--brand);border-radius:4px}
+tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--sf)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--sf);color:var(--mut)}
+.tag.nar{background:var(--brand);color:#fff}.tag.wide{background:light-dark(#fdeccd,#3a2c0c);color:var(--warn)}
+.read{border-left:4px solid var(--brand);background:var(--sf);padding:12px 14px;border-radius:0 6px 6px 0;margin-top:14px;font-size:15px}
+.lad div{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:10px;padding:5px 8px;font-size:14px;border-radius:4px}
+.lad .d{text-align:right;color:var(--mut)}.lad .spot{background:var(--brand);color:#fff;font-weight:600}.lad .spot .d{color:#fff}
+.lad .nm{color:var(--mut)}.lad .spot .nm{color:#fff}
+svg{display:block;width:100%}svg text{font:12px Inter,sans-serif;fill:var(--mut)}
+.lr{stroke:var(--dn)}.ls{stroke:var(--up)}.lp{stroke:var(--mut)}.lo{stroke:var(--oi);stroke-dasharray:8 4;stroke-width:2}
+.fr{fill:var(--dn)}.fs{fill:var(--up)}.fo{fill:var(--oi)}.fi{fill:var(--ink)}.fb{fill:var(--brand)}
+.mv div{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.mv i{display:block;height:10px;border-radius:3px}.mv .up i{background:var(--up)}.mv .dn i{background:var(--dn)}
+.rng{display:inline-block;width:72px;height:6px;background:var(--line);border-radius:3px;position:relative;vertical-align:middle}
+.rng i{position:absolute;top:-3px;width:4px;height:12px;background:var(--brand);border-radius:2px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+input,select{font:16px Inter,sans-serif;font-variant-numeric:tabular-nums;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
+.learn details{border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.learn summary{cursor:pointer;font:600 17px var(--disp)}
+.learn summary small{display:block;font:400 14px Inter,sans-serif;color:var(--mut);margin-top:2px}
+.learn p,.learn li{font-size:15px;max-width:68ch}.learn code{background:var(--sf);padding:2px 6px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+.learn .path{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.gl{columns:2;column-gap:32px;font-size:15px}.gl dt{font-weight:600}.gl dd{margin:0 0 10px;color:var(--mut);break-inside:avoid}
+footer{background:var(--brand);color:#cfe2dc;font-size:13px;padding:28px 0}
+footer b{color:#fff;font:700 18px var(--disp)}footer p{max-width:90ch;margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:1000px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(3){border-right:0}.stats div:nth-child(-n+3){border-bottom:1px solid var(--line)}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.w{padding-inline:16px}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;border-bottom:1px solid var(--line)}.stats div:nth-child(odd){border-right:1px solid var(--line)}.feed{margin-left:0}.gl{columns:1}nav a{padding:8px 9px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="#overview"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5Z" fill="#e6f5c8"/><path d="M5 16l3.5-3.5 3 2L16 9" stroke="#00463c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Mooncharts</a>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#levels">Index levels</a><a href="#options">Options</a><a href="#equity">Equity</a><a href="#learn">Learn</a></nav>
+  <div class="feed" id="feed"><i></i><span>Loading feed</span></div>
+</div></header>
+
+<div class="band"><div class="w">
+  <div class="top">
+    <div><h1>Support and resistance for Indian indices and F&amp;O stocks</h1>
+    <p>Pivots, CPR, open-interest walls, max pain and Greeks, worked out from each session's high, low and close.</p></div>
+    <div class="note" id="note" hidden></div>
+  </div>
+  <div class="idx" id="idx" style="margin-top:20px"></div>
+</div></div>
+
+<main class="w">
+<section class="view" id="v-overview">
+  <div class="hd"><div><h2>Market overview</h2><p id="ovSub">Where each index sits against its pivot range.</p></div></div>
+  <div class="card scroll" style="padding:0"><table id="ovT"></table></div>
+  <div class="g2">
+    <div class="card"><h3>Top gainers <small>tracked F&amp;O stocks</small></h3><div class="mv" id="gain"></div></div>
+    <div class="card"><h3>Top losers <small>tracked F&amp;O stocks</small></h3><div class="mv" id="lose"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-levels" hidden>
+  <div class="hd"><div><h2 id="lvH">Levels</h2><p>Four pivot methods, the central pivot range and every level sorted around spot.</p></div>
+    <button class="btn" id="copyX">Copy levels as X post</button></div>
+  <div class="chips" id="chipsL"></div>
+  <div class="stats" id="lvStats"></div>
+  <div class="card"><h3>Levels map <small>red resistance · green support · blue dashed OI walls · shaded CPR</small></h3><div id="map"></div></div>
+  <div class="g2">
+    <div class="card"><h3>Pivot levels <small>boxed = nearest to spot</small></h3><div class="scroll"><table id="pvT"></table></div></div>
+    <div class="card"><h3>Central pivot range</h3><table id="cprT"></table><div class="read" id="read"></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>Level ladder <small>distance from spot in points</small></h3><div class="lad" id="lad"></div></div>
+    <details class="card" id="man"><summary>Calculate with your own numbers</summary>
+      <p class="mut sm">For any stock, future or session not in the feed.</p>
+      <div class="fields">
+        <label>Name<input id="mN" placeholder="e.g. TATASTEEL"></label>
+        <label>High<input id="mH" type="number" step="0.05"></label>
+        <label>Low<input id="mL" type="number" step="0.05"></label>
+        <label>Close<input id="mC" type="number" step="0.05"></label>
+        <label>Spot now<input id="mS" type="number" step="0.05"></label>
+      </div>
+      <p><button class="btn pri" id="mGo">Show levels</button></p>
+    </details>
+  </div>
+</section>
+
+<section class="view" id="v-options" hidden>
+  <div class="hd"><div><h2 id="opH">Options</h2><p>Where option writers are positioned, and what the at-the-money options are worth.</p></div></div>
+  <div class="chips" id="chipsO"></div>
+  <div class="stats" id="opStats"></div>
+  <div class="card"><h3>Open interest by strike <small>calls left · puts right · ◆ max pain</small></h3><div id="oi"></div></div>
+  <div class="g2">
+    <div class="card"><h3>Option chain <small id="chSub"></small></h3><div class="scroll" style="max-height:460px"><table id="chT"></table></div></div>
+    <div class="card"><h3>Greeks calculator <small>Black-Scholes, European</small></h3>
+      <div class="fields">
+        <label>Spot<input id="gS" type="number" step="0.05"></label>
+        <label>Strike<input id="gK" type="number"></label>
+        <label>Days to expiry<input id="gT" type="number" step="0.25" min="0.05"></label>
+        <label>IV %<input id="gV" type="number" step="0.1"></label>
+        <label>Rate %<input id="gR" type="number" step="0.05" value="6.5"></label>
+      </div>
+      <table id="grT" style="margin-top:12px"></table>
+      <p class="mut sm">Theta per calendar day. Vega and rho per 1 percentage point.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-equity" hidden>
+  <div class="hd"><div><h2>Equity levels</h2><p>Classic pivots and CPR for tracked F&amp;O stocks. Select a row for the full level sheet.</p></div></div>
+  <div class="fields" style="max-width:520px;margin-bottom:16px">
+    <label>Search<input id="q" placeholder="Symbol or name" autocomplete="off"></label>
+    <label>Sector<select id="sec"></select></label>
+  </div>
+  <div class="card scroll" style="padding:0"><table id="eqT"></table></div>
+  <p class="mut sm" id="eqN"></p>
+</section>
+
+<section class="view learn" id="v-learn" hidden>
+  <div class="hd"><div><h2>Learn the levels</h2><p>Ten short lessons, in the order a new F&amp;O trader needs them. Each one matches a panel on this site.</p></div></div>
+  <div class="g2" style="margin-top:0">
+    <details open><summary>1. Pivot points<small>Yesterday's range, turned into today's map</small></summary>
+      <p>A pivot is the average of the previous session's high, low and close: <code>P = (H + L + C) / 3</code>. Price above it means buyers start the day in control; below it, sellers.</p>
+      <p>Classic levels step out from the pivot: <code>R1 = 2P − L</code>, <code>S1 = 2P − H</code>, <code>R2 = P + (H − L)</code>, <code>S2 = P − (H − L)</code>. Many intraday traders watch them, which is part of why price reacts there.</p></details>
+    <details><summary>2. Central pivot range (CPR)<small>Narrow or wide tells you what kind of day to expect</small></summary>
+      <p><code>BC = (H + L) / 2</code>, <code>TC = 2P − BC</code>. The band between them is the CPR.</p>
+      <ul><li>Narrow CPR: the last session closed near its middle. Trending days are more likely.</li><li>Wide CPR: sideways days are more likely.</li><li>Price above TC is a bullish read, below BC bearish, inside is undecided.</li></ul></details>
+    <details><summary>3. Fibonacci, Camarilla and Woodie<small>Same inputs, different spacing</small></summary>
+      <p>Fibonacci pivots place levels at 38.2%, 61.8% and 100% of the range from the pivot. Woodie gives the close double weight. Camarilla builds from the close: <code>H3 = C + range × 1.1/4</code>, <code>H4 = C + range × 1.1/2</code>.</p>
+      <p>Common Camarilla use: fade moves at H3 and L3, treat a break of H4 or L4 as a breakout. When several methods agree on a price, that zone matters more.</p></details>
+    <details><summary>4. Open interest<small>Who is positioned where</small></summary>
+      <p>Open interest is the number of contracts still open. Large call OI at a strike above spot usually means writers expect price to stay below it, so it acts as resistance. Large put OI below spot acts as support.</p>
+      <p>Watch the change as well as the total. Fresh OI added at a wall strengthens it. OI leaving a wall while price approaches is a warning that it may break.</p></details>
+    <details><summary>5. Put-call ratio (PCR)<small>One number for the whole chain</small></summary>
+      <p><code>PCR = total put OI / total call OI</code>. Above 1, more puts are open than calls. Because most OI is written by sellers, a rising PCR in an uptrend usually means put writers are confident.</p>
+      <p>Extremes can mark exhaustion. Read PCR with trend and price, never alone.</p></details>
+    <details><summary>6. Max pain<small>The expiry price that hurts option buyers most</small></summary>
+      <p>For each strike, add up what all open calls and puts would pay if the index expired there. The strike with the smallest total is max pain.</p>
+      <p>Price often drifts toward it in the last sessions before expiry, most visibly on quiet weeks. It is a tendency and it moves as OI changes.</p></details>
+    <details><summary>7. The Greeks<small>How an option price reacts</small></summary>
+      <ul><li><b>Delta</b>: premium change per 1 point in the underlying. ATM is about 0.5.</li><li><b>Gamma</b>: how fast delta changes. Highest at the money near expiry.</li><li><b>Theta</b>: premium lost each day. It speeds up in expiry week.</li><li><b>Vega</b>: premium change per 1 point of implied volatility.</li><li><b>Rho</b>: sensitivity to interest rates. Small for short-dated options.</li></ul></details>
+    <details><summary>8. Implied volatility<small>The price of uncertainty</small></summary>
+      <p>IV is the volatility the market is pricing into an option. High IV makes premiums expensive and favours sellers. Low IV favours buyers.</p>
+      <p>IV usually rises before events such as results, policy days and budgets, and falls right after. That fall is called IV crush, and it can make a bought option lose money even when direction was right.</p></details>
+    <details><summary>9. Futures: basis and build-up<small>Reading price and OI together</small></summary>
+      <p>Basis is futures price minus spot. A positive basis (premium) is normal. A shrinking premium or a discount shows weak sentiment.</p>
+      <ul><li>Price up, OI up: long build-up.</li><li>Price down, OI up: short build-up.</li><li>Price up, OI down: short covering.</li><li>Price down, OI down: long unwinding.</li></ul></details>
+    <details><summary>10. Risk before entry<small>The part that decides whether you last</small></summary>
+      <p>Fix the stop before the trade, at a level that proves the idea wrong, such as the other side of the CPR. Size the position so that stop costs a small, fixed share of capital.</p>
+      <p>Lot sizes, expiry days and margin rules change by exchange circular. Check the current NSE and BSE contract specifications before you trade.</p></details>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Glossary</h3>
+    <dl class="gl">
+      <dt>ATM / ITM / OTM</dt><dd>At, in or out of the money: strike equal to spot, with intrinsic value, or without.</dd>
+      <dt>CE / PE</dt><dd>Call European and Put European, the NSE codes for calls and puts.</dd>
+      <dt>Spot</dt><dd>The live cash-market value of the index or share.</dd>
+      <dt>LTP</dt><dd>Last traded price.</dd>
+      <dt>OI wall</dt><dd>The strike with the largest call OI above spot or put OI below it.</dd>
+      <dt>Expiry</dt><dd>The day a futures or options contract settles.</dd>
+      <dt>Premium</dt><dd>The price paid for an option.</dd>
+      <dt>Rollover</dt><dd>Moving a futures position from the expiring month to the next.</dd>
+      <dt>Trend day / range day</dt><dd>A session that moves one way most of the day, or one that stays inside a band.</dd>
+      <dt>Previous session</dt><dd>The last completed trading day, 09:15 to 15:30 IST.</dd>
+    </dl></div>
+</section>
+</main>
+
+<footer><div class="w"><b>Mooncharts</b>
+  <p>Educational tool. Not investment advice and not a recommendation to buy or sell any security or derivative. Levels are mechanical calculations from the data shown and can be wrong when the data is delayed. Trading derivatives carries a high risk of loss.</p>
+  <p id="src"></p></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>typeof v==='number'&&isFinite(v);
+const f=(v,d=2)=>num(v)?v.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const sg=(v,d=2)=>num(v)?(v>0?'+':v<0?'−':'')+f(Math.abs(v),d):'–';
+const cl=v=>v>0?'up':v<0?'dn':'',ar=v=>v>0?'▲ ':v<0?'▼ ':'';
+const cmp=v=>!num(v)?'–':Math.abs(v)>=1e7?(v/1e7).toFixed(2)+' Cr':Math.abs(v)>=1e5?(v/1e5).toFixed(1)+' L':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+' K':String(v);
+let D=null,cur='nifty',manual=null,optId='nifty';
+try{const s=JSON.parse(localStorage.getItem('mooncharts.v2')||'{}');if(s.cur)cur=s.cur;if(s.optId)optId=s.optId;manual=s.manual||null}catch(e){}
+const save=()=>{try{localStorage.setItem('mooncharts.v2',JSON.stringify({cur,optId,manual}))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+
+/* ---------- maths ---------- */
+function pivots(H,L,C){const R=H-L,P=(H+L+C)/3,W=(H+L+2*C)/4;return{
+ Classic:{R3:H+2*(P-L),R2:P+R,R1:2*P-L,P,S1:2*P-H,S2:P-R,S3:L-2*(H-P)},
+ Fibonacci:{R3:P+R,R2:P+.618*R,R1:P+.382*R,P,S1:P-.382*R,S2:P-.618*R,S3:P-R},
+ Camarilla:{R3:C+R*1.1/2,R2:C+R*1.1/4,R1:C+R*1.1/6,P,S1:C-R*1.1/6,S2:C-R*1.1/4,S3:C-R*1.1/2},
+ Woodie:{R3:H+2*(W-L),R2:W+R,R1:2*W-L,P:W,S1:2*W-H,S2:W-R,S3:L-2*(H-W)}}}
+function cprOf(H,L,C){const P=(H+L+C)/3;let BC=(H+L)/2,TC=2*P-BC;if(TC<BC)[TC,BC]=[BC,TC];const w=(TC-BC)/P*100;return{P,TC,BC,w,type:w<.25?'Narrow':w>.5?'Wide':'Normal'}}
+function chainStats(ch,S){if(!ch||!ch.length)return null;let tc=0,tp=0,mc=null,mp=null,best=null;
+ for(const r of ch){tc+=r.c_oi||0;tp+=r.p_oi||0;if(r.k>=S&&(!mc||r.c_oi>mc.c_oi))mc=r;if(r.k<=S&&(!mp||r.p_oi>mp.p_oi))mp=r}
+ for(const e of ch){let pain=0;for(const r of ch)pain+=(r.c_oi||0)*Math.max(0,e.k-r.k)+(r.p_oi||0)*Math.max(0,r.k-e.k);if(!best||pain<best.pain)best={k:e.k,pain}}
+ return{tc,tp,pcr:tc?tp/tc:NaN,mc,mp,pain:tc+tp?best.k:NaN}}
+const erf=x=>{const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const N=x=>.5*(1+erf(x/Math.SQRT2)),pdf=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function bs(S,K,T,r,v){if(!(S>0&&K>0&&T>0&&v>0))return null;const q=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*q),d2=d1-v*q,e=Math.exp(-r*T),g=pdf(d1)/(S*v*q),vg=S*pdf(d1)*q/100;
+ return{c:{price:S*N(d1)-K*e*N(d2),delta:N(d1),gamma:g,theta:(-S*pdf(d1)*v/(2*q)-r*K*e*N(d2))/365,vega:vg,rho:K*T*e*N(d2)/100},
+        p:{price:K*e*N(-d2)-S*N(-d1),delta:N(d1)-1,gamma:g,theta:(-S*pdf(d1)*v/(2*q)+r*K*e*N(-d2))/365,vega:vg,rho:-K*T*e*N(-d2)/100}}}
+
+/* ---------- data ---------- */
+function inst(id){if(!D)return null;
+ if(id==='manual')return manual;
+ if(id.startsWith('eq:')){const s=D.stocks.find(x=>x.sym===id.slice(3));return s&&{id,name:s.sym,full:s.name,spot:s.ltp,prev:s.prev,prev_close:s.prev_close,w52:s.w52,stock:true}}
+ return D.indices.find(x=>x.id===id)}
+function calc(I){if(!I||!I.prev)return null;const{h:H,l:L,c:C}=I.prev;if(!(H>0&&L>0&&C>0&&H>=L))return null;
+ const S=num(I.spot)&&I.spot>0?I.spot:C,pv=pivots(H,L,C),cp=cprOf(H,L,C),cs=chainStats(I.chain,S),lv=[];
+ for(const k of['R3','R2','R1','S1','S2','S3'])lv.push({n:'Classic '+k,v:pv.Classic[k]});
+ lv.push({n:'Camarilla H4',v:pv.Camarilla.R3},{n:'Camarilla H3',v:pv.Camarilla.R2},{n:'Camarilla L3',v:pv.Camarilla.S2},{n:'Camarilla L4',v:pv.Camarilla.S3},
+  {n:'CPR top',v:cp.TC},{n:'Pivot',v:cp.P},{n:'CPR bottom',v:cp.BC},{n:'Session high',v:H},{n:'Session low',v:L});
+ if(cs){cs.mc&&lv.push({n:'Call OI wall',v:cs.mc.k});cs.mp&&lv.push({n:'Put OI wall',v:cs.mp.k});num(cs.pain)&&lv.push({n:'Max pain',v:cs.pain})}
+ const above=lv.filter(x=>x.v>S).sort((a,b)=>a.v-b.v),below=lv.filter(x=>x.v<=S).sort((a,b)=>b.v-a.v);
+ const base=num(I.prev_close)?I.prev_close:C,chg=S-base;
+ return{S,pv,cp,cs,above,below,res:above[0],sup:below[0],chg,chgp:chg/base*100,pos:S>cp.TC?'above CPR':S<cp.BC?'below CPR':'inside CPR'}}
+const tag=t=>`<span class="tag ${t==='Narrow'?'nar':t==='Wide'?'wide':''}">${t}</span>`;
+
+/* ---------- feed status ---------- */
+function ist(d=new Date()){return new Date(d.getTime()+(d.getTimezoneOffset()+330)*6e4)}
+function status(){if(!D)return;const n=ist(),m=n.getHours()*60+n.getMinutes(),open=n.getDay()>0&&n.getDay()<6&&m>=555&&m<=930;
+ const u=new Date(D.updated),ok=!isNaN(u),age=ok?(Date.now()-u)/6e4:1e9,ui=ok?ist(u):null;
+ const hm=ui?ui.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false}):'',dm=ui?ui.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+ let t,live=false;
+ if(D.sample)t='Sample data · feed not connected';
+ else if(open&&age<=10){t='Live · '+hm+' IST';live=true}
+ else if(open)t='Delayed · last update '+hm+' IST';
+ else t='Market closed · data as of '+dm+' '+hm+' IST';
+ $('feed').className='feed'+(live?' live':'');$('feed').lastElementChild.textContent=t;
+ $('note').hidden=!D.note;$('note').textContent=D.note||'';
+ $('src').textContent='Data source: '+(D.source||'not stated')+'. '+(ok?'Last update '+dm+' '+hm+' IST.':'');}
+async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j.indices)throw 0;j.stocks=j.stocks||[];D=j;
+  if(!inst(cur))cur=D.indices[0].id;if(!D.indices.some(x=>x.id===optId))optId=D.indices[0].id;status();render()}
+ catch(e){if(!D){$('feed').lastElementChild.textContent='Feed not reachable';$('idx').innerHTML='<p>data.json could not be loaded.</p>'}}}
+
+/* ---------- render ---------- */
+function render(){band();overview();levels();options();equity()}
+function band(){$('idx').innerHTML=D.indices.map(I=>{const c=calc(I);if(!c)return'';
+ return`<button data-id="${esc(I.id)}" aria-pressed="${cur===I.id}"><span class="n">${esc(I.name)}</span><span class="p">${f(c.S)}</span><span class="c ${cl(c.chg)}">${ar(c.chg)}${sg(c.chg)} (${sg(c.chgp)}%)</span><span class="l">R ${f(c.res?.v)} · S ${f(c.sup?.v)}</span></button>`}).join('')}
+function overview(){
+ $('ovT').innerHTML='<thead><tr><th>Index</th><th>Spot</th><th>Change</th><th>CPR range</th><th>CPR</th><th>Position</th><th>R1</th><th>S1</th><th>PCR</th><th>Max pain</th></tr></thead><tbody>'+D.indices.map(I=>{const c=calc(I);if(!c)return'';
+  return`<tr class="go" data-id="${esc(I.id)}"><td><b>${esc(I.name)}</b></td><td>${f(c.S)}</td><td class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chgp)}%</td><td>${f(c.cp.BC)} – ${f(c.cp.TC)}</td><td>${tag(c.cp.type)}</td><td>${c.pos}</td><td class="dn">${f(c.pv.Classic.R1)}</td><td class="up">${f(c.pv.Classic.S1)}</td><td>${c.cs?f(c.cs.pcr):'–'}</td><td>${c.cs?f(c.cs.pain,0):'–'}</td></tr>`}).join('')+'</tbody>';
+ const st=D.stocks.map(s=>({s,p:(s.ltp-s.prev_close)/s.prev_close*100})).filter(x=>num(x.p)).sort((a,b)=>b.p-a.p),mx=Math.max(1,...st.map(x=>Math.abs(x.p)));
+ const row=x=>`<div class="${cl(x.p)}"><b>${esc(x.s.sym)}</b><span><i style="width:${Math.abs(x.p)/mx*100}%"></i></span><span style="text-align:right">${sg(x.p)}%</span></div>`;
+ $('gain').innerHTML=st.filter(x=>x.p>0).slice(0,5).map(row).join('')||'<p class="mut">None</p>';
+ $('lose').innerHTML=st.filter(x=>x.p<0).reverse().slice(0,5).map(row).join('')||'<p class="mut">None</p>';}
+function chips(el,sel,ids){$(el).innerHTML=ids.map(id=>{const I=inst(id);return I?`<button data-id="${esc(id)}" aria-pressed="${sel===id}">${esc(I.name)}</button>`:''}).join('')}
+let L=null;
+function levels(){const ids=D.indices.map(x=>x.id);if(cur.startsWith('eq:'))ids.push(cur);if(manual)ids.push('manual');chips('chipsL',cur,ids);
+ const I=inst(cur),c=calc(I);L=c&&{I,c};if(!c){$('lvStats').innerHTML='<div><span>No data for this instrument</span></div>';return}
+ $('lvH').textContent=(I.full||I.name)+' levels';
+ $('lvStats').innerHTML=[['Spot',f(c.S),`<span class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chg)} (${sg(c.chgp)}%)</span>`],['Nearest resistance',f(c.res?.v),c.res?esc(c.res.n)+' · '+sg(c.res.v-c.S):''],['Nearest support',f(c.sup?.v),c.sup?esc(c.sup.n)+' · '+sg(c.sup.v-c.S):''],['Pivot',f(c.cp.P),'spot '+c.pos],['CPR width',f(c.cp.w,3)+'%',c.cp.type],['Session range',f(I.prev.h-I.prev.l),f(I.prev.l)+' – '+f(I.prev.h)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+ const M=['Classic','Fibonacci','Camarilla','Woodie'],R=['R3','R2','R1','P','S1','S2','S3'],near={};
+ for(const m of M){let a,b;for(const r of R){if(r==='P')continue;const v=c.pv[m][r];if(v>c.S&&(!a||v<c.pv[m][a]))a=r;if(v<=c.S&&(!b||v>c.pv[m][b]))b=r}near[m]=[a,b]}
+ $('pvT').innerHTML='<thead><tr><th>Level</th>'+M.map(m=>`<th>${m==="Camarilla"?"Camarilla H4–L4":m}</th>`).join('')+'</tr></thead><tbody>'+R.map(r=>`<tr${r==='P'?' class="pv"':''}><td>${r==='P'?'Pivot':r}</td>`+M.map(m=>`<td class="${r[0]==='R'?'dn':r[0]==='S'?'up':''}${near[m].includes(r)?' near':''}">${f(c.pv[m][r])}</td>`).join('')+'</tr>').join('')+'</tbody>';
+ $('cprT').innerHTML=[['Top (TC)',f(c.cp.TC)],['Pivot',f(c.cp.P)],['Bottom (BC)',f(c.cp.BC)],['Width',f(c.cp.TC-c.cp.BC)+' pts · '+f(c.cp.w,3)+'%'],['Type',tag(c.cp.type)]].map((x,i)=>`<tr${i===1?' class="pv"':''}><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+ $('read').innerHTML=(c.S>c.cp.TC?`Spot is <b>above</b> the CPR. The bullish read holds while price stays above ${f(c.cp.TC)}; a move below ${f(c.cp.BC)} cancels it.`:c.S<c.cp.BC?`Spot is <b>below</b> the CPR. The bearish read holds while price stays below ${f(c.cp.BC)}; a move above ${f(c.cp.TC)} cancels it.`:`Spot is <b>inside</b> the CPR. Expect two-way trade until price leaves ${f(c.cp.BC)} – ${f(c.cp.TC)}.`)+(c.cp.type==='Narrow'?' The CPR is narrow, so a trending day is more likely.':c.cp.type==='Wide'?' The CPR is wide, so a range day is more likely.':'');
+ $('lad').innerHTML=[...c.above].reverse().map(x=>`<div><span class="nm">${esc(x.n)}</span><span>${f(x.v)}</span><span class="d">${sg(x.v-c.S)}</span></div>`).join('')+`<div class="spot"><span class="nm">Spot</span><span>${f(c.S)}</span><span class="d"></span></div>`+c.below.map(x=>`<div><span class="nm">${esc(x.n)}</span><span>${f(x.v)}</span><span class="d">${sg(x.v-c.S)}</span></div>`).join('');
+ drawMap()}
+function drawMap(){if(!L)return;const el=$('map'),W=el.clientWidth;if(!W)return;const{c}=L,p=c.pv.Classic,nar=W<560,l=nar?58:96,r=nar?76:96,H=nar?340:400;
+ const it=[['R3',p.R3,'r'],['R2',p.R2,'r'],['R1',p.R1,'r'],['Pivot',p.P,'p'],['S1',p.S1,'s'],['S2',p.S2,'s'],['S3',p.S3,'s']];
+ if(c.cs){c.cs.mc&&it.push(['Call wall',c.cs.mc.k,'o']);c.cs.mp&&it.push(['Put wall',c.cs.mp.k,'o'])}
+ const vs=it.map(x=>x[1]).concat(c.S),lo0=Math.min(...vs),hi0=Math.max(...vs),pad=(hi0-lo0)*.06||1,lo=lo0-pad,hi=hi0+pad,y=v=>16+(hi-v)/(hi-lo)*(H-32);
+ it.sort((a,b)=>b[1]-a[1]);let ly=-99;const fc={r:'fr',s:'fs',p:'',o:'fo'},lc={r:'lr',s:'ls',p:'lp',o:'lo'};
+ let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Support and resistance levels around spot"><rect x="${l}" y="${y(c.cp.TC)}" width="${W-l-r}" height="${Math.max(3,y(c.cp.BC)-y(c.cp.TC))}" class="fb" opacity=".22"/>`;
+ for(const[n,v,t]of it){let yy=y(v),ty=Math.max(yy,ly+15);ly=ty;g+=`<line x1="${l}" x2="${W-r}" y1="${yy}" y2="${yy}" class="${lc[t]}" stroke-width="1.5"/><text x="${l-8}" y="${ty+4}" text-anchor="end">${n}</text><text x="${W-r+8}" y="${ty+4}" class="${fc[t]}">${f(v)}</text>`}
+ const ys=y(c.S),cx=l+(W-l-r)/2;g+=`<line x1="${l}" x2="${W-r}" y1="${ys}" y2="${ys}" stroke="currentColor" stroke-width="2.5"/><rect x="${cx-64}" y="${ys-12}" width="128" height="24" rx="4" class="fi"/><text x="${cx}" y="${ys+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">Spot ${f(c.S)}</text></svg>`;el.innerHTML=g}
+let O=null;
+function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(optId),c=calc(I);O=c&&{I,c};
+ if(!c||!c.cs){$('opStats').innerHTML='<div><span>No option chain in the feed for this index</span></div>';$('oi').innerHTML='';$('chT').innerHTML='';return}
+ const cs=c.cs,step=I.step||1,atm=I.chain.reduce((a,r)=>Math.abs(r.k-c.S)<Math.abs(a.k-c.S)?r:a),iv=num(atm.c_iv)&&num(atm.p_iv)?(atm.c_iv+atm.p_iv)/2:null;
+ $('opH').textContent=I.name+' options';
+ $('opStats').innerHTML=[['PCR (OI)',f(cs.pcr),cs.pcr>1.2?'put-heavy':cs.pcr<.8?'call-heavy':'balanced'],['Max pain',f(cs.pain,0),sg(cs.pain-c.S)+' from spot'],['Call wall',f(cs.mc?.k,0),cs.mc?cmp(cs.mc.c_oi)+' OI':''],['Put wall',f(cs.mp?.k,0),cs.mp?cmp(cs.mp.p_oi)+' OI':''],['ATM strike',f(atm.k,0),iv?'IV '+f(iv,1)+'%':'IV not in feed'],['Expiry',I.expiry?esc(I.expiry):'–',num(I.dte)?f(I.dte,1)+' days':'']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+ const near=I.chain.filter(r=>Math.abs(r.k-atm.k)<=10*step).sort((a,b)=>b.k-a.k);O.near=near;O.atm=atm;
+ $('chSub').textContent='ATM ± 10 strikes';const hasL=near.some(r=>num(r.c_ltp));
+ $('chT').innerHTML=`<thead><tr><th>Call OI</th><th>Chg</th>${hasL?'<th>LTP</th>':''}<th style="text-align:center">Strike</th>${hasL?'<th>LTP</th>':''}<th>Chg</th><th>Put OI</th></tr></thead><tbody>`+near.map(r=>`<tr${r.k===atm.k?' class="pv"':''}><td style="text-align:right">${cmp(r.c_oi)}</td><td class="${cl(r.c_chg)}">${num(r.c_chg)?sg(r.c_chg/1e3,1)+'K':'–'}</td>${hasL?`<td>${f(r.c_ltp)}</td>`:''}<td style="text-align:center"><b>${f(r.k,0)}</b>${r.k===cs.pain?' ◆':''}</td>${hasL?`<td>${f(r.p_ltp)}</td>`:''}<td class="${cl(r.p_chg)}">${num(r.p_chg)?sg(r.p_chg/1e3,1)+'K':'–'}</td><td>${cmp(r.p_oi)}</td></tr>`).join('')+'</tbody>';
+ if(O.filled!==optId+D.updated){$('gS').value=c.S;$('gK').value=atm.k;$('gT').value=num(I.dte)?I.dte:4;$('gV').value=iv?iv.toFixed(1):12;O.filled=optId+D.updated}
+ greeks();drawOI()}
+function greeks(){const v=i=>parseFloat($(i).value),g=bs(v('gS'),v('gK'),v('gT')/365,v('gR')/100,v('gV')/100);
+ $('grT').innerHTML=g?'<thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead><tbody>'+[['Price','price',2],['Delta','delta',3],['Gamma','gamma',5],['Theta','theta',2],['Vega','vega',2],['Rho','rho',2]].map(x=>`<tr><td>${x[0]}</td><td>${f(g.c[x[1]],x[2])}</td><td>${f(g.p[x[1]],x[2])}</td></tr>`).join('')+'</tbody>':'<tr><td>Enter values above zero.</td></tr>'}
+function drawOI(){if(!O||!O.near)return;const el=$('oi'),W=el.clientWidth;if(!W)return;const rows=O.near,cs=O.c.cs,rh=22,H=rows.length*rh+8,mid=W/2,gap=36,lab=W<560?46:60,half=mid-gap-lab,mx=Math.max(1,...rows.map(r=>Math.max(r.c_oi||0,r.p_oi||0)));
+ let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Call and put open interest by strike">`;
+ rows.forEach((r,i)=>{const y=4+i*rh,cw=(r.c_oi||0)/mx*half,pw=(r.p_oi||0)/mx*half,a=r.k===O.atm.k;
+  if(a)g+=`<rect x="0" y="${y}" width="${W}" height="${rh}" class="fb" opacity=".14"/>`;
+  g+=`<rect x="${mid-gap-cw}" y="${y+4}" width="${cw}" height="${rh-8}" rx="2" class="fr" opacity="${cs.mc&&r.k===cs.mc.k?1:.55}"/><rect x="${mid+gap}" y="${y+4}" width="${pw}" height="${rh-8}" rx="2" class="fs" opacity="${cs.mp&&r.k===cs.mp.k?1:.55}"/><text x="${mid}" y="${y+15}" text-anchor="middle" class="fi" style="font-weight:${a?700:500}">${f(r.k,0)}${r.k===cs.pain?' ◆':''}</text><text x="${mid-gap-cw-6}" y="${y+15}" text-anchor="end">${cmp(r.c_oi)}</text><text x="${mid+gap+pw+6}" y="${y+15}">${cmp(r.p_oi)}</text>`});
+ el.innerHTML=g+'</svg>'}
+function equity(){const secs=[...new Set(D.stocks.map(s=>s.sector).filter(Boolean))].sort(),sel=$('sec').value;
+ $('sec').innerHTML='<option value="">All sectors</option>'+secs.map(s=>`<option${s===sel?' selected':''}>${esc(s)}</option>`).join('');
+ const q=$('q').value.trim().toLowerCase(),rows=D.stocks.filter(s=>(!sel||s.sector===sel)&&(!q||(s.sym+' '+s.name).toLowerCase().includes(q)));
+ $('eqT').innerHTML='<thead><tr><th>Stock</th><th>LTP</th><th>Change</th><th>S2</th><th>S1</th><th>Pivot</th><th>R1</th><th>R2</th><th>CPR</th><th>Position</th><th>52-week range</th></tr></thead><tbody>'+rows.map(s=>{const c=calc(inst('eq:'+s.sym));if(!c)return'';const p=c.pv.Classic,w=s.w52&&s.w52.h>s.w52.l?Math.max(0,Math.min(1,(c.S-s.w52.l)/(s.w52.h-s.w52.l))):null;
+  return`<tr class="go" data-id="eq:${esc(s.sym)}"><td><b>${esc(s.sym)}</b><br><span class="mut sm">${esc(s.sector||'')}</span></td><td>${f(c.S)}</td><td class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chgp)}%</td><td class="up">${f(p.S2)}</td><td class="up">${f(p.S1)}</td><td><b>${f(p.P)}</b></td><td class="dn">${f(p.R1)}</td><td class="dn">${f(p.R2)}</td><td>${tag(c.cp.type)}</td><td>${c.pos}</td><td>${w==null?'–':`<span class="rng" title="${Math.round(w*100)}% of 52-week range"><i style="left:${w*68}px"></i></span>`}</td></tr>`}).join('')+'</tbody>';
+ $('eqN').textContent=rows.length+' of '+D.stocks.length+' stocks. Add more symbols in the feed script.'}
+
+/* ---------- routing and events ---------- */
+const VIEWS=['overview','levels','options','equity','learn'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
+ for(const n of VIEWS)$('v-'+n).hidden=n!==v;document.querySelector('.band .top').hidden=v!=='overview';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(D){drawMap();drawOI()}}
+function pick(id,go){cur=id;if(D.indices.some(x=>x.id===id))optId=id;save();render();if(go){location.hash='levels';scrollTo(0,0)}}
+$('idx').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id,true)};
+$('ovT').onclick=$('eqT').onclick=e=>{const r=e.target.closest('tr.go');r&&pick(r.dataset.id,true)};
+$('chipsL').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
+$('chipsO').onclick=e=>{const b=e.target.closest('button');if(b){optId=b.dataset.id;save();options()}};
+$('q').oninput=$('sec').onchange=equity;
+for(const i of['gS','gK','gT','gV','gR'])$(i).oninput=greeks;
+$('mGo').onclick=()=>{const v=i=>parseFloat($(i).value),h=v('mH'),l=v('mL'),c=v('mC');if(!(h>=l&&l>0&&c>0)){toast('Enter high, low and close (high at least low)');return}
+ manual={id:'manual',name:$('mN').value.trim().toUpperCase()||'My numbers',spot:v('mS')>0?v('mS'):c,prev:{h,l,c},prev_close:c};pick('manual');scrollTo({top:$('chipsL').offsetTop-80})};
+$('copyX').onclick=()=>{if(!L)return;const{I,c}=L,p=c.pv.Classic,t=`#${I.name.replace(/\s+/g,'')} levels\n\nSpot ${f(c.S)} (${c.pos})\nR2 ${f(p.R2)} | R1 ${f(p.R1)}\nPivot ${f(p.P)}\nS1 ${f(p.S1)} | S2 ${f(p.S2)}\nCPR ${f(c.cp.BC)} – ${f(c.cp.TC)} (${c.cp.type.toLowerCase()})`+(c.cs?`\nCall wall ${f(c.cs.mc?.k,0)} | Put wall ${f(c.cs.mp?.k,0)}\nPCR ${f(c.cs.pcr)} | Max pain ${f(c.cs.pain,0)}`:'')+'\n\nEducational only, not advice. #Mooncharts';
+ try{navigator.clipboard.writeText(t).then(()=>toast('Post copied'),()=>toast('Copy was blocked by the browser'))}catch(e){toast('Copy was blocked by the browser')}};
+if(manual){$('mN').value=manual.name;$('mH').value=manual.prev.h;$('mL').value=manual.prev.l;$('mC').value=manual.prev.c;$('mS').value=manual.spot}
+addEventListener('hashchange',route);const ro=new ResizeObserver(()=>{drawMap();drawOI()});ro.observe($('map'));ro.observe($('oi'));
+route();load();setInterval(load,60000);setInterval(status,30000);
+}
+</script>
+</body>
+</html>
