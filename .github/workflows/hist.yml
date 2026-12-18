@@ -1,0 +1,31 @@
+name: Mooncharts history
+on:
+  schedule:
+    - cron: "30 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Test on this many stocks only (leave empty for all)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: hist
+  cancel-in-progress: true
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          git config user.name "mooncharts-feed"
+          git config user.email "mooncharts-feed@users.noreply.github.com"
+          if [ -n "$LIMIT" ]; then python -u feed_auto.py --history --limit "$LIMIT"; else python -u feed_auto.py --history && python -u feed_auto.py; fi
