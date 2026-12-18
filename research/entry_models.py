@@ -3,6 +3,7 @@ import json, sys
 from collections import defaultdict
 
 COST = {"Nifty 50": 2.0, "Bank Nifty": 6.0}
+COST_PCT = {"BTCUSDT": 0.10, "ETHUSDT": 0.10}   # % of price per round trip
 
 def sessions(k):
     s = []
@@ -49,9 +50,9 @@ def walk(k, j0, last, side, entry, stop, tgt, limit, cancel_after=None):
     if fi is None: return None, None, last, "nofill"
     return side * (k[last][4] - entry) / abs(entry - stop), fi, last, "close"
 
-def model1(k, bars_per_15=1, variant="base"):
+def model1(k, bars_per_15=1, variant="base", look=None):
     f = bars_per_15
-    look, bos_win, cancel = 75 * f, 12 * f, (8 * f if variant != "base" else None)
+    look, bos_win, cancel = (look or 75 * f), 12 * f, (8 * f if variant != "base" else None)
     hi, lo = swings(k)
     nh, nl = next_exceed(k, hi, True), next_exceed(k, lo, False)
     swept_at = {1: defaultdict(list), -1: defaultdict(list)}
@@ -122,11 +123,13 @@ def model2(k, variant="base"):
                 break
     return out
 
-def summarise(tr, name):
+def cost_pts(name, x):
+    return COST[name] if name in COST else COST_PCT[name] / 100 * x["entry"]
+
+def summarise(tr, name, costs=True):
     t = [x for x in tr if x["R"] is not None]
     if not t: return {"setups": len(tr), "trades": 0}
-    c = COST[name]
-    Rn = [x["R"] - c / abs(x["entry"] - x["stop"]) for x in t]
+    Rn = [x["R"] - (cost_pts(name, x) / abs(x["entry"] - x["stop"]) if costs else 0) for x in t]
     pos = [r for r in Rn if r > 0]; neg = [r for r in Rn if r <= 0]
     s = st = 0; mx = 0; peak = 0; dd = 0; eq = 0
     for r in Rn:
