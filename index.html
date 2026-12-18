@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mooncharts · Indian market levels</title>
-<meta name="claude:search" content="Mooncharts is a market levels website for Indian indices, F&O stocks and options. It shows pivot points, CPR, support and resistance, open interest walls, PCR, max pain and option Greeks for Nifty, Bank Nifty, Sensex and stocks, with an equity levels table and a learning section. It reads a data.json feed and looks like a clean green and white financial site.">
-<meta name="description" content="Pivot, CPR and open-interest levels for Nifty, Bank Nifty, Sensex and F&O stocks, with option chain analysis, Greeks and plain-language lessons.">
+<meta name="claude:search" content="Mooncharts is a market dashboard for Indian indices, futures, options and F&O stocks. It shows the option chain with open interest walls, PCR and max pain, futures build-up, stock screeners for breakouts and volume, support and resistance levels, and short lessons on options, futures, charts and risk. It reads a data.json feed and looks like a clean green and white financial site.">
+<meta name="description" content="Option chain, futures build-up, stock screeners and key levels for Nifty, Bank Nifty, Sensex and every F&O stock, with plain-language lessons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -34,7 +34,7 @@ nav a[aria-current]{background:rgba(255,255,255,.14);color:#fff}
 .feed i{width:8px;height:8px;border-radius:50%;background:#ffb347}.feed.live i{background:#7dffb0}
 /* band */
 .band{background:var(--brand);color:#fff;padding:28px 0 32px}
-.band h1{font-size:clamp(30px,4vw,48px);max-width:18ch}
+.band h1{font-size:clamp(30px,4vw,48px);max-width:20ch}
 .band p{color:#cfe2dc;max-width:62ch;margin:10px 0 0}
 .band .top{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
 .note{background:rgba(255,255,255,.1);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--lime);max-width:46ch}
@@ -68,6 +68,7 @@ tr.pv td{background:var(--sf);font-weight:600}
 td.near{box-shadow:inset 0 0 0 2px var(--brand);border-radius:4px}
 tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--sf)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--sf);color:var(--mut)}
+.tag.tup{background:light-dark(#dff3e7,#123524);color:var(--up)}.tag.tdn{background:light-dark(#fbe3e3,#3d1518);color:var(--dn)}
 .tag.nar{background:var(--brand);color:#fff}.tag.wide{background:light-dark(#fdeccd,#3a2c0c);color:var(--warn)}
 .read{border-left:4px solid var(--brand);background:var(--sf);padding:12px 14px;border-radius:0 6px 6px 0;margin-top:14px;font-size:15px}
 .lad div{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:10px;padding:5px 8px;font-size:14px;border-radius:4px}
@@ -76,7 +77,7 @@ tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--sf)}
 svg{display:block;width:100%}svg text{font:12px Inter,sans-serif;fill:var(--mut)}
 .lr{stroke:var(--dn)}.ls{stroke:var(--up)}.lp{stroke:var(--mut)}.lo{stroke:var(--oi);stroke-dasharray:8 4;stroke-width:2}
 .fr{fill:var(--dn)}.fs{fill:var(--up)}.fo{fill:var(--oi)}.fi{fill:var(--ink)}.fb{fill:var(--brand)}
-.mv div{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.mv div{display:grid;grid-template-columns:112px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
 .mv i{display:block;height:10px;border-radius:3px}.mv .up i{background:var(--up)}.mv .dn i{background:var(--dn)}
 .rng{display:inline-block;width:72px;height:6px;background:var(--line);border-radius:3px;position:relative;vertical-align:middle}
 .rng i{position:absolute;top:-3px;width:4px;height:12px;background:var(--brand);border-radius:2px}
@@ -89,6 +90,8 @@ details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
 .learn summary small{display:block;font:400 14px Inter,sans-serif;color:var(--mut);margin-top:2px}
 .learn p,.learn li{font-size:15px;max-width:68ch}.learn code{background:var(--sf);padding:2px 6px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
 .learn .path{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.book{border:1px solid var(--line);border-radius:8px;padding:18px;border-top:4px solid var(--brand)}.book h3{margin-top:10px;font-size:18px}.book p{margin:0;font-size:15px}
+@media(max-width:1000px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr)}}
 .gl{columns:2;column-gap:32px;font-size:15px}.gl dt{font-weight:600}.gl dd{margin:0 0 10px;color:var(--mut);break-inside:avoid}
 footer{background:var(--brand);color:#cfe2dc;font-size:13px;padding:28px 0}
 footer b{color:#fff;font:700 18px var(--disp)}footer p{max-width:90ch;margin:8px 0 0}
@@ -101,14 +104,14 @@ footer b{color:#fff;font:700 18px var(--disp)}footer p{max-width:90ch;margin:8px
 <body>
 <header><div class="w">
   <a class="logo" href="#overview"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5Z" fill="#e6f5c8"/><path d="M5 16l3.5-3.5 3 2L16 9" stroke="#00463c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Mooncharts</a>
-  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#levels">Index levels</a><a href="#options">Options</a><a href="#equity">Equity</a><a href="#learn">Learn</a></nav>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#options">Options</a><a href="#futures">Futures</a><a href="#screeners">Screeners</a><a href="#levels">Levels</a><a href="#learn">Learn</a></nav>
   <div class="feed" id="feed"><i></i><span>Loading feed</span></div>
 </div></header>
 
 <div class="band"><div class="w">
   <div class="top">
-    <div><h1>Support and resistance for Indian indices and F&amp;O stocks</h1>
-    <p>Pivots, CPR, open-interest walls, max pain and Greeks, worked out from each session's high, low and close.</p></div>
+    <div><h1>Options, futures and stock screeners for the Indian market</h1>
+    <p>Open-interest positioning, futures build-up, breakouts and key levels for Nifty, Bank Nifty, Sensex and every F&amp;O stock.</p></div>
     <div class="note" id="note" hidden></div>
   </div>
   <div class="idx" id="idx" style="margin-top:20px"></div>
@@ -116,47 +119,26 @@ footer b{color:#fff;font:700 18px var(--disp)}footer p{max-width:90ch;margin:8px
 
 <main class="w">
 <section class="view" id="v-overview">
-  <div class="hd"><div><h2>Market overview</h2><p id="ovSub">Where each index sits against its pivot range.</p></div></div>
+  <div class="hd"><div><h2>Market overview</h2><p>Index positioning from futures and options, sector moves and market breadth.</p></div></div>
   <div class="card scroll" style="padding:0"><table id="ovT"></table></div>
   <div class="g2">
-    <div class="card"><h3>Top gainers <small>tracked F&amp;O stocks</small></h3><div class="mv" id="gain"></div></div>
-    <div class="card"><h3>Top losers <small>tracked F&amp;O stocks</small></h3><div class="mv" id="lose"></div></div>
-  </div>
-</section>
-
-<section class="view" id="v-levels" hidden>
-  <div class="hd"><div><h2 id="lvH">Levels</h2><p>Four pivot methods, the central pivot range and every level sorted around spot.</p></div>
-    <button class="btn" id="copyX">Copy levels as X post</button></div>
-  <div class="chips" id="chipsL"></div>
-  <div class="stats" id="lvStats"></div>
-  <div class="card"><h3>Levels map <small>red resistance · green support · blue dashed OI walls · shaded CPR</small></h3><div id="map"></div></div>
-  <div class="g2">
-    <div class="card"><h3>Pivot levels <small>boxed = nearest to spot</small></h3><div class="scroll"><table id="pvT"></table></div></div>
-    <div class="card"><h3>Central pivot range</h3><table id="cprT"></table><div class="read" id="read"></div></div>
+    <div class="card"><h3>Sectors <small>change today</small></h3><div class="mv" id="sect"></div></div>
+    <div class="card"><h3>Breadth <small>F&amp;O stocks</small></h3><div id="breadth"></div>
+      <h3 style="margin-top:20px">Futures build-up <small>stock futures</small></h3><div class="mv" id="bsum"></div></div>
   </div>
   <div class="g2">
-    <div class="card"><h3>Level ladder <small>distance from spot in points</small></h3><div class="lad" id="lad"></div></div>
-    <details class="card" id="man"><summary>Calculate with your own numbers</summary>
-      <p class="mut sm">For any stock, future or session not in the feed.</p>
-      <div class="fields">
-        <label>Name<input id="mN" placeholder="e.g. TATASTEEL"></label>
-        <label>High<input id="mH" type="number" step="0.05"></label>
-        <label>Low<input id="mL" type="number" step="0.05"></label>
-        <label>Close<input id="mC" type="number" step="0.05"></label>
-        <label>Spot now<input id="mS" type="number" step="0.05"></label>
-      </div>
-      <p><button class="btn pri" id="mGo">Show levels</button></p>
-    </details>
+    <div class="card"><h3>Top gainers</h3><div class="mv" id="gain"></div></div>
+    <div class="card"><h3>Top losers</h3><div class="mv" id="lose"></div></div>
   </div>
 </section>
 
 <section class="view" id="v-options" hidden>
-  <div class="hd"><div><h2 id="opH">Options</h2><p>Where option writers are positioned, and what the at-the-money options are worth.</p></div></div>
+  <div class="hd"><div><h2 id="opH">Options</h2><p>Where option writers are positioned, where they added today, and what the at-the-money options are worth.</p></div></div>
   <div class="chips" id="chipsO"></div>
   <div class="stats" id="opStats"></div>
   <div class="card"><h3>Open interest by strike <small>calls left · puts right · ◆ max pain</small></h3><div id="oi"></div></div>
   <div class="g2">
-    <div class="card"><h3>Option chain <small id="chSub"></small></h3><div class="scroll" style="max-height:460px"><table id="chT"></table></div></div>
+    <div class="card"><h3>Biggest OI changes today <small>fresh positions</small></h3><div class="mv" id="oichg"></div></div>
     <div class="card"><h3>Greeks calculator <small>Black-Scholes, European</small></h3>
       <div class="fields">
         <label>Spot<input id="gS" type="number" step="0.05"></label>
@@ -169,62 +151,149 @@ footer b{color:#fff;font:700 18px var(--disp)}footer p{max-width:90ch;margin:8px
       <p class="mut sm">Theta per calendar day. Vega and rho per 1 percentage point.</p>
     </div>
   </div>
+  <div class="card" style="margin-top:16px"><h3>Option chain <small id="chSub"></small></h3><div class="scroll" style="max-height:520px"><table id="chT"></table></div></div>
 </section>
 
-<section class="view" id="v-equity" hidden>
-  <div class="hd"><div><h2>Equity levels</h2><p>Classic pivots and CPR for tracked F&amp;O stocks. Select a row for the full level sheet.</p></div></div>
-  <div class="fields" style="max-width:520px;margin-bottom:16px">
-    <label>Search<input id="q" placeholder="Symbol or name" autocomplete="off"></label>
-    <label>Sector<select id="sec"></select></label>
-  </div>
-  <div class="card scroll" style="padding:0"><table id="eqT"></table></div>
+<section class="view" id="v-futures" hidden>
+  <div class="hd"><div><h2>Futures</h2><p>Price and open interest read together. Rising OI means new positions; falling OI means positions closing.</p></div></div>
+  <div class="chips" id="chipsF"></div>
+  <div class="fields" style="max-width:300px;margin-bottom:16px"><label>Search<input id="fq" placeholder="Symbol" autocomplete="off"></label></div>
+  <div class="card scroll" style="padding:0;max-height:720px"><table id="fuT"></table></div>
+  <p class="mut sm" id="fuN"></p>
+</section>
+
+<section class="view" id="v-screeners" hidden>
+  <div class="hd"><div><h2>Stock screeners</h2><p>Every NSE F&amp;O stock, filtered by what it is doing today. Select a row for its support and resistance levels.</p></div></div>
+  <div class="chips" id="chipsS"></div>
+  <div class="fields" style="max-width:300px;margin-bottom:16px"><label>Search<input id="q" placeholder="Symbol or name" autocomplete="off"></label></div>
+  <div class="card scroll" style="padding:0;max-height:720px"><table id="eqT"></table></div>
   <p class="mut sm" id="eqN"></p>
 </section>
 
+<section class="view" id="v-levels" hidden>
+  <div class="hd"><div><h2 id="lvH">Levels</h2><p>Support and resistance from the last session: pivots, the central range and open-interest walls, sorted around spot.</p></div>
+    <button class="btn" id="copyX">Copy levels as X post</button></div>
+  <div class="chips" id="chipsL"></div>
+  <div class="stats" id="lvStats"></div>
+  <div class="card"><h3>Levels map <small>red resistance · green support · blue dashed OI walls · shaded central range</small></h3><div id="map"></div></div>
+  <div class="g2">
+    <div class="card"><h3>Level ladder <small>distance from spot in points</small></h3><div class="lad" id="lad"></div></div>
+    <div>
+      <div class="card"><h3>Pivot levels <small>boxed = nearest to spot</small></h3><div class="scroll"><table id="pvT"></table></div></div>
+      <div class="card" style="margin-top:16px"><h3>Central pivot range</h3><table id="cprT"></table><div class="read" id="read"></div></div>
+      <details class="card" id="man" style="margin-top:16px"><summary>Calculate with your own numbers</summary>
+        <p class="mut sm">For any instrument or session not in the feed.</p>
+        <div class="fields">
+          <label>Name<input id="mN" placeholder="e.g. GOLD"></label>
+          <label>High<input id="mH" type="number" step="0.05"></label>
+          <label>Low<input id="mL" type="number" step="0.05"></label>
+          <label>Close<input id="mC" type="number" step="0.05"></label>
+          <label>Spot now<input id="mS" type="number" step="0.05"></label>
+        </div>
+        <p><button class="btn pri" id="mGo">Show levels</button></p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="view learn" id="v-learn" hidden>
-  <div class="hd"><div><h2>Learn the levels</h2><p>Ten short lessons, in the order a new F&amp;O trader needs them. Each one matches a panel on this site.</p></div></div>
-  <div class="g2" style="margin-top:0">
-    <details open><summary>1. Pivot points<small>Yesterday's range, turned into today's map</small></summary>
-      <p>A pivot is the average of the previous session's high, low and close: <code>P = (H + L + C) / 3</code>. Price above it means buyers start the day in control; below it, sellers.</p>
-      <p>Classic levels step out from the pivot: <code>R1 = 2P − L</code>, <code>S1 = 2P − H</code>, <code>R2 = P + (H − L)</code>, <code>S2 = P − (H − L)</code>. Many intraday traders watch them, which is part of why price reacts there.</p></details>
-    <details><summary>2. Central pivot range (CPR)<small>Narrow or wide tells you what kind of day to expect</small></summary>
-      <p><code>BC = (H + L) / 2</code>, <code>TC = 2P − BC</code>. The band between them is the CPR.</p>
-      <ul><li>Narrow CPR: the last session closed near its middle. Trending days are more likely.</li><li>Wide CPR: sideways days are more likely.</li><li>Price above TC is a bullish read, below BC bearish, inside is undecided.</li></ul></details>
-    <details><summary>3. Fibonacci, Camarilla and Woodie<small>Same inputs, different spacing</small></summary>
-      <p>Fibonacci pivots place levels at 38.2%, 61.8% and 100% of the range from the pivot. Woodie gives the close double weight. Camarilla builds from the close: <code>H3 = C + range × 1.1/4</code>, <code>H4 = C + range × 1.1/2</code>.</p>
-      <p>Common Camarilla use: fade moves at H3 and L3, treat a break of H4 or L4 as a breakout. When several methods agree on a price, that zone matters more.</p></details>
-    <details><summary>4. Open interest<small>Who is positioned where</small></summary>
-      <p>Open interest is the number of contracts still open. Large call OI at a strike above spot usually means writers expect price to stay below it, so it acts as resistance. Large put OI below spot acts as support.</p>
-      <p>Watch the change as well as the total. Fresh OI added at a wall strengthens it. OI leaving a wall while price approaches is a warning that it may break.</p></details>
-    <details><summary>5. Put-call ratio (PCR)<small>One number for the whole chain</small></summary>
-      <p><code>PCR = total put OI / total call OI</code>. Above 1, more puts are open than calls. Because most OI is written by sellers, a rising PCR in an uptrend usually means put writers are confident.</p>
-      <p>Extremes can mark exhaustion. Read PCR with trend and price, never alone.</p></details>
-    <details><summary>6. Max pain<small>The expiry price that hurts option buyers most</small></summary>
-      <p>For each strike, add up what all open calls and puts would pay if the index expired there. The strike with the smallest total is max pain.</p>
-      <p>Price often drifts toward it in the last sessions before expiry, most visibly on quiet weeks. It is a tendency and it moves as OI changes.</p></details>
-    <details><summary>7. The Greeks<small>How an option price reacts</small></summary>
-      <ul><li><b>Delta</b>: premium change per 1 point in the underlying. ATM is about 0.5.</li><li><b>Gamma</b>: how fast delta changes. Highest at the money near expiry.</li><li><b>Theta</b>: premium lost each day. It speeds up in expiry week.</li><li><b>Vega</b>: premium change per 1 point of implied volatility.</li><li><b>Rho</b>: sensitivity to interest rates. Small for short-dated options.</li></ul></details>
-    <details><summary>8. Implied volatility<small>The price of uncertainty</small></summary>
-      <p>IV is the volatility the market is pricing into an option. High IV makes premiums expensive and favours sellers. Low IV favours buyers.</p>
-      <p>IV usually rises before events such as results, policy days and budgets, and falls right after. That fall is called IV crush, and it can make a bought option lose money even when direction was right.</p></details>
-    <details><summary>9. Futures: basis and build-up<small>Reading price and OI together</small></summary>
-      <p>Basis is futures price minus spot. A positive basis (premium) is normal. A shrinking premium or a discount shows weak sentiment.</p>
-      <ul><li>Price up, OI up: long build-up.</li><li>Price down, OI up: short build-up.</li><li>Price up, OI down: short covering.</li><li>Price down, OI down: long unwinding.</li></ul></details>
-    <details><summary>10. Risk before entry<small>The part that decides whether you last</small></summary>
-      <p>Fix the stop before the trade, at a level that proves the idea wrong, such as the other side of the CPR. Size the position so that stop costs a small, fixed share of capital.</p>
-      <p>Lot sizes, expiry days and margin rules change by exchange circular. Check the current NSE and BSE contract specifications before you trade.</p></details>
+  <div class="hd"><div><h2>Learn</h2><p>Four short courses and a reading list. Start with the one closest to what you trade.</p></div></div>
+  <div class="chips" id="chipsT"></div>
+
+  <div class="g2 track" data-t="options" style="margin-top:0">
+    <details open><summary>1. What an option is<small>A right, not an obligation</small></summary>
+      <p>A call option gives the buyer the right to buy the index or share at a fixed price (the strike) until expiry. A put gives the right to sell. The buyer pays a premium for that right; the seller (writer) collects it and takes on the obligation.</p>
+      <p>On NSE and BSE, index options are settled in cash. Stock options are settled by delivery of shares if held to expiry, which needs far more capital.</p></details>
+    <details><summary>2. Premium: intrinsic and time value<small>Why an option costs what it costs</small></summary>
+      <p>Intrinsic value is what the option is worth if exercised now: for a call, spot minus strike when that is positive. Everything above that is time value, the price of what might still happen.</p>
+      <p>Time value shrinks every day and reaches zero at expiry. Out-of-the-money options are made of time value only, so they can go to zero even when you were nearly right.</p></details>
+    <details><summary>3. Buying versus selling<small>Limited risk or limited reward</small></summary>
+      <ul><li>A buyer risks only the premium and needs a move that is big enough and fast enough.</li><li>A seller keeps the premium if the move does not come, and carries open-ended risk unless hedged.</li><li>Most options expire out of the money. That helps sellers on average, but one bad day can wipe out many good ones.</li></ul></details>
+    <details><summary>4. The Greeks<small>How the premium reacts</small></summary>
+      <ul><li><b>Delta</b>: premium change per 1 point in the underlying. At the money it is about 0.5.</li><li><b>Gamma</b>: how fast delta changes. Highest at the money near expiry.</li><li><b>Theta</b>: premium lost each day.</li><li><b>Vega</b>: premium change per 1 point of implied volatility.</li></ul>
+      <p>Try the calculator on the Options page: change days to expiry and watch theta.</p></details>
+    <details><summary>5. Implied volatility<small>The price of uncertainty</small></summary>
+      <p>IV is the volatility the market is pricing in. High IV makes all premiums expensive. It usually rises before results, policy days and budgets and drops straight after.</p>
+      <p>That drop is called IV crush. It can make a bought option lose money even when direction was right.</p></details>
+    <details><summary>6. Reading the option chain<small>OI, PCR and max pain</small></summary>
+      <p>Large call OI above spot usually marks resistance, large put OI below spot marks support. Fresh OI added at a strike strengthens it; OI leaving as price approaches warns that it may break.</p>
+      <p><code>PCR = total put OI / total call OI</code>. Max pain is the expiry price at which option buyers are paid the least. Both are context, never a signal alone.</p></details>
+    <details><summary>7. First strategies<small>Defined risk before anything else</small></summary>
+      <ul><li><b>Bull call spread</b>: buy a call, sell a higher call. Cheaper than a naked call, with capped profit.</li><li><b>Bear put spread</b>: the same idea for a fall.</li><li><b>Iron condor</b>: sell a call spread and a put spread around spot. Profits when price stays in a range.</li></ul>
+      <p>Each has a known maximum loss before entry, which is why they suit beginners better than naked selling.</p></details>
+    <details><summary>8. Expiry week<small>Where most accounts are damaged</small></summary>
+      <p>In the last days theta is at its fastest and gamma at its highest, so at-the-money premiums can double or halve within minutes. Cheap far out-of-the-money options look attractive and almost always expire worthless.</p>
+      <p>Expiry days and lot sizes are changed by exchange circular. Check the current contract specifications on NSE and BSE.</p></details>
+  </div>
+
+  <div class="g2 track" data-t="futures" style="margin-top:0" hidden>
+    <details open><summary>1. What a futures contract is<small>An agreement to trade later at today's price</small></summary>
+      <p>A future obliges both sides to settle the difference between the agreed price and the price at expiry. One lot covers a fixed number of units, so a small price move is multiplied.</p>
+      <p>Unlike an option buyer, a futures trader has no cap on loss. The loss grows point for point with the move against you.</p></details>
+    <details><summary>2. Margin and mark-to-market<small>Why futures need cash every day</small></summary>
+      <p>You post a margin, a fraction of the contract value, instead of paying in full. Every evening the day's profit or loss is settled in cash. If losses eat into the margin, the broker asks for more or closes the position.</p>
+      <p>Leverage works both ways: a 1% index move on a fully leveraged futures position can be a far larger move on your capital.</p></details>
+    <details><summary>3. Basis: premium and discount<small>Futures price minus spot</small></summary>
+      <p>Futures normally trade a little above spot because of interest cost until expiry. That gap is the basis, and it closes to zero at expiry.</p>
+      <p>A basis that is larger than usual shows eager buyers. A shrinking premium or a discount shows hedging or bearish positioning. Around dividends, a discount in stock futures is normal.</p></details>
+    <details><summary>4. Price and OI together<small>The four build-ups</small></summary>
+      <ul><li>Price up, OI up: <b>long build-up</b>. New buyers.</li><li>Price down, OI up: <b>short build-up</b>. New sellers.</li><li>Price up, OI down: <b>short covering</b>. Sellers exiting.</li><li>Price down, OI down: <b>long unwinding</b>. Buyers exiting.</li></ul>
+      <p>Build-ups backed by new positions tend to last longer than moves caused by positions closing. The Futures page tags every contract this way.</p></details>
+    <details><summary>5. Rollover<small>Moving to the next month</small></summary>
+      <p>Futures expire monthly. Traders who want to keep a position close the expiring contract and open the next one. High rollover with a rising premium suggests longs are being carried forward; high rollover with a discount suggests shorts.</p></details>
+  </div>
+
+  <div class="g2 track" data-t="charts" style="margin-top:0" hidden>
+    <details open><summary>1. Candles<small>Four prices in one bar</small></summary>
+      <p>Each candle shows the open, high, low and close of a period. A long body means one side was in control. Long wicks mean prices were rejected. A single candle says little; its position in the trend says more.</p></details>
+    <details><summary>2. Trend<small>Higher highs and higher lows</small></summary>
+      <p>An uptrend makes higher highs and higher lows; a downtrend the reverse. Moving averages give a quick read: price above a rising 20-day average, itself above the 50-day, is an uptrend by most definitions.</p>
+      <p>Trading with the trend improves the odds of any other signal.</p></details>
+    <details><summary>3. Support and resistance<small>Where price has turned before</small></summary>
+      <p>Support is a zone where buying has stopped falls; resistance is where selling has stopped rises. Useful reference points are the previous day's high and low, the 52-week high and low, and round numbers.</p>
+      <p>Once broken, resistance often becomes support. Treat levels as zones, not exact prices.</p></details>
+    <details><summary>4. Volume<small>How much conviction is behind a move</small></summary>
+      <p>A breakout on volume well above the 20-day average is more likely to hold than one on thin volume. The Screeners page shows today's volume as a multiple of that average. Early in the session the multiple is naturally low.</p></details>
+    <details><summary>5. Gaps and breakouts<small>What the screeners look for</small></summary>
+      <ul><li><b>Gap up or down</b>: the open is well away from the previous close, usually on news.</li><li><b>Previous-day high breakout</b>: buyers have taken out yesterday's range.</li><li><b>52-week high</b>: no one who bought in the last year is at a loss, so selling pressure is light.</li></ul></details>
+    <details><summary>6. Pivots and the central range<small>Mechanical levels for the day</small></summary>
+      <p><code>Pivot = (High + Low + Close) / 3</code> of the last session. R1, R2, S1 and S2 step out from it by the session's range. The central pivot range is the band around the pivot: narrow after a quiet day, wide after a volatile one.</p>
+      <p>They are one input among several. The Levels page lists them together with OI walls.</p></details>
+    <details><summary>7. Indicators<small>RSI, moving averages, VWAP</small></summary>
+      <ul><li><b>RSI</b> measures the speed of recent moves on a 0 to 100 scale. Above 70 is stretched, not an automatic sell.</li><li><b>Moving averages</b> smooth price and define trend.</li><li><b>VWAP</b> is the day's average price weighted by volume, widely used intraday as fair value.</li></ul>
+      <p>Indicators are calculated from price. They confirm; they do not predict.</p></details>
+  </div>
+
+  <div class="g2 track" data-t="risk" style="margin-top:0" hidden>
+    <details open><summary>1. Position size<small>Decide the loss before the trade</small></summary>
+      <p>Pick the most you will lose on one trade, commonly 1% of capital or less. Divide it by the distance to your stop to get the quantity.</p>
+      <p><code>Quantity = risk amount / (entry − stop)</code>. If one lot already risks more than that, the trade is too big for the account.</p></details>
+    <details><summary>2. Stop-loss<small>The price that proves you wrong</small></summary>
+      <p>Place the stop where the idea fails, such as below the support you bought at, not at a round amount of money you are comfortable losing. Set it when you enter and do not move it further away.</p></details>
+    <details><summary>3. Risk and reward<small>Why win rate alone means little</small></summary>
+      <p>If the target is twice the stop distance, you can be right four times in ten and still make money. If the target is half the stop, you need to be right seven times in ten just to break even.</p></details>
+    <details><summary>4. Leverage<small>The fastest way to lose an account</small></summary>
+      <p>Futures and option selling let you control a large position with little cash. The loss is calculated on the full position. Use margin as a limit you stay well inside, not a target to fill.</p></details>
+    <details><summary>5. Discipline<small>The plan, the journal, the pause</small></summary>
+      <ul><li>Write the entry, stop and target before the order.</li><li>Keep a journal of every trade and the reason for it.</li><li>Stop for the day after a set loss. Revenge trades are almost always larger and worse.</li><li>Most retail F&amp;O traders lose money over time. Starting small is not a weakness.</li></ul></details>
+  </div>
+
+
+  <div class="track" data-t="books" hidden>
+    <p class="mut" style="max-width:70ch;margin:0 0 16px">Thirteen books that shaped how investors and traders think. The line under each title is its central idea in our own words; the book itself is where the understanding comes from. Start with one from the area you trade.</p>
+    <div class="books"><div class="book"><span class="tag">Investing</span><h3>The Intelligent Investor</h3><p class="mut sm" style="margin:2px 0 8px">Benjamin Graham</p><p>Buy with a margin of safety: pay clearly less than a business is worth, so mistakes and bad luck do not sink you. Treat market prices as offers from a moody partner, not as instructions.</p></div><div class="book"><span class="tag">Investing</span><h3>One Up on Wall Street</h3><p class="mut sm" style="margin:2px 0 8px">Peter Lynch</p><p>Ordinary investors can find good companies early by noticing what they use and understand, then checking the numbers. Know why you own each stock in a sentence.</p></div><div class="book"><span class="tag">Investing</span><h3>Common Stocks and Uncommon Profits</h3><p class="mut sm" style="margin:2px 0 8px">Philip Fisher</p><p>Study the quality of a business and its management in depth, buy few companies, and hold the outstanding ones for many years.</p></div><div class="book"><span class="tag">Investing</span><h3>The Psychology of Money</h3><p class="mut sm" style="margin:2px 0 8px">Morgan Housel</p><p>Results depend more on behaviour than on intelligence. Patience, saving and avoiding ruin matter more than picking the best return.</p></div><div class="book"><span class="tag">Investing</span><h3>A Random Walk Down Wall Street</h3><p class="mut sm" style="margin:2px 0 8px">Burton Malkiel</p><p>Short-term prices are hard to predict, and most active strategies fail to beat a low-cost index fund after costs. A useful reality check for every trader.</p></div><div class="book"><span class="tag">Investing (India)</span><h3>Coffee Can Investing</h3><p class="mut sm" style="margin:2px 0 8px">Saurabh Mukherjea</p><p>Pick a small set of Indian companies with long records of steady growth and returns on capital, then leave them untouched for a decade.</p></div><div class="book"><span class="tag">Trading</span><h3>Reminiscences of a Stock Operator</h3><p class="mut sm" style="margin:2px 0 8px">Edwin Lefèvre</p><p>A lightly fictionalised life of speculator Jesse Livermore. The lessons are a century old and unchanged: follow the trend, sit tight when right, cut quickly when wrong.</p></div><div class="book"><span class="tag">Trading</span><h3>Market Wizards</h3><p class="mut sm" style="margin:2px 0 8px">Jack Schwager</p><p>Interviews with top traders who use very different methods. What they share is strict risk control and a method that suits their own temperament.</p></div><div class="book"><span class="tag">Psychology</span><h3>Trading in the Zone</h3><p class="mut sm" style="margin:2px 0 8px">Mark Douglas</p><p>Any single trade is uncertain, so think in probabilities over many trades. Consistency comes from accepting risk fully before entering.</p></div><div class="book"><span class="tag">Psychology</span><h3>Thinking, Fast and Slow</h3><p class="mut sm" style="margin:2px 0 8px">Daniel Kahneman</p><p>The mind uses quick shortcuts that cause predictable errors: overconfidence, loss aversion, seeing patterns in noise. Knowing them helps you catch them in your own trading.</p></div><div class="book"><span class="tag">Charts</span><h3>Technical Analysis of the Financial Markets</h3><p class="mut sm" style="margin:2px 0 8px">John Murphy</p><p>The standard reference for chart reading: trend, support and resistance, patterns, moving averages and indicators, explained from first principles.</p></div><div class="book"><span class="tag">Options</span><h3>Option Volatility and Pricing</h3><p class="mut sm" style="margin:2px 0 8px">Sheldon Natenberg</p><p>How professionals think about options: volatility is what you are really trading, and the Greeks describe your risk. Demanding, and worth it once the basics are clear.</p></div><div class="book"><span class="tag">Options</span><h3>Options as a Strategic Investment</h3><p class="mut sm" style="margin:2px 0 8px">Lawrence McMillan</p><p>A complete catalogue of option strategies with when to use each, how it can go wrong and how to adjust. Best used as a reference, not read cover to cover.</p></div></div>
   </div>
   <div class="card" style="margin-top:16px"><h3>Glossary</h3>
     <dl class="gl">
       <dt>ATM / ITM / OTM</dt><dd>At, in or out of the money: strike equal to spot, with intrinsic value, or without.</dd>
-      <dt>CE / PE</dt><dd>Call European and Put European, the NSE codes for calls and puts.</dd>
+      <dt>CE / PE</dt><dd>The NSE codes for call and put options.</dd>
       <dt>Spot</dt><dd>The live cash-market value of the index or share.</dd>
       <dt>LTP</dt><dd>Last traded price.</dd>
-      <dt>OI wall</dt><dd>The strike with the largest call OI above spot or put OI below it.</dd>
-      <dt>Expiry</dt><dd>The day a futures or options contract settles.</dd>
+      <dt>Open interest (OI)</dt><dd>Contracts still open. It rises when new positions are created.</dd>
+      <dt>Basis</dt><dd>Futures price minus spot.</dd>
+      <dt>Lot</dt><dd>The fixed quantity one futures or options contract covers.</dd>
       <dt>Premium</dt><dd>The price paid for an option.</dd>
-      <dt>Rollover</dt><dd>Moving a futures position from the expiring month to the next.</dd>
-      <dt>Trend day / range day</dt><dd>A session that moves one way most of the day, or one that stays inside a band.</dd>
+      <dt>DMA</dt><dd>Daily moving average, for example the 20-day average close.</dd>
       <dt>Previous session</dt><dd>The last completed trading day, 09:15 to 15:30 IST.</dd>
     </dl></div>
 </section>
@@ -268,7 +337,7 @@ function bs(S,K,T,r,v){if(!(S>0&&K>0&&T>0&&v>0))return null;const q=Math.sqrt(T)
 /* ---------- data ---------- */
 function inst(id){if(!D)return null;
  if(id==='manual')return manual;
- if(id.startsWith('eq:')){const s=D.stocks.find(x=>x.sym===id.slice(3));return s&&{id,name:s.sym,full:s.name,spot:s.ltp,prev:s.prev,prev_close:s.prev_close,w52:s.w52,stock:true}}
+ if(id.startsWith('eq:')){const s=D.stocks.find(x=>x.sym===id.slice(3));return s&&{id,name:s.sym,full:s.name,spot:s.ltp,prev:s.prev,prev_close:s.prev_close,w52:s.w52,chain:null,stock:true}}
  return D.indices.find(x=>x.id===id)}
 function calc(I){if(!I||!I.prev)return null;const{h:H,l:L,c:C}=I.prev;if(!(H>0&&L>0&&C>0&&H>=L))return null;
  const S=num(I.spot)&&I.spot>0?I.spot:C,pv=pivots(H,L,C),cp=cprOf(H,L,C),cs=chainStats(I.chain,S),lv=[];
@@ -299,16 +368,27 @@ async function load(){try{let j=null;for(const u of['https://raw.githubuserconte
  catch(e){if(!D){$('feed').lastElementChild.textContent='Feed not reachable';$('idx').innerHTML='<p>data.json could not be loaded.</p>'}}}
 
 /* ---------- render ---------- */
-function render(){band();overview();levels();options();equity()}
+function render(){band();overview();levels();options();futures();screeners()}
 function band(){$('idx').innerHTML=D.indices.map(I=>{const c=calc(I);if(!c)return'';
- return`<button data-id="${esc(I.id)}" aria-pressed="${cur===I.id}"><span class="n">${esc(I.name)}</span><span class="p">${f(c.S)}</span><span class="c ${cl(c.chg)}">${ar(c.chg)}${sg(c.chg)} (${sg(c.chgp)}%)</span><span class="l">R ${f(c.res?.v)} · S ${f(c.sup?.v)}</span></button>`}).join('')}
+ return`<button data-id="${esc(I.id)}" aria-pressed="${cur===I.id}"><span class="n">${esc(I.name)}</span><span class="p">${f(c.S)}</span><span class="c ${cl(c.chg)}">${ar(c.chg)}${sg(c.chg)} (${sg(c.chgp)}%)</span><span class="l">${c.cs?`PCR ${f(c.cs.pcr)} · Max pain ${f(c.cs.pain,0)}`:`R ${f(c.res?.v)} · S ${f(c.sup?.v)}`}</span></button>`}).join('')}
+const pct=(a,b)=>num(a)&&num(b)&&b?(a-b)/b*100:null;
+const chgOf=x=>pct(x.ltp??x.spot,x.prev_close);
+function bu(f){if(!f||!num(f.chg_pct)||!num(f.oi_chg_pct))return null;const p=f.chg_pct,o=f.oi_chg_pct;return p>=0?(o>=0?'Long build-up':'Short covering'):(o>=0?'Short build-up':'Long unwinding')}
+const buTag=t=>t?`<span class="tag ${t==='Long build-up'||t==='Short covering'?'tup':'tdn'}">${t}</span>`:'–';
+const bars=(rows,mx)=>rows.map(x=>`<div class="${cl(x.p)}"><b>${esc(x.n)}</b><span><i style="width:${Math.abs(x.p)/mx*100}%"></i></span><span style="text-align:right">${x.t??sg(x.p)+'%'}</span></div>`).join('');
 function overview(){
- $('ovT').innerHTML='<thead><tr><th>Index</th><th>Spot</th><th>Change</th><th>CPR range</th><th>CPR</th><th>Position</th><th>R1</th><th>S1</th><th>PCR</th><th>Max pain</th></tr></thead><tbody>'+D.indices.map(I=>{const c=calc(I);if(!c)return'';
-  return`<tr class="go" data-id="${esc(I.id)}"><td><b>${esc(I.name)}</b></td><td>${f(c.S)}</td><td class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chgp)}%</td><td>${f(c.cp.BC)} – ${f(c.cp.TC)}</td><td>${tag(c.cp.type)}</td><td>${c.pos}</td><td class="dn">${f(c.pv.Classic.R1)}</td><td class="up">${f(c.pv.Classic.S1)}</td><td>${c.cs?f(c.cs.pcr):'–'}</td><td>${c.cs?f(c.cs.pain,0):'–'}</td></tr>`}).join('')+'</tbody>';
- const st=D.stocks.map(s=>({s,p:(s.ltp-s.prev_close)/s.prev_close*100})).filter(x=>num(x.p)).sort((a,b)=>b.p-a.p),mx=Math.max(1,...st.map(x=>Math.abs(x.p)));
- const row=x=>`<div class="${cl(x.p)}"><b>${esc(x.s.sym)}</b><span><i style="width:${Math.abs(x.p)/mx*100}%"></i></span><span style="text-align:right">${sg(x.p)}%</span></div>`;
- $('gain').innerHTML=st.filter(x=>x.p>0).slice(0,5).map(row).join('')||'<p class="mut">None</p>';
- $('lose').innerHTML=st.filter(x=>x.p<0).reverse().slice(0,5).map(row).join('')||'<p class="mut">None</p>';}
+ $('ovT').innerHTML='<thead><tr><th>Index</th><th>Spot</th><th>Change</th><th>Futures basis</th><th>Futures</th><th>PCR</th><th>Max pain</th><th>Call wall</th><th>Put wall</th><th>Expiry</th></tr></thead><tbody>'+D.indices.map(I=>{const c=calc(I);if(!c)return'';const F=I.fut,cs=c.cs;
+  return`<tr class="go" data-id="${esc(I.id)}"><td><b>${esc(I.name)}</b></td><td>${f(c.S)}</td><td class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chgp)}%</td><td>${F&&num(F.basis_pct)?sg(F.basis_pct,2)+'%':'–'}</td><td>${buTag(bu(F))}</td><td>${cs?f(cs.pcr):'–'}</td><td>${cs?f(cs.pain,0):'–'}</td><td class="dn">${cs&&cs.mc?f(cs.mc.k,0):'–'}</td><td class="up">${cs&&cs.mp?f(cs.mp.k,0):'–'}</td><td>${I.expiry?esc(I.expiry):'–'}</td></tr>`}).join('')+'</tbody>';
+ const sec=(D.sectors||[]).filter(x=>num(x.chg_pct)).sort((a,b)=>b.chg_pct-a.chg_pct).map(x=>({n:x.name,p:x.chg_pct}));
+ $('sect').innerHTML=sec.length?bars(sec,Math.max(.01,...sec.map(x=>Math.abs(x.p)))):'<p class="mut">Sector data is not in the feed yet.</p>';
+ const st=D.stocks.map(s=>({n:s.sym,p:chgOf(s),s})).filter(x=>num(x.p)).sort((a,b)=>b.p-a.p),mx=Math.max(.01,...st.map(x=>Math.abs(x.p)));
+ const adv=st.filter(x=>x.p>0).length,dec=st.filter(x=>x.p<0).length,tot=st.length||1;
+ $('breadth').innerHTML=`<div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)"><i style="width:${adv/tot*100}%;background:var(--up)"></i><i style="width:${(tot-adv-dec)/tot*100}%"></i><i style="width:${dec/tot*100}%;background:var(--dn)"></i></div><p style="margin:8px 0 0;display:flex;justify-content:space-between"><span class="up"><b>${adv}</b> advancing</span><span class="mut">${tot-adv-dec} flat</span><span class="dn"><b>${dec}</b> declining</span></p>`;
+ const bc={};for(const s of D.stocks){const t=bu(s.fut);if(t)bc[t]=(bc[t]||0)+1}
+ const bl=['Long build-up','Short covering','Short build-up','Long unwinding'].map((n,i)=>({n,p:(i<2?1:-1)*(bc[n]||0),t:String(bc[n]||0)})),bm=Math.max(1,...bl.map(x=>Math.abs(x.p)));
+ $('bsum').innerHTML=Object.keys(bc).length?bars(bl,bm):'<p class="mut">Futures data is not in the feed yet.</p>';
+ $('gain').innerHTML=bars(st.filter(x=>x.p>0).slice(0,6),mx)||'<p class="mut">None</p>';
+ $('lose').innerHTML=bars(st.filter(x=>x.p<0).reverse().slice(0,6),mx)||'<p class="mut">None</p>';}
 function chips(el,sel,ids){$(el).innerHTML=ids.map(id=>{const I=inst(id);return I?`<button data-id="${esc(id)}" aria-pressed="${sel===id}">${esc(I.name)}</button>`:''}).join('')}
 let L=null;
 function levels(){const ids=D.indices.map(x=>x.id);if(cur.startsWith('eq:'))ids.push(cur);if(manual)ids.push('manual');chips('chipsL',cur,ids);
@@ -340,6 +420,9 @@ function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(opt
  $('chSub').textContent='ATM ± 10 strikes';const hasL=near.some(r=>num(r.c_ltp));
  $('chT').innerHTML=`<thead><tr><th>Call OI</th><th>Chg</th>${hasL?'<th>LTP</th>':''}<th style="text-align:center">Strike</th>${hasL?'<th>LTP</th>':''}<th>Chg</th><th>Put OI</th></tr></thead><tbody>`+near.map(r=>`<tr${r.k===atm.k?' class="pv"':''}><td style="text-align:right">${cmp(r.c_oi)}</td><td class="${cl(r.c_chg)}">${num(r.c_chg)?sg(r.c_chg/1e3,1)+'K':'–'}</td>${hasL?`<td>${f(r.c_ltp)}</td>`:''}<td style="text-align:center"><b>${f(r.k,0)}</b>${r.k===cs.pain?' ◆':''}</td>${hasL?`<td>${f(r.p_ltp)}</td>`:''}<td class="${cl(r.p_chg)}">${num(r.p_chg)?sg(r.p_chg/1e3,1)+'K':'–'}</td><td>${cmp(r.p_oi)}</td></tr>`).join('')+'</tbody>';
  if(O.filled!==optId+D.updated){$('gS').value=c.S;$('gK').value=atm.k;$('gT').value=num(I.dte)?I.dte:4;$('gV').value=iv?iv.toFixed(1):12;O.filled=optId+D.updated}
+ const ch=[];for(const r of I.chain){num(r.c_chg)&&ch.push({n:f(r.k,0)+' CE',p:-Math.abs(r.c_chg)*(r.c_chg>0?1:0)||0,v:r.c_chg,call:1});num(r.p_chg)&&ch.push({n:f(r.k,0)+' PE',v:r.p_chg})}
+ const top=ch.filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8),tm=Math.max(1,...top.map(x=>x.v));
+ $('oichg').innerHTML=top.length?top.map(x=>`<div class="${x.call?'dn':'up'}"><b>${x.n}</b><span><i style="width:${x.v/tm*100}%"></i></span><span style="text-align:right">+${cmp(x.v)}</span></div>`).join('')+'<p class="mut sm">Red: calls added (resistance building). Green: puts added (support building).</p>':'<p class="mut">No OI change in the feed.</p>';
  greeks();drawOI()}
 function greeks(){const v=i=>parseFloat($(i).value),g=bs(v('gS'),v('gK'),v('gT')/365,v('gR')/100,v('gV')/100);
  $('grT').innerHTML=g?'<thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead><tbody>'+[['Price','price',2],['Delta','delta',3],['Gamma','gamma',5],['Theta','theta',2],['Vega','vega',2],['Rho','rho',2]].map(x=>`<tr><td>${x[0]}</td><td>${f(g.c[x[1]],x[2])}</td><td>${f(g.p[x[1]],x[2])}</td></tr>`).join('')+'</tbody>':'<tr><td>Enter values above zero.</td></tr>'}
@@ -349,24 +432,38 @@ function drawOI(){if(!O||!O.near)return;const el=$('oi'),W=el.clientWidth;if(!W)
   if(a)g+=`<rect x="0" y="${y}" width="${W}" height="${rh}" class="fb" opacity=".14"/>`;
   g+=`<rect x="${mid-gap-cw}" y="${y+4}" width="${cw}" height="${rh-8}" rx="2" class="fr" opacity="${cs.mc&&r.k===cs.mc.k?1:.55}"/><rect x="${mid+gap}" y="${y+4}" width="${pw}" height="${rh-8}" rx="2" class="fs" opacity="${cs.mp&&r.k===cs.mp.k?1:.55}"/><text x="${mid}" y="${y+15}" text-anchor="middle" class="fi" style="font-weight:${a?700:500}">${f(r.k,0)}${r.k===cs.pain?' ◆':''}</text><text x="${mid-gap-cw-6}" y="${y+15}" text-anchor="end">${cmp(r.c_oi)}</text><text x="${mid+gap+pw+6}" y="${y+15}">${cmp(r.p_oi)}</text>`});
  el.innerHTML=g+'</svg>'}
-function equity(){const secs=[...new Set(D.stocks.map(s=>s.sector).filter(Boolean))].sort(),sel=$('sec').value;
- $('sec').innerHTML='<option value="">All sectors</option>'+secs.map(s=>`<option${s===sel?' selected':''}>${esc(s)}</option>`).join('');
- const q=$('q').value.trim().toLowerCase(),rows=D.stocks.filter(s=>(!sel||s.sector===sel)&&(!q||(s.sym+' '+s.name).toLowerCase().includes(q)));
- $('eqT').innerHTML='<thead><tr><th>Stock</th><th>LTP</th><th>Change</th><th>S2</th><th>S1</th><th>Pivot</th><th>R1</th><th>R2</th><th>CPR</th><th>Position</th><th>52-week range</th></tr></thead><tbody>'+rows.map(s=>{const c=calc(inst('eq:'+s.sym));if(!c)return'';const p=c.pv.Classic,w=s.w52&&s.w52.h>s.w52.l?Math.max(0,Math.min(1,(c.S-s.w52.l)/(s.w52.h-s.w52.l))):null;
-  return`<tr class="go" data-id="eq:${esc(s.sym)}"><td><b>${esc(s.sym)}</b><br><span class="mut sm">${esc(s.sector||'')}</span></td><td>${f(c.S)}</td><td class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chgp)}%</td><td class="up">${f(p.S2)}</td><td class="up">${f(p.S1)}</td><td><b>${f(p.P)}</b></td><td class="dn">${f(p.R1)}</td><td class="dn">${f(p.R2)}</td><td>${tag(c.cp.type)}</td><td>${c.pos}</td><td>${w==null?'–':`<span class="rng" title="${Math.round(w*100)}% of 52-week range"><i style="left:${w*68}px"></i></span>`}</td></tr>`}).join('')+'</tbody>';
- $('eqN').textContent=rows.length+' of '+D.stocks.length+' stocks.'}
-
+const SCR=[['all','All stocks',()=>1],['hi','Near 52-week high',(s,l)=>s.w52&&l>=s.w52.h*.98],['lo','Near 52-week low',(s,l)=>s.w52&&l<=s.w52.l*1.02],
+ ['vol','Volume spike',s=>num(s.vol)&&s.avg_vol>0&&s.vol/s.avg_vol>=1.5],['gu','Gap up',s=>s.day&&s.yday&&num(s.day.o)&&s.day.o>s.yday.c*1.005],['gd','Gap down',s=>s.day&&s.yday&&num(s.day.o)&&s.day.o<s.yday.c*.995],
+ ['pdh','Above yesterday\'s high',(s,l)=>s.yday&&l>s.yday.h],['pdl','Below yesterday\'s low',(s,l)=>s.yday&&l<s.yday.l],
+ ['ut','Uptrend',(s,l)=>num(s.dma20)&&num(s.dma50)&&l>s.dma20&&s.dma20>s.dma50],['dt','Downtrend',(s,l)=>num(s.dma20)&&num(s.dma50)&&l<s.dma20&&s.dma20<s.dma50]];
+let scr='all',fbu='All',track='options';
+function chipSet(el,items,sel){$(el).innerHTML=items.map(([id,n,c])=>`<button data-id="${esc(id)}" aria-pressed="${sel===id}">${esc(n)}${c==null?'':' · '+c}</button>`).join('')}
+function screeners(){const cnt=SCR.map(([id,n,fn])=>[id,n,D.stocks.filter(s=>fn(s,s.ltp)).length]);chipSet('chipsS',cnt,scr);
+ const fn=SCR.find(x=>x[0]===scr)[2],q=$('q').value.trim().toLowerCase();
+ const rows=D.stocks.filter(s=>fn(s,s.ltp)&&(!q||(s.sym+' '+s.name).toLowerCase().includes(q))).map(s=>({s,p:chgOf(s)})).sort((a,b)=>(b.p??-99)-(a.p??-99));
+ $('eqT').innerHTML='<thead><tr><th>Stock</th><th>LTP</th><th>Change</th><th>Volume vs avg</th><th>vs 20-day avg</th><th>vs 50-day avg</th><th>Yesterday high</th><th>Yesterday low</th><th>52-week range</th></tr></thead><tbody>'+rows.slice(0,250).map(({s,p})=>{const l=s.ltp,w=s.w52&&s.w52.h>s.w52.l?Math.max(0,Math.min(1,(l-s.w52.l)/(s.w52.h-s.w52.l))):null,vr=num(s.vol)&&s.avg_vol>0?s.vol/s.avg_vol:null,d2=pct(l,s.dma20),d5=pct(l,s.dma50);
+  return`<tr class="go" data-id="eq:${esc(s.sym)}"><td><b>${esc(s.sym)}</b></td><td>${f(l)}</td><td class="${cl(p)}">${ar(p)}${sg(p)}%</td><td>${vr==null?'–':`<b class="${vr>=1.5?'up':''}">${f(vr,1)}×</b>`}</td><td class="${cl(d2)}">${d2==null?'–':sg(d2,1)+'%'}</td><td class="${cl(d5)}">${d5==null?'–':sg(d5,1)+'%'}</td><td>${f(s.yday?.h)}</td><td>${f(s.yday?.l)}</td><td>${w==null?'–':`<span class="rng" title="${Math.round(w*100)}% of 52-week range"><i style="left:${w*68}px"></i></span>`}</td></tr>`}).join('')+'</tbody>';
+ $('eqN').textContent=rows.length+' of '+D.stocks.length+' stocks match.'+(D.stocks.some(s=>num(s.dma20))?'':' Volume and moving-average columns fill in once the live feed is connected.')}
+function futures(){const all=[...D.indices.map(I=>({n:I.name,id:I.id,F:I.fut})),...D.stocks.map(s=>({n:s.sym,id:'eq:'+s.sym,F:s.fut}))].filter(x=>x.F).map(x=>({...x,b:bu(x.F)}));
+ const types=['All','Long build-up','Short build-up','Short covering','Long unwinding'];chipSet('chipsF',types.map(t=>[t,t,t==='All'?all.length:all.filter(x=>x.b===t).length]),fbu);
+ const q=$('fq').value.trim().toLowerCase(),rows=all.filter(x=>(fbu==='All'||x.b===fbu)&&(!q||x.n.toLowerCase().includes(q))).sort((a,b)=>Math.abs(b.F.oi_chg_pct??0)-Math.abs(a.F.oi_chg_pct??0));
+ $('fuT').innerHTML=all.length?'<thead><tr><th>Contract</th><th>Futures LTP</th><th>Change</th><th>Open interest</th><th>OI change</th><th>Basis</th><th>Reading</th><th>Lot</th><th>Expiry</th></tr></thead><tbody>'+rows.map(({n,id,F,b})=>`<tr class="go" data-id="${esc(id)}"><td><b>${esc(n)}</b></td><td>${f(F.ltp)}</td><td class="${cl(F.chg_pct)}">${ar(F.chg_pct)}${sg(F.chg_pct)}%</td><td>${cmp(F.oi)}</td><td class="${cl(F.oi_chg_pct)}">${num(F.oi_chg_pct)?sg(F.oi_chg_pct,1)+'%':'–'}</td><td>${num(F.basis_pct)?sg(F.basis_pct,2)+'%':'–'}</td><td>${buTag(b)}</td><td>${F.lot??'–'}</td><td>${esc(F.expiry||'–')}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>Futures data is not in the feed yet.</td></tr></tbody>';
+ $('fuN').textContent=all.length?rows.length+' contracts, sorted by size of OI change. Near-month contracts only.':''}
+function learn(){chipSet('chipsT',[['options','Options from zero'],['futures','Futures basics'],['charts','Equity and charts'],['risk','Risk and psychology'],['books','Books to read']],track);document.querySelectorAll('.track').forEach(t=>t.hidden=t.dataset.t!==track)}
 /* ---------- routing and events ---------- */
-const VIEWS=['overview','levels','options','equity','learn'];
+const VIEWS=['overview','options','futures','screeners','levels','learn'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
  for(const n of VIEWS)$('v-'+n).hidden=n!==v;document.querySelector('.band .top').hidden=v!=='overview';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(D){drawMap();drawOI()}}
 function pick(id,go){cur=id;if(D.indices.some(x=>x.id===id))optId=id;save();render();if(go){location.hash='levels';scrollTo(0,0)}}
 $('idx').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id,true)};
-$('ovT').onclick=$('eqT').onclick=e=>{const r=e.target.closest('tr.go');r&&pick(r.dataset.id,true)};
+$('ovT').onclick=$('eqT').onclick=$('fuT').onclick=e=>{const r=e.target.closest('tr.go');r&&pick(r.dataset.id,true)};
 $('chipsL').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
 $('chipsO').onclick=e=>{const b=e.target.closest('button');if(b){optId=b.dataset.id;save();options()}};
-$('q').oninput=$('sec').onchange=equity;
+$('q').oninput=screeners;$('fq').oninput=futures;
+$('chipsS').onclick=e=>{const b=e.target.closest('button');if(b){scr=b.dataset.id;screeners()}};
+$('chipsF').onclick=e=>{const b=e.target.closest('button');if(b){fbu=b.dataset.id;futures()}};
+$('chipsT').onclick=e=>{const b=e.target.closest('button');if(b){track=b.dataset.id;learn()}};learn();
 for(const i of['gS','gK','gT','gV','gR'])$(i).oninput=greeks;
 $('mGo').onclick=()=>{const v=i=>parseFloat($(i).value),h=v('mH'),l=v('mL'),c=v('mC');if(!(h>=l&&l>0&&c>0)){toast('Enter high, low and close (high at least low)');return}
  manual={id:'manual',name:$('mN').value.trim().toUpperCase()||'My numbers',spot:v('mS')>0?v('mS'):c,prev:{h,l,c},prev_close:c};pick('manual');scrollTo({top:$('chipsL').offsetTop-80})};

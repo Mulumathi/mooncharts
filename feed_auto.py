@@ -4,21 +4,22 @@
 # Uses the Upstox Analytics Token (read-only, valid one year), stored
 # as the repository secret UPSTOX_TOKEN. Publishes data.json to the
 # "data" branch of this repository, which the website reads.
+# Covers: 5 indices with option chains, index and stock futures,
+# every NSE F&O stock, and the main sector indices.
 # Local test:  set UPSTOX_TOKEN=...  then  python feed_auto.py --no-push
 # ============================================================
-import os
-import gzip, json, subprocess, sys, time
+import gzip, json, os, subprocess, sys, time
 from datetime import datetime, date, timedelta
 from pathlib import Path
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 import requests
 
-OUT_FILE   = Path("data.json")
-INTERVAL   = 180                         # seconds between updates
-STRIKES_EACH_SIDE = 25                   # strikes kept around ATM
+OUT_FILE = Path("data.json")
+INTERVAL = 180                 # seconds between updates
+STRIKES_EACH_SIDE = 25
 BASE = "https://api.upstox.com/v2"
-IST  = ZoneInfo("Asia/Kolkata")
+IST = ZoneInfo("Asia/Kolkata")
 
 INDICES = [  # id, display name, exchange, Upstox instrument key, strike step
     ("nifty",     "Nifty 50",      "NSE", "NSE_INDEX|Nifty 50",           50),
@@ -27,13 +28,12 @@ INDICES = [  # id, display name, exchange, Upstox instrument key, strike step
     ("finnifty",  "Fin Nifty",     "NSE", "NSE_INDEX|Nifty Fin Service",  50),
     ("midcap",    "Midcap Select", "NSE", "NSE_INDEX|NIFTY MID SELECT",   25),
 ]
-STOCKS = {  # NSE symbol: sector. Add any F&O stock here.
-    "RELIANCE": "Energy", "HDFCBANK": "Banks", "ICICIBANK": "Banks", "SBIN": "Banks",
-    "AXISBANK": "Banks", "KOTAKBANK": "Banks", "INFY": "IT", "TCS": "IT", "HCLTECH": "IT",
-    "ITC": "FMCG", "HINDUNILVR": "FMCG", "LT": "Capital goods", "BHARTIARTL": "Telecom",
-    "MARUTI": "Auto", "M&M": "Auto", "SUNPHARMA": "Pharma", "BAJFINANCE": "Finance",
-    "TATASTEEL": "Metals", "NTPC": "Power", "TITAN": "Consumer",
-}
+SECTORS = ["Nifty Bank", "Nifty IT", "Nifty Auto", "Nifty Pharma", "Nifty FMCG", "Nifty Metal",
+           "Nifty Realty", "Nifty Energy", "Nifty PSU Bank", "Nifty Fin Service", "Nifty Media", "Nifty Infra"]
+
+M = {}        # instrument master, loaded once per run
+HIST = {}     # daily-candle statistics, loaded once per run
+EXP = {}      # nearest option expiry per index, per day
 
 def headers():
     tok = os.environ.get("UPSTOX_TOKEN", "").strip()
@@ -42,56 +42,99 @@ def headers():
     return {"Accept": "application/json", "Authorization": f"Bearer {tok}"}
 
 def get(path, **params):
-    r = requests.get(BASE + path, headers=headers(), params=params, timeout=15)
-    if r.status_code == 401:
-        sys.exit("Upstox rejected the token (expired or revoked). Create a new Analytics Token and update the UPSTOX_TOKEN secret.")
-    if r.status_code != 200:
-        raise RuntimeError(f"{path} -> HTTP {r.status_code}: {r.text[:200]}")
-    return r.json()["data"]
+    for attempt in range(4):
+        r = requests.get(BASE + path, headers=headers(), params=params, timeout=20)
+        if r.status_code == 429:
+            time.sleep(3 * (attempt + 1)); continue
+        if r.status_code == 401:
+            sys.exit("Upstox rejected the token (expired or revoked). Create a new Analytics Token and update the UPSTOX_TOKEN secret.")
+        if r.status_code != 200:
+            raise RuntimeError(f"{path} -> HTTP {r.status_code}: {r.text[:200]}")
+        return r.json()["data"]
+    raise RuntimeError(f"{path} -> rate limited")
 
-def stock_keys():
-    """Symbol -> (instrument_key, name) from the Upstox instrument file, cached for the day."""
-    cache = Path("mooncharts_instruments.json")
-    if cache.exists() and date.fromtimestamp(cache.stat().st_mtime) == date.today():
-        return json.loads(cache.read_text())
-    raw = requests.get("https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz", timeout=60).content
-    out = {}
-    for i in json.loads(gzip.decompress(raw)):
-        if i.get("segment") == "NSE_EQ" and i.get("instrument_type") == "EQ" and i.get("trading_symbol") in STOCKS:
-            out[i["trading_symbol"]] = [i["instrument_key"], i.get("name", i["trading_symbol"])]
-    cache.write_text(json.dumps(out))
-    return out
+def load_master():
+    raw = requests.get("https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz", timeout=90).content
+    rows = json.loads(gzip.decompress(raw))
+    today_ms = datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0).timestamp() * 1000
+    eq, futs, sect = {}, {}, {}
+    want = {("NSE_INDEX|" + s).lower(): s for s in SECTORS}
+    for i in rows:
+        seg, typ, key = i.get("segment"), i.get("instrument_type"), i.get("instrument_key", "")
+        if seg == "NSE_EQ" and typ == "EQ":
+            eq[key] = (i.get("trading_symbol"), i.get("name") or i.get("trading_symbol"))
+        elif seg == "NSE_FO" and typ == "FUT" and i.get("underlying_key") and (i.get("expiry") or 0) >= today_ms:
+            u = i["underlying_key"]
+            if u not in futs or i["expiry"] < futs[u]["expiry"]:
+                futs[u] = {"key": key, "expiry": i["expiry"], "lot": i.get("lot_size")}
+        elif seg == "NSE_INDEX" and key.lower() in want:
+            sect[want[key.lower()]] = key
+    M.update(eq=eq, futs=futs, sect=sect, stocks=sorted(u for u in futs if u in eq))
+    print(f"master: {len(M['stocks'])} F&O stocks, {len(futs)} futures, {len(sect)} sector indices")
+    if not futs:
+        s = next((i for i in rows if i.get("segment") == "NSE_FO"), None)
+        print("  no futures matched; sample NSE_FO record fields:", sorted(s.keys()) if s else "none")
 
 def quotes(keys):
-    """instrument_key -> quote. The response is keyed 'SEGMENT:SYMBOL', so map back by instrument_token."""
     out = {}
     for n in range(0, len(keys), 400):
         for q in get("/market-quote/quotes", instrument_key=",".join(keys[n:n + 400])).values():
             out[q["instrument_token"]] = q
     return out
 
-def daily(key, days=370):
-    """Completed daily candles, newest first: [timestamp, open, high, low, close, volume, oi]."""
-    to, frm = date.today(), date.today() - timedelta(days=days)
-    return get(f"/historical-candle/{quote(key, safe='')}/day/{to}/{frm}")["candles"]
+def load_history(keys, now):
+    """Per instrument: previous session, 52-week range, averages, previous open interest."""
+    today, frm = now.date().isoformat(), (now.date() - timedelta(days=370)).isoformat()
+    for n, key in enumerate(keys):
+        try:
+            c = get(f"/historical-candle/{quote(key, safe='')}/day/{today}/{frm}")["candles"]
+            past = [x for x in c if x[0][:10] < today]      # newest first
+            if not past:
+                continue
+            cl = [x[4] for x in past]
+            HIST[key] = {"yday": {"h": past[0][2], "l": past[0][3], "c": past[0][4]},
+                         "w52": {"h": max(x[2] for x in past[:250]), "l": min(x[3] for x in past[:250])},
+                         "avg_vol": round(sum(x[5] for x in past[:20]) / min(20, len(past))),
+                         "dma20": round(sum(cl[:20]) / min(20, len(cl)), 2),
+                         "dma50": round(sum(cl[:50]) / min(50, len(cl)), 2),
+                         "prev_oi": past[0][6] if len(past[0]) > 6 else None}
+        except Exception as e:
+            if n < 3:
+                print(f"  history failed for {key}: {e}")
+        time.sleep(0.15)
+    print(f"history: {len(HIST)} of {len(keys)} instruments")
 
-def session_for_levels(key, q, now):
-    """High/low/close the levels are built from, plus the 52-week range.
-    During the session: the previous trading day. After 15:35: today's session, for tomorrow."""
-    today = now.date().isoformat()
-    past = [c for c in daily(key) if c[0][:10] < today]
-    w52 = {"h": max(c[2] for c in past[:250]), "l": min(c[3] for c in past[:250])} if past else None
-    o = q.get("ohlc") or {}
-    after_close = (now.hour, now.minute) >= (15, 35) and o.get("high") and o.get("low")
-    if after_close:
-        return {"h": o["high"], "l": o["low"], "c": q["last_price"]}, w52
-    c = past[0]
-    return {"h": c[2], "l": c[3], "c": c[4]}, w52
+def after_close(now):
+    return now.weekday() < 5 and (now.hour, now.minute) >= (15, 35)
+
+def price_row(key, q, now):
+    """Fields shared by indices and stocks. 'prev' is the session the levels are built from."""
+    h, o = HIST.get(key), q.get("ohlc") or {}
+    ltp = q["last_price"]
+    day = {"o": o.get("open"), "h": o.get("high"), "l": o.get("low")}
+    yday = h["yday"] if h else None
+    prev = {"h": day["h"], "l": day["l"], "c": ltp} if (after_close(now) and day["h"] and day["l"]) or not yday else yday
+    return {"prev_close": round(ltp - (q.get("net_change") or 0), 2), "day": day, "yday": yday, "prev": prev,
+            "w52": h["w52"] if h else None}
+
+def fut_row(ukey, spot, fq):
+    f = M["futs"].get(ukey)
+    q = fq.get(f["key"]) if f else None
+    if not q or not q.get("last_price"):
+        return None
+    ltp, oi, h = q["last_price"], q.get("oi"), HIST.get(f["key"]) or {}
+    poi, pc = h.get("prev_oi"), ltp - (q.get("net_change") or 0)
+    return {"ltp": ltp, "chg_pct": round((ltp - pc) / pc * 100, 2) if pc else None, "oi": oi,
+            "oi_chg_pct": round((oi - poi) / poi * 100, 2) if oi and poi else None,
+            "basis_pct": round((ltp - spot) / spot * 100, 3) if spot else None,
+            "expiry": datetime.fromtimestamp(f["expiry"] / 1000, IST).date().isoformat(), "lot": f["lot"]}
 
 def nearest_expiry(key, now):
-    exps = sorted({c["expiry"] for c in get("/option/contract", instrument_key=key)})
-    live = [e for e in exps if e >= now.date().isoformat()]
-    return live[0] if live else None
+    d = now.date().isoformat()
+    if EXP.get(key, ("", ""))[0] != d:
+        exps = sorted({c["expiry"] for c in get("/option/contract", instrument_key=key)})
+        EXP[key] = (d, next((e for e in exps if e >= d), None))
+    return EXP[key][1]
 
 def chain(key, expiry, spot, step):
     rows = []
@@ -102,44 +145,55 @@ def chain(key, expiry, spot, step):
         ce, pe = r.get("call_options") or {}, r.get("put_options") or {}
         cm, pm = ce.get("market_data") or {}, pe.get("market_data") or {}
         cg, pg = ce.get("option_greeks") or {}, pe.get("option_greeks") or {}
-        rows.append({"k": k,
-            "c_oi": cm.get("oi", 0), "p_oi": pm.get("oi", 0),
+        rows.append({"k": k, "c_oi": cm.get("oi", 0), "p_oi": pm.get("oi", 0),
             "c_chg": cm.get("oi", 0) - cm.get("prev_oi", 0), "p_chg": pm.get("oi", 0) - pm.get("prev_oi", 0),
-            "c_ltp": cm.get("ltp"), "p_ltp": pm.get("ltp"), "c_iv": cg.get("iv"), "p_iv": pg.get("iv")})
+            "c_ltp": cm.get("ltp"), "p_ltp": pm.get("ltp"), "c_iv": cg.get("iv") or None, "p_iv": pg.get("iv") or None})
     return sorted(rows, key=lambda x: x["k"])
 
 def build():
     now = datetime.now(IST)
-    sk = stock_keys()
-    q = quotes([i[3] for i in INDICES] + [v[0] for v in sk.values()])
-    out = {"updated": now.isoformat(timespec="seconds"), "source": "Upstox API", "indices": [], "stocks": []}
+    if not M:
+        load_master()
+    ikeys = [i[3] for i in INDICES]
+    fkeys = [f["key"] for u, f in M["futs"].items() if u in M["stocks"] or u in ikeys]
+    if not HIST:
+        load_history(ikeys + M["stocks"] + fkeys, now)
+    q = quotes(ikeys + M["stocks"] + list(M["sect"].values()))
+    fq = quotes(fkeys) if fkeys else {}
+    out = {"updated": now.isoformat(timespec="seconds"), "source": "Upstox API", "indices": [], "stocks": [], "sectors": []}
     for id_, name, exch, key, step in INDICES:
         try:
-            x = q[key]; prev, w52 = session_for_levels(key, x, now)
-            exp = nearest_expiry(key, now)
-            dte = None
+            x = q[key]; row = {"id": id_, "name": name, "exch": exch, "step": step, "spot": x["last_price"]}
+            row.update(price_row(key, x, now)); row["fut"] = fut_row(key, x["last_price"], fq)
+            exp = nearest_expiry(key, now); dte = None
             if exp:
                 end = datetime.fromisoformat(exp + "T15:30:00").replace(tzinfo=IST)
                 dte = max(0.05, round((end - now).total_seconds() / 86400, 2))
-            out["indices"].append({"id": id_, "name": name, "exch": exch, "step": step,
-                "spot": x["last_price"], "prev_close": x["last_price"] - x["net_change"],
-                "prev": prev, "w52": w52, "expiry": exp, "dte": dte,
-                "chain": chain(key, exp, x["last_price"], step) if exp else []})
+            row.update(expiry=exp, dte=dte, chain=chain(key, exp, x["last_price"], step) if exp else [])
+            out["indices"].append(row)
         except Exception as e:
             print(f"  skipped {name}: {e}")
-    for sym, (key, name) in sk.items():
-        try:
-            x = q[key]; prev, w52 = session_for_levels(key, x, now)
-            out["stocks"].append({"sym": sym, "name": name, "sector": STOCKS[sym], "ltp": x["last_price"],
-                "prev_close": x["last_price"] - x["net_change"], "prev": prev, "w52": w52})
-        except Exception as e:
-            print(f"  skipped {sym}: {e}")
+    for key in M["stocks"]:
+        x = q.get(key)
+        if not x or not x.get("last_price"):
+            continue
+        sym, name = M["eq"][key]; h = HIST.get(key) or {}
+        row = {"sym": sym, "name": name, "ltp": x["last_price"], "vol": x.get("volume"),
+               "avg_vol": h.get("avg_vol"), "dma20": h.get("dma20"), "dma50": h.get("dma50")}
+        row.update(price_row(key, x, now)); row["fut"] = fut_row(key, x["last_price"], fq)
+        out["stocks"].append(row)
+    for name, key in M["sect"].items():
+        x = q.get(key)
+        if x and x.get("last_price"):
+            pc = x["last_price"] - (x.get("net_change") or 0)
+            out["sectors"].append({"name": name.replace("Nifty ", ""), "chg_pct": round((x["last_price"] - pc) / pc * 100, 2)})
     if not out["indices"]:
         raise RuntimeError("no index data returned")
     tmp = OUT_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(out, separators=(",", ":")))
     tmp.replace(OUT_FILE)
-    print(f"{now:%H:%M:%S}  wrote {OUT_FILE}  ({len(out['indices'])} indices, {len(out['stocks'])} stocks)")
+    nf = sum(1 for s in out["stocks"] if s["fut"])
+    print(f"{now:%H:%M:%S}  {len(out['indices'])} indices, {len(out['stocks'])} stocks ({nf} with futures), {len(out['sectors'])} sectors")
 
 def publish():
     """Put data.json on the 'data' branch as a single commit (no history build-up)."""
