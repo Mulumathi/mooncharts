@@ -73,6 +73,10 @@ tr.pv td{background:var(--tint);font-weight:600}
 td.near{box-shadow:inset 0 0 0 2px var(--brand);border-radius:4px}
 tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--sf)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--sf);color:var(--mut)}
+.fr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-bottom:8px}.fr .btn{min-height:44px}
+.fbar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}.fbar label{min-width:150px;flex:1}.fbar .btn{min-height:44px}
+.sb{all:unset;cursor:pointer;font:inherit;color:inherit}.sb:hover{color:var(--brand)}
+@media(max-width:600px){.fr{grid-template-columns:1fr 1fr}.fr select:first-child{grid-column:1/-1}}
 .tag.tup{background:light-dark(#dff3e7,#123524);color:var(--up)}.tag.tdn{background:light-dark(#fbe3e3,#3d1518);color:var(--dn)}
 .tag.nar{background:var(--tint);color:var(--brand)}.tag.wide{background:light-dark(#fdeccd,#3a2c0c);color:var(--warn)}
 .read{border-left:3px solid var(--brand);background:var(--tint);padding:12px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
@@ -204,10 +208,17 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 </section>
 
 <section class="view" id="v-screeners" hidden>
-  <div class="hd"><div><h2>Stock screeners</h2><p>Every NSE F&amp;O stock, filtered by what it is doing today. Select a row for its support and resistance levels.</p></div></div>
+  <div class="hd"><div><h2>Stock screener</h2><p>Every NSE stock. Start from a ready-made screen or build your own filters. Select a row for its support and resistance levels.</p></div></div>
   <div class="chips" id="chipsS"></div>
-  <div class="fields" style="max-width:300px;margin-bottom:16px"><label>Search<input id="q" placeholder="Symbol or name" autocomplete="off"></label></div>
-  <div class="card scroll" style="padding:0;max-height:720px"><table id="eqT"></table></div>
+  <div class="card" style="margin-bottom:16px">
+    <h3>Your filters <small>a stock must pass all of them</small></h3>
+    <div id="fb"></div>
+    <div class="fbar"><button class="btn pri" id="fAdd">Add filter</button><button class="btn" id="fClr">Clear all</button>
+      <label>Universe<select id="uniS"><option value="all">All NSE stocks</option><option value="fo">F&amp;O stocks only</option></select></label>
+      <label id="secW" hidden>Sector<select id="secS"></select></label>
+      <label>Search<input id="q" placeholder="Symbol or name" autocomplete="off"></label></div>
+  </div>
+  <div class="card scroll" style="padding:0;max-height:760px"><table id="eqT"></table></div>
   <p class="mut sm" id="eqN"></p>
 </section>
 
@@ -303,7 +314,7 @@ function bs(S,K,T,r,v){if(!(S>0&&K>0&&T>0&&v>0))return null;const q=Math.sqrt(T)
 /* ---------- data ---------- */
 function inst(id){if(!D)return null;
  if(id==='manual')return manual;
- if(id.startsWith('eq:')){const s=D.stocks.find(x=>x.sym===id.slice(3));return s&&{id,name:s.sym,full:s.name,spot:s.ltp,prev:s.prev,prev_close:s.prev_close,w52:s.w52,chain:null,stock:true}}
+ if(id.startsWith('eq:')){const s=(ALL&&ALL.find(x=>x.sym===id.slice(3)))||D.stocks.find(x=>x.sym===id.slice(3));return s&&{id,name:s.sym,full:s.name,spot:s.ltp,prev:s.prev,prev_close:s.prev_close,w52:s.w52,chain:null,stock:true}}
  return D.indices.find(x=>x.id===id)}
 function calc(I){if(!I||!I.prev)return null;const{h:H,l:L,c:C}=I.prev;if(!(H>0&&L>0&&C>0&&H>=L))return null;
  const S=num(I.spot)&&I.spot>0?I.spot:C,pv=pivots(H,L,C),cp=cprOf(H,L,C),cs=chainStats(I.chain,S),lv=[];
@@ -398,18 +409,37 @@ function drawOI(){if(!O||!O.near)return;const el=$('oi'),W=el.clientWidth;if(!W)
   if(a)g+=`<rect x="0" y="${y}" width="${W}" height="${rh}" class="fb" opacity=".14"/>`;
   g+=`<rect x="${mid-gap-cw}" y="${y+4}" width="${cw}" height="${rh-8}" rx="2" class="fr" opacity="${cs.mc&&r.k===cs.mc.k?1:.55}"/><rect x="${mid+gap}" y="${y+4}" width="${pw}" height="${rh-8}" rx="2" class="fs" opacity="${cs.mp&&r.k===cs.mp.k?1:.55}"/><text x="${mid}" y="${y+15}" text-anchor="middle" class="fi" style="font-weight:${a?700:500}">${f(r.k,0)}${r.k===cs.pain?' ◆':''}</text><text x="${mid-gap-cw-6}" y="${y+15}" text-anchor="end">${cmp(r.c_oi)}</text><text x="${mid+gap+pw+6}" y="${y+15}">${cmp(r.p_oi)}</text>`});
  el.innerHTML=g+'</svg>'}
-const SCR=[['all','All stocks',()=>1],['hi','Near 52-week high',(s,l)=>s.w52&&l>=s.w52.h*.98],['lo','Near 52-week low',(s,l)=>s.w52&&l<=s.w52.l*1.02],
- ['vol','Volume spike',s=>num(s.vol)&&s.avg_vol>0&&s.vol/s.avg_vol>=1.5],['gu','Gap up',s=>s.day&&s.yday&&num(s.day.o)&&s.day.o>s.yday.c*1.005],['gd','Gap down',s=>s.day&&s.yday&&num(s.day.o)&&s.day.o<s.yday.c*.995],
- ['pdh','Above yesterday\'s high',(s,l)=>s.yday&&l>s.yday.h],['pdl','Below yesterday\'s low',(s,l)=>s.yday&&l<s.yday.l],
- ['ut','Uptrend',(s,l)=>num(s.dma20)&&num(s.dma50)&&l>s.dma20&&s.dma20>s.dma50],['dt','Downtrend',(s,l)=>num(s.dma20)&&num(s.dma50)&&l<s.dma20&&s.dma20<s.dma50]];
 let scr='all',fbu='All',track='options';
 function chipSet(el,items,sel){$(el).innerHTML=items.map(([id,n,c])=>`<button data-id="${esc(id)}" aria-pressed="${sel===id}">${esc(n)}${c==null?'':' · '+c}</button>`).join('')}
-function screeners(){const cnt=SCR.map(([id,n,fn])=>[id,n,D.stocks.filter(s=>fn(s,s.ltp)).length]);chipSet('chipsS',cnt,scr);
- const fn=SCR.find(x=>x[0]===scr)[2],q=$('q').value.trim().toLowerCase();
- const rows=D.stocks.filter(s=>fn(s,s.ltp)&&(!q||(s.sym+' '+s.name).toLowerCase().includes(q))).map(s=>({s,p:chgOf(s)})).sort((a,b)=>(b.p??-99)-(a.p??-99));
- $('eqT').innerHTML='<thead><tr><th>Stock</th><th>LTP</th><th>Change</th><th>Volume vs avg</th><th>vs 20-day avg</th><th>vs 50-day avg</th><th>Yesterday high</th><th>Yesterday low</th><th>52-week range</th></tr></thead><tbody>'+rows.slice(0,250).map(({s,p})=>{const l=s.ltp,w=s.w52&&s.w52.h>s.w52.l?Math.max(0,Math.min(1,(l-s.w52.l)/(s.w52.h-s.w52.l))):null,vr=num(s.vol)&&s.avg_vol>0?s.vol/s.avg_vol:null,d2=pct(l,s.dma20),d5=pct(l,s.dma50);
-  return`<tr class="go" data-id="eq:${esc(s.sym)}"><td><b>${esc(s.sym)}</b></td><td>${f(l)}</td><td class="${cl(p)}">${ar(p)}${sg(p)}%</td><td>${vr==null?'–':`<b class="${vr>=1.5?'up':''}">${f(vr,1)}×</b>`}</td><td class="${cl(d2)}">${d2==null?'–':sg(d2,1)+'%'}</td><td class="${cl(d5)}">${d5==null?'–':sg(d5,1)+'%'}</td><td>${f(s.yday?.h)}</td><td>${f(s.yday?.l)}</td><td>${w==null?'–':`<span class="rng" title="${Math.round(w*100)}% of 52-week range"><i style="left:${w*68}px"></i></span>`}</td></tr>`}).join('')+'</tbody>';
- $('eqN').textContent=rows.length+' of '+D.stocks.length+' stocks match.'+(D.stocks.some(s=>num(s.dma20))?'':' Volume and moving-average columns fill in once the live feed is connected.')}
+let ALL=null,ALLt='';
+async function loadStocks(){for(const u of['https://raw.githubusercontent.com/Mulumathi/mooncharts/data/stocks.json','stocks.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(!j.rows||!j.rows.length)continue;
+  const c=j.cols;ALL=j.rows.map(r=>{const o={};c.forEach((k,i)=>o[k]=r[i]);return{sym:o.sym,name:o.name,ltp:o.ltp,prev_close:o.pc,day:{o:o.o,h:o.h,l:o.l},yday:num(o.yh)?{h:o.yh,l:o.yl,c:o.yc}:null,prev:num(o.ph)?{h:o.ph,l:o.pl,c:o.pcl}:null,w52:num(o.wh)?{h:o.wh,l:o.wl}:null,vol:o.vol,avg_vol:o.av,dma20:o.d20,dma50:o.d50,dma200:o.d200,rsi:o.rsi,c5:o.c5,c21:o.c21,c63:o.c63,c250:o.c250,fo:o.fo,sec:o.sec,pe:o.pe,pb:o.pb,roe:o.roe,roce:o.roce}});ALLt=j.updated;screeners();return}catch(e){}}}
+const uni=()=>ALL||D.stocks.map(s=>({...s,fo:1}));
+const FLD=[['ltp','Price (₹)',s=>s.ltp,2],['chg','Change today %',s=>chgOf(s),2],['volx','Volume × 20-day average',s=>num(s.vol)&&s.avg_vol>0?s.vol/s.avg_vol:null,1],['to','Turnover today (₹ crore)',s=>num(s.vol)?s.vol*s.ltp/1e7:null,1],
+ ['gap','Gap at open %',s=>s.day&&s.yday?pct(s.day.o,s.yday.c):null,2],['ayh','% above yesterday\'s high',s=>s.yday?pct(s.ltp,s.yday.h):null,2],['ayl','% above yesterday\'s low',s=>s.yday?pct(s.ltp,s.yday.l):null,2],
+ ['d20','% from 20-day average',s=>pct(s.ltp,s.dma20),1],['d50','% from 50-day average',s=>pct(s.ltp,s.dma50),1],['d200','% from 200-day average',s=>pct(s.ltp,s.dma200),1],['x25','20-day vs 50-day average %',s=>pct(s.dma20,s.dma50),1],
+ ['rsi','RSI (14-day)',s=>s.rsi,1],['fh','% below 52-week high',s=>s.w52?(s.w52.h-s.ltp)/s.w52.h*100:null,1],['fl','% above 52-week low',s=>s.w52?pct(s.ltp,s.w52.l):null,1],
+ ['r1w','1-week return %',s=>pct(s.ltp,s.c5),1],['r1m','1-month return %',s=>pct(s.ltp,s.c21),1],['r3m','3-month return %',s=>pct(s.ltp,s.c63),1],['r1y','1-year return %',s=>pct(s.ltp,s.c250),1],
+ ['pe','P/E',s=>s.pe,1],['pb','P/B',s=>s.pb,1],['roe','ROE %',s=>s.roe,1],['roce','ROCE %',s=>s.roce,1]];
+const FM=Object.fromEntries(FLD.map(x=>[x[0],x]));
+const PRE=[['Liquid movers',[['to','>',5]]],['Near 52-week high',[['fh','<',2],['to','>',5]]],['Near 52-week low',[['fl','<',2],['to','>',5]]],['Volume spike',[['volx','>',2],['to','>',5]]],['Gap up',[['gap','>',1],['to','>',5]]],['Gap down',[['gap','<',-1],['to','>',5]]],
+ ['Above yesterday\'s high',[['ayh','>',0],['to','>',5]]],['Below yesterday\'s low',[['ayl','<',0],['to','>',5]]],['Uptrend',[['d20','>',0],['x25','>',0],['d200','>',0],['to','>',5]]],['Downtrend',[['d20','<',0],['x25','<',0],['d200','<',0],['to','>',5]]],
+ ['RSI oversold',[['rsi','<',30],['to','>',5]]],['RSI overbought',[['rsi','>',70],['to','>',5]]],['1-month momentum',[['r1m','>',10],['d50','>',0],['to','>',5]]],['Quality at a fair price',[['roe','>',18],['pe','<',25],['pe','>',0]]],['High ROCE',[['roce','>',25],['to','>',2]]]];
+let flt=[['to','>',5]],sortK='chg',sortD=-1,uniF='all',secF='',preN='Liquid movers';
+try{const z=JSON.parse(localStorage.getItem('mooncharts.scr')||'null');if(z&&Array.isArray(z.flt)){flt=z.flt.filter(x=>FM[x[0]]);uniF=z.uniF||'all';preN=z.preN||''}}catch(e){}
+function screeners(){const U=uni(),hasF=U.some(s=>num(s.pe)),secs=[...new Set(U.map(s=>s.sec).filter(Boolean))].sort();
+ $('chipsS').innerHTML=PRE.filter(p=>hasF||!p[1].some(x=>['pe','pb','roe','roce'].includes(x[0]))).map(p=>`<button data-p="${esc(p[0])}" aria-pressed="${preN===p[0]}">${esc(p[0])}</button>`).join('');
+ $('fb').innerHTML=flt.map((x,i)=>`<div class="fr"><select data-i="${i}" data-k="f" aria-label="Field">${FLD.filter(z=>hasF||!['pe','pb','roe','roce'].includes(z[0])||z[0]===x[0]).map(z=>`<option value="${z[0]}"${z[0]===x[0]?' selected':''}>${esc(z[1])}</option>`).join('')}</select><select data-i="${i}" data-k="o" aria-label="Condition"><option${x[1]==='>'?' selected':''} value=">">is above</option><option${x[1]==='<'?' selected':''} value="<">is below</option></select><input data-i="${i}" data-k="v" type="number" step="any" value="${x[2]}" aria-label="Value"><button class="btn" data-del="${i}" aria-label="Remove filter">Remove</button></div>`).join('')||'<p class="mut" style="margin:0">No filters. Every stock is shown.</p>';
+ $('uniS').value=uniF;$('secS').innerHTML='<option value="">All sectors</option>'+secs.map(x=>`<option${x===secF?' selected':''}>${esc(x)}</option>`).join('');$('secW').hidden=!secs.length;
+ scrTable()}
+function scrTable(){const U=uni(),q=$('q').value.trim().toLowerCase();
+ let rows=U.filter(s=>(uniF==='all'||s.fo)&&(!secF||s.sec===secF)&&(!q||(s.sym+' '+s.name).toLowerCase().includes(q))&&flt.every(([k,o,v])=>{const x=FM[k][2](s);return num(x)&&num(v)&&(o==='>'?x>v:x<v)}));
+ const base=['ltp','chg','volx','to','rsi','d50','r1m','fh'],cols=[...new Set([...base,...flt.map(x=>x[0])])];if(!FM[sortK])sortK='chg';
+ rows=rows.map(s=>({s,v:FM[sortK][2](s)})).sort((a,b)=>(num(a.v)?a.v:-1e18*sortD)-(num(b.v)?b.v:-1e18*sortD)).map(x=>x.s);if(sortD<0)rows.reverse();
+ const col=['chg','gap','ayh','ayl','d20','d50','d200','x25','r1w','r1m','r3m','r1y'];
+ $('eqT').innerHTML='<thead><tr><th>Stock</th>'+cols.map(k=>`<th><button class="sb" data-s="${k}">${esc(FM[k][1].replace(' today','').replace(' (₹ crore)',' ₹cr').replace('Volume × 20-day average','Vol × avg').replace(' average','-avg'))}${sortK===k?(sortD<0?' ↓':' ↑'):''}</button></th>`).join('')+'</tr></thead><tbody>'+rows.slice(0,200).map(s=>`<tr class="go" data-id="eq:${esc(s.sym)}"><td><b>${esc(s.sym)}</b>${s.fo?' <span class="tag">F&amp;O</span>':''}<br><span class="mut sm">${esc((s.name||'').slice(0,34))}</span></td>`+cols.map(k=>{const v=FM[k][2](s);return`<td class="${col.includes(k)?cl(v):''}">${num(v)?(col.includes(k)?sg(v,FM[k][3]):f(v,FM[k][3]))+(k==='volx'?'×':''):'–'}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+ $('eqN').textContent=`${f(rows.length,0)} of ${f(U.length,0)} stocks match`+(rows.length>200?', showing the first 200. Sort or add a filter to narrow it.':'.')+(ALL?'':' Showing F&O stocks only until the all-NSE file has loaded.')+(U.some(s=>num(s.rsi))?'':' RSI, returns and fundamentals appear after the daily history job has run.');
+ try{localStorage.setItem('mooncharts.scr',JSON.stringify({flt,uniF,preN}))}catch(e){}}
 function futures(){const all=[...D.indices.map(I=>({n:I.name,id:I.id,F:I.fut})),...D.stocks.map(s=>({n:s.sym,id:'eq:'+s.sym,F:s.fut}))].filter(x=>x.F).map(x=>({...x,b:bu(x.F)}));
  const types=['All','Long build-up','Short build-up','Short covering','Long unwinding'];chipSet('chipsF',types.map(t=>[t,t,t==='All'?all.length:all.filter(x=>x.b===t).length]),fbu);
  const q=$('fq').value.trim().toLowerCase(),rows=all.filter(x=>(fbu==='All'||x.b===fbu)&&(!q||x.n.toLowerCase().includes(q))).sort((a,b)=>Math.abs(b.F.oi_chg_pct??0)-Math.abs(a.F.oi_chg_pct??0));
@@ -502,8 +532,13 @@ $('idx').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id,tru
 $('ovT').onclick=$('eqT').onclick=$('fuT').onclick=e=>{const r=e.target.closest('tr.go');r&&pick(r.dataset.id,true)};
 $('chipsL').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
 $('chipsO').onclick=e=>{const b=e.target.closest('button');if(b){optId=b.dataset.id;save();options()}};
-$('q').oninput=screeners;$('fq').oninput=futures;
-$('chipsS').onclick=e=>{const b=e.target.closest('button');if(b){scr=b.dataset.id;screeners()}};
+$('q').oninput=scrTable;$('fq').oninput=futures;
+$('chipsS').onclick=e=>{const b=e.target.closest('button');if(b){const p=PRE.find(x=>x[0]===b.dataset.p);preN=p[0];flt=p[1].map(x=>[...x]);screeners()}};
+$('fb').onchange=e=>{const t=e.target,i=+t.dataset.i;if(!t.dataset.k)return;if(t.dataset.k==='f')flt[i][0]=t.value;if(t.dataset.k==='o')flt[i][1]=t.value;if(t.dataset.k==='v')flt[i][2]=parseFloat(t.value);preN='';t.dataset.k==='f'?screeners():(scrTable(),$('chipsS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false')))};
+$('fb').onclick=e=>{const b=e.target.closest('button[data-del]');if(b){flt.splice(+b.dataset.del,1);preN='';screeners()}};
+$('fAdd').onclick=()=>{flt.push(['chg','>',0]);preN='';screeners()};$('fClr').onclick=()=>{flt=[];preN='';screeners()};
+$('uniS').onchange=e=>{uniF=e.target.value;scrTable()};$('secS').onchange=e=>{secF=e.target.value;scrTable()};
+$('eqT').addEventListener('click',e=>{const b=e.target.closest('button.sb');if(b){e.stopPropagation();if(sortK===b.dataset.s)sortD=-sortD;else{sortK=b.dataset.s;sortD=-1}scrTable()}},true);
 $('chipsF').onclick=e=>{const b=e.target.closest('button');if(b){fbu=b.dataset.id;futures()}};
 
 for(const i of['gS','gK','gT','gV','gR'])$(i).oninput=greeks;
@@ -513,7 +548,7 @@ $('copyX').onclick=()=>{if(!L)return;const{I,c}=L,p=c.pv.Classic,t=`#${I.name.re
  try{navigator.clipboard.writeText(t).then(()=>toast('Post copied'),()=>toast('Copy was blocked by the browser'))}catch(e){toast('Copy was blocked by the browser')}};
 if(manual){$('mN').value=manual.name;$('mH').value=manual.prev.h;$('mL').value=manual.prev.l;$('mC').value=manual.prev.c;$('mS').value=manual.spot}
 addEventListener('hashchange',route);const ro=new ResizeObserver(()=>{drawMap();drawOI()});ro.observe($('map'));ro.observe($('oi'));
-route();load();setInterval(load,60000);setInterval(status,30000);
+route();load();loadStocks();setInterval(load,60000);setInterval(loadStocks,180000);setInterval(status,30000);
 }
 </script>
 </body>
