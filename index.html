@@ -99,6 +99,32 @@ details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
 .books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.book{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg);box-shadow:var(--sh)}.book h3{margin-top:10px;font-size:18px}.book p{margin:0;font-size:15px}
 @media(max-width:1000px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr)}}
 .gl{columns:2;column-gap:32px;font-size:15px}.gl dt{font-weight:600}.gl dd{margin:0 0 10px;color:var(--mut);break-inside:avoid}
+.acad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.course{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg);box-shadow:var(--sh);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+@media(hover:hover){.course:hover{transform:translateY(-2px);border-color:var(--brand)}}
+.course .cn{font-size:13px;font-weight:600;color:var(--brand)}.course h3{font-size:24px;font-weight:800}.course p{margin:4px 0 6px;color:var(--mut)}
+.course ol{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.9}.course .pg{height:4px;background:var(--line);border-radius:2px;margin-top:auto}.course .pg i{display:block;height:4px;background:var(--brand);border-radius:2px}
+.course .cf{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:10px}.course .cf b{color:var(--brand)}
+.reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:88px;font-size:15px}.toc .back{display:block;margin-bottom:18px;font-size:14px;text-decoration:none}.toc b{font:800 18px var(--disp)}
+.toc ol{list-style:none;margin:12px 0 0;padding:0;border-left:2px solid var(--line)}.toc li a{display:flex;gap:10px;padding:8px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--mut);text-decoration:none;line-height:1.35}
+.toc li a span{flex:none;width:20px;color:var(--mut);font-size:13px;padding-top:1px}.toc li a.rd span{color:var(--up)}.toc li a[aria-current]{border-left-color:var(--brand);color:var(--ink);font-weight:600;background:var(--tint)}
+#art{max-width:720px;font-size:17px;line-height:1.72}#art .crumb{font-size:14px;color:var(--mut);margin:0 0 8px}#art h2{font-size:clamp(30px,3.4vw,40px);margin-bottom:20px}
+#art h4{font:700 20px var(--disp);letter-spacing:-.01em;margin:32px 0 8px}#art p{margin:0 0 16px}#art ul{padding-left:22px;margin:0 0 16px}#art li{margin-bottom:6px}
+#art .ex{background:var(--tint);border-radius:12px;padding:16px 20px;margin:20px 0}#art .ex b{font-size:13px;color:var(--brand);letter-spacing:.02em}#art .ex p{margin:4px 0 0}
+#art .kp{list-style:none;padding:18px 22px;margin:28px 0 0;border:1px solid var(--line);border-radius:12px;font-size:16px}#art .kp::before{content:"Points to remember";display:block;font:700 14px Inter,sans-serif;color:var(--mut);margin-bottom:8px}
+#art .kp li{padding-left:22px;position:relative}#art .kp li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+#art .formula{font:600 17px Inter,sans-serif;background:var(--sf);border-radius:10px;padding:14px 18px;text-align:center}
+#art figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:16px}#art figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+#art .tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0}#art table{font-size:15px}#art td{white-space:normal}#art td:first-child,#art th:first-child{white-space:nowrap}
+#art .tool{border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0;box-shadow:var(--sh)}
+#art .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}#art .pn .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px;align-items:stretch}.mx>b{align-self:center;font-size:13px;color:var(--mut);text-align:center}
+.mx div{border-radius:10px;padding:12px 14px;color:var(--mut)}.mx strong{display:block;font-size:15px}.mx .u{background:light-dark(#dff3e7,#123524)}.mx .u strong,.mx .u2 strong{color:var(--up)}.mx .u2{border:1px dashed var(--up)}.mx .d{background:light-dark(#fbe3e3,#3d1518)}.mx .d strong,.mx .d2 strong{color:var(--dn)}.mx .d2{border:1px dashed var(--dn)}
+.hb div{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:6px 0;font-size:15px}.hb i{display:block;height:18px;border-radius:4px}.hb b{text-align:right;font-weight:600}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:320px}.bs>div{display:flex;flex-direction:column;gap:4px}.bs b{font-size:14px;color:var(--mut);flex:none;margin-bottom:4px}.bs span{border-radius:8px;padding:6px 12px;font-size:14px;line-height:1.35;display:flex;align-items:center;min-height:30px}
+@media(max-width:600px){.hb div{grid-template-columns:minmax(0,1fr) 110px}.hb span{grid-column:1/-1;margin-bottom:-6px}#vO,#zO{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){.acad{grid-template-columns:minmax(0,1fr)}.reader{grid-template-columns:minmax(0,1fr);gap:20px}.toc{position:static}.toc ol{display:flex;overflow-x:auto;border-left:0;border-bottom:2px solid var(--line);gap:4px}.toc li{flex:none}.toc li a{border-left:0;border-bottom:2px solid transparent;margin:0 0 -2px}.toc li a[aria-current]{border-bottom-color:var(--brand)}#art{font-size:16px}}
 footer{background:var(--sf);border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:32px 0}
 footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;margin:8px 0 0}
 #toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -212,94 +238,13 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 </section>
 
 <section class="view learn" id="v-learn" hidden>
-  <div class="hd"><div><h2>Learn</h2><p>Four short courses and a reading list. Start with the one closest to what you trade.</p></div></div>
-  <div class="chips" id="chipsT"></div>
-
-  <div class="g2 track" data-t="options" style="margin-top:0">
-    <details open><summary>1. What an option is<small>A right, not an obligation</small></summary>
-      <p>A call option gives the buyer the right to buy the index or share at a fixed price (the strike) until expiry. A put gives the right to sell. The buyer pays a premium for that right; the seller (writer) collects it and takes on the obligation.</p>
-      <p>On NSE and BSE, index options are settled in cash. Stock options are settled by delivery of shares if held to expiry, which needs far more capital.</p></details>
-    <details><summary>2. Premium: intrinsic and time value<small>Why an option costs what it costs</small></summary>
-      <p>Intrinsic value is what the option is worth if exercised now: for a call, spot minus strike when that is positive. Everything above that is time value, the price of what might still happen.</p>
-      <p>Time value shrinks every day and reaches zero at expiry. Out-of-the-money options are made of time value only, so they can go to zero even when you were nearly right.</p></details>
-    <details><summary>3. Buying versus selling<small>Limited risk or limited reward</small></summary>
-      <ul><li>A buyer risks only the premium and needs a move that is big enough and fast enough.</li><li>A seller keeps the premium if the move does not come, and carries open-ended risk unless hedged.</li><li>Most options expire out of the money. That helps sellers on average, but one bad day can wipe out many good ones.</li></ul></details>
-    <details><summary>4. The Greeks<small>How the premium reacts</small></summary>
-      <ul><li><b>Delta</b>: premium change per 1 point in the underlying. At the money it is about 0.5.</li><li><b>Gamma</b>: how fast delta changes. Highest at the money near expiry.</li><li><b>Theta</b>: premium lost each day.</li><li><b>Vega</b>: premium change per 1 point of implied volatility.</li></ul>
-      <p>Try the calculator on the Options page: change days to expiry and watch theta.</p></details>
-    <details><summary>5. Implied volatility<small>The price of uncertainty</small></summary>
-      <p>IV is the volatility the market is pricing in. High IV makes all premiums expensive. It usually rises before results, policy days and budgets and drops straight after.</p>
-      <p>That drop is called IV crush. It can make a bought option lose money even when direction was right.</p></details>
-    <details><summary>6. Reading the option chain<small>OI, PCR and max pain</small></summary>
-      <p>Large call OI above spot usually marks resistance, large put OI below spot marks support. Fresh OI added at a strike strengthens it; OI leaving as price approaches warns that it may break.</p>
-      <p><code>PCR = total put OI / total call OI</code>. Max pain is the expiry price at which option buyers are paid the least. Both are context, never a signal alone.</p></details>
-    <details><summary>7. First strategies<small>Defined risk before anything else</small></summary>
-      <ul><li><b>Bull call spread</b>: buy a call, sell a higher call. Cheaper than a naked call, with capped profit.</li><li><b>Bear put spread</b>: the same idea for a fall.</li><li><b>Iron condor</b>: sell a call spread and a put spread around spot. Profits when price stays in a range.</li></ul>
-      <p>Each has a known maximum loss before entry, which is why they suit beginners better than naked selling.</p></details>
-    <details><summary>8. Expiry week<small>Where most accounts are damaged</small></summary>
-      <p>In the last days theta is at its fastest and gamma at its highest, so at-the-money premiums can double or halve within minutes. Cheap far out-of-the-money options look attractive and almost always expire worthless.</p>
-      <p>Expiry days and lot sizes are changed by exchange circular. Check the current contract specifications on NSE and BSE.</p></details>
-  </div>
-
-  <div class="g2 track" data-t="futures" style="margin-top:0" hidden>
-    <details open><summary>1. What a futures contract is<small>An agreement to trade later at today's price</small></summary>
-      <p>A future obliges both sides to settle the difference between the agreed price and the price at expiry. One lot covers a fixed number of units, so a small price move is multiplied.</p>
-      <p>Unlike an option buyer, a futures trader has no cap on loss. The loss grows point for point with the move against you.</p></details>
-    <details><summary>2. Margin and mark-to-market<small>Why futures need cash every day</small></summary>
-      <p>You post a margin, a fraction of the contract value, instead of paying in full. Every evening the day's profit or loss is settled in cash. If losses eat into the margin, the broker asks for more or closes the position.</p>
-      <p>Leverage works both ways: a 1% index move on a fully leveraged futures position can be a far larger move on your capital.</p></details>
-    <details><summary>3. Basis: premium and discount<small>Futures price minus spot</small></summary>
-      <p>Futures normally trade a little above spot because of interest cost until expiry. That gap is the basis, and it closes to zero at expiry.</p>
-      <p>A basis that is larger than usual shows eager buyers. A shrinking premium or a discount shows hedging or bearish positioning. Around dividends, a discount in stock futures is normal.</p></details>
-    <details><summary>4. Price and OI together<small>The four build-ups</small></summary>
-      <ul><li>Price up, OI up: <b>long build-up</b>. New buyers.</li><li>Price down, OI up: <b>short build-up</b>. New sellers.</li><li>Price up, OI down: <b>short covering</b>. Sellers exiting.</li><li>Price down, OI down: <b>long unwinding</b>. Buyers exiting.</li></ul>
-      <p>Build-ups backed by new positions tend to last longer than moves caused by positions closing. The Futures page tags every contract this way.</p></details>
-    <details><summary>5. Rollover<small>Moving to the next month</small></summary>
-      <p>Futures expire monthly. Traders who want to keep a position close the expiring contract and open the next one. High rollover with a rising premium suggests longs are being carried forward; high rollover with a discount suggests shorts.</p></details>
-  </div>
-
-  <div class="g2 track" data-t="charts" style="margin-top:0" hidden>
-    <details open><summary>1. Candles<small>Four prices in one bar</small></summary>
-      <p>Each candle shows the open, high, low and close of a period. A long body means one side was in control. Long wicks mean prices were rejected. A single candle says little; its position in the trend says more.</p></details>
-    <details><summary>2. Trend<small>Higher highs and higher lows</small></summary>
-      <p>An uptrend makes higher highs and higher lows; a downtrend the reverse. Moving averages give a quick read: price above a rising 20-day average, itself above the 50-day, is an uptrend by most definitions.</p>
-      <p>Trading with the trend improves the odds of any other signal.</p></details>
-    <details><summary>3. Support and resistance<small>Where price has turned before</small></summary>
-      <p>Support is a zone where buying has stopped falls; resistance is where selling has stopped rises. Useful reference points are the previous day's high and low, the 52-week high and low, and round numbers.</p>
-      <p>Once broken, resistance often becomes support. Treat levels as zones, not exact prices.</p></details>
-    <details><summary>4. Volume<small>How much conviction is behind a move</small></summary>
-      <p>A breakout on volume well above the 20-day average is more likely to hold than one on thin volume. The Screeners page shows today's volume as a multiple of that average. Early in the session the multiple is naturally low.</p></details>
-    <details><summary>5. Gaps and breakouts<small>What the screeners look for</small></summary>
-      <ul><li><b>Gap up or down</b>: the open is well away from the previous close, usually on news.</li><li><b>Previous-day high breakout</b>: buyers have taken out yesterday's range.</li><li><b>52-week high</b>: no one who bought in the last year is at a loss, so selling pressure is light.</li></ul></details>
-    <details><summary>6. Pivots and the central range<small>Mechanical levels for the day</small></summary>
-      <p><code>Pivot = (High + Low + Close) / 3</code> of the last session. R1, R2, S1 and S2 step out from it by the session's range. The central pivot range is the band around the pivot: narrow after a quiet day, wide after a volatile one.</p>
-      <p>They are one input among several. The Levels page lists them together with OI walls.</p></details>
-    <details><summary>7. Indicators<small>RSI, moving averages, VWAP</small></summary>
-      <ul><li><b>RSI</b> measures the speed of recent moves on a 0 to 100 scale. Above 70 is stretched, not an automatic sell.</li><li><b>Moving averages</b> smooth price and define trend.</li><li><b>VWAP</b> is the day's average price weighted by volume, widely used intraday as fair value.</li></ul>
-      <p>Indicators are calculated from price. They confirm; they do not predict.</p></details>
-  </div>
-
-  <div class="g2 track" data-t="risk" style="margin-top:0" hidden>
-    <details open><summary>1. Position size<small>Decide the loss before the trade</small></summary>
-      <p>Pick the most you will lose on one trade, commonly 1% of capital or less. Divide it by the distance to your stop to get the quantity.</p>
-      <p><code>Quantity = risk amount / (entry − stop)</code>. If one lot already risks more than that, the trade is too big for the account.</p></details>
-    <details><summary>2. Stop-loss<small>The price that proves you wrong</small></summary>
-      <p>Place the stop where the idea fails, such as below the support you bought at, not at a round amount of money you are comfortable losing. Set it when you enter and do not move it further away.</p></details>
-    <details><summary>3. Risk and reward<small>Why win rate alone means little</small></summary>
-      <p>If the target is twice the stop distance, you can be right four times in ten and still make money. If the target is half the stop, you need to be right seven times in ten just to break even.</p></details>
-    <details><summary>4. Leverage<small>The fastest way to lose an account</small></summary>
-      <p>Futures and option selling let you control a large position with little cash. The loss is calculated on the full position. Use margin as a limit you stay well inside, not a target to fill.</p></details>
-    <details><summary>5. Discipline<small>The plan, the journal, the pause</small></summary>
-      <ul><li>Write the entry, stop and target before the order.</li><li>Keep a journal of every trade and the reason for it.</li><li>Stop for the day after a set loss. Revenge trades are almost always larger and worse.</li><li>Most retail F&amp;O traders lose money over time. Starting small is not a weakness.</li></ul></details>
-  </div>
-
-
-  <div class="track" data-t="books" hidden>
-    <p class="mut" style="max-width:70ch;margin:0 0 16px">Thirteen books that shaped how investors and traders think. The line under each title is its central idea in our own words; the book itself is where the understanding comes from. Start with one from the area you trade.</p>
+  <div id="acadHome">
+    <div class="hd"><div><h2>Mooncharts Academy</h2><p>Structured courses on investing, options, futures, charts and risk, written for the Indian market. Each chapter has a worked example in rupees and ends with the points to remember.</p><p class="sm" id="acadStats"></p></div></div>
+    <div class="acad" id="acadGrid"></div>
+    <div class="hd" style="margin-top:48px"><div><h2>Reading list</h2><p>Thirteen books that shaped how investors and traders think. Each note is the book's central idea in our own words.</p></div></div>
     <div class="books"><div class="book"><span class="tag">Investing</span><h3>The Intelligent Investor</h3><p class="mut sm" style="margin:2px 0 8px">Benjamin Graham</p><p>Buy with a margin of safety: pay clearly less than a business is worth, so mistakes and bad luck do not sink you. Treat market prices as offers from a moody partner, not as instructions.</p></div><div class="book"><span class="tag">Investing</span><h3>One Up on Wall Street</h3><p class="mut sm" style="margin:2px 0 8px">Peter Lynch</p><p>Ordinary investors can find good companies early by noticing what they use and understand, then checking the numbers. Know why you own each stock in a sentence.</p></div><div class="book"><span class="tag">Investing</span><h3>Common Stocks and Uncommon Profits</h3><p class="mut sm" style="margin:2px 0 8px">Philip Fisher</p><p>Study the quality of a business and its management in depth, buy few companies, and hold the outstanding ones for many years.</p></div><div class="book"><span class="tag">Investing</span><h3>The Psychology of Money</h3><p class="mut sm" style="margin:2px 0 8px">Morgan Housel</p><p>Results depend more on behaviour than on intelligence. Patience, saving and avoiding ruin matter more than picking the best return.</p></div><div class="book"><span class="tag">Investing</span><h3>A Random Walk Down Wall Street</h3><p class="mut sm" style="margin:2px 0 8px">Burton Malkiel</p><p>Short-term prices are hard to predict, and most active strategies fail to beat a low-cost index fund after costs. A useful reality check for every trader.</p></div><div class="book"><span class="tag">Investing (India)</span><h3>Coffee Can Investing</h3><p class="mut sm" style="margin:2px 0 8px">Saurabh Mukherjea</p><p>Pick a small set of Indian companies with long records of steady growth and returns on capital, then leave them untouched for a decade.</p></div><div class="book"><span class="tag">Trading</span><h3>Reminiscences of a Stock Operator</h3><p class="mut sm" style="margin:2px 0 8px">Edwin Lefèvre</p><p>A lightly fictionalised life of speculator Jesse Livermore. The lessons are a century old and unchanged: follow the trend, sit tight when right, cut quickly when wrong.</p></div><div class="book"><span class="tag">Trading</span><h3>Market Wizards</h3><p class="mut sm" style="margin:2px 0 8px">Jack Schwager</p><p>Interviews with top traders who use very different methods. What they share is strict risk control and a method that suits their own temperament.</p></div><div class="book"><span class="tag">Psychology</span><h3>Trading in the Zone</h3><p class="mut sm" style="margin:2px 0 8px">Mark Douglas</p><p>Any single trade is uncertain, so think in probabilities over many trades. Consistency comes from accepting risk fully before entering.</p></div><div class="book"><span class="tag">Psychology</span><h3>Thinking, Fast and Slow</h3><p class="mut sm" style="margin:2px 0 8px">Daniel Kahneman</p><p>The mind uses quick shortcuts that cause predictable errors: overconfidence, loss aversion, seeing patterns in noise. Knowing them helps you catch them in your own trading.</p></div><div class="book"><span class="tag">Charts</span><h3>Technical Analysis of the Financial Markets</h3><p class="mut sm" style="margin:2px 0 8px">John Murphy</p><p>The standard reference for chart reading: trend, support and resistance, patterns, moving averages and indicators, explained from first principles.</p></div><div class="book"><span class="tag">Options</span><h3>Option Volatility and Pricing</h3><p class="mut sm" style="margin:2px 0 8px">Sheldon Natenberg</p><p>How professionals think about options: volatility is what you are really trading, and the Greeks describe your risk. Demanding, and worth it once the basics are clear.</p></div><div class="book"><span class="tag">Options</span><h3>Options as a Strategic Investment</h3><p class="mut sm" style="margin:2px 0 8px">Lawrence McMillan</p><p>A complete catalogue of option strategies with when to use each, how it can go wrong and how to adjust. Best used as a reference, not read cover to cover.</p></div></div>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>Glossary</h3>
-    <dl class="gl">
+    <div class="hd" style="margin-top:48px"><div><h2>Glossary</h2></div></div>
+    <div class="card"><dl class="gl">
       <dt>ATM / ITM / OTM</dt><dd>At, in or out of the money: strike equal to spot, with intrinsic value, or without.</dd>
       <dt>CE / PE</dt><dd>The NSE codes for call and put options.</dd>
       <dt>Spot</dt><dd>The live cash-market value of the index or share.</dd>
@@ -311,14 +256,20 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
       <dt>DMA</dt><dd>Daily moving average, for example the 20-day average close.</dd>
       <dt>Previous session</dt><dd>The last completed trading day, 09:15 to 15:30 IST.</dd>
     </dl></div>
+  </div>
+  <div id="acadRead" class="reader" hidden>
+    <nav class="toc" id="toc" aria-label="Chapters"></nav>
+    <article id="art"></article>
+  </div>
 </section>
 </main>
 
 <footer><div class="w"><b>Mooncharts</b>
-  <p>For education only. Not investment advice. Trading derivatives carries a high risk of loss.</p>
+  <p>For educational purposes only. Not investment advice.</p>
   <p id="src" hidden></p></div></footer>
 <div id="toast" role="status"></div>
 
+<script src="lessons.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -464,11 +415,87 @@ function futures(){const all=[...D.indices.map(I=>({n:I.name,id:I.id,F:I.fut})),
  const q=$('fq').value.trim().toLowerCase(),rows=all.filter(x=>(fbu==='All'||x.b===fbu)&&(!q||x.n.toLowerCase().includes(q))).sort((a,b)=>Math.abs(b.F.oi_chg_pct??0)-Math.abs(a.F.oi_chg_pct??0));
  $('fuT').innerHTML=all.length?'<thead><tr><th>Contract</th><th>Futures LTP</th><th>Change</th><th>Open interest</th><th>OI change</th><th>Basis</th><th>Reading</th><th>Lot</th><th>Expiry</th></tr></thead><tbody>'+rows.map(({n,id,F,b})=>`<tr class="go" data-id="${esc(id)}"><td><b>${esc(n)}</b></td><td>${f(F.ltp)}</td><td class="${cl(F.chg_pct)}">${ar(F.chg_pct)}${sg(F.chg_pct)}%</td><td>${cmp(F.oi)}</td><td class="${cl(F.oi_chg_pct)}">${num(F.oi_chg_pct)?sg(F.oi_chg_pct,1)+'%':'–'}</td><td>${num(F.basis_pct)?sg(F.basis_pct,2)+'%':'–'}</td><td>${buTag(b)}</td><td>${F.lot??'–'}</td><td>${esc(F.expiry||'–')}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>Futures data is not in the feed yet.</td></tr></tbody>';
  $('fuN').textContent=all.length?rows.length+' contracts, sorted by size of OI change. Near-month contracts only.':''}
-function learn(){chipSet('chipsT',[['options','Options from zero'],['futures','Futures basics'],['charts','Equity and charts'],['risk','Risk and psychology'],['books','Books to read']],track);document.querySelectorAll('.track').forEach(t=>t.hidden=t.dataset.t!==track)}
+/* ---------- academy ---------- */
+const CO=window.COURSES||[];let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem('mooncharts.read')||'[]'))}catch(e){}
+const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+const pl=(pts,X,Y)=>pts.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' ');
+let figN=0;
+function payoffSvg(legs,lo,hi){const W=520,H=250,l=50,r=16,t=18,b=36,n=240,xs=[...Array(n+1)].map((_,i)=>lo+(hi-lo)*i/n);
+ const pnl=x=>legs.reduce((s,g)=>s+g.q*((g.c?Math.max(0,x-g.k):Math.max(0,g.k-x))-g.p),0),ys=xs.map(pnl);
+ const mx=Math.max(...ys,1),mn=Math.min(...ys,-1),X=x=>l+(x-lo)/(hi-lo)*(W-l-r),Y=v=>t+(mx-v)/(mx-mn)*(H-t-b),z=Y(0),id='pf'+(++figN);
+ const pts=xs.map((x,i)=>X(x).toFixed(1)+','+Y(ys[i]).toFixed(1)).join(' '),poly=`${X(lo)},${z} ${pts} ${X(hi)},${z}`;
+ let g=`<defs><clipPath id="${id}u"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="${id}d"><rect x="0" y="${z}" width="${W}" height="${H}"/></clipPath></defs>
+ <polygon points="${poly}" clip-path="url(#${id}u)" style="fill:var(--up);opacity:.16"/><polygon points="${poly}" clip-path="url(#${id}d)" style="fill:var(--dn);opacity:.16"/>
+ <line x1="${l}" x2="${W-r}" y1="${z}" y2="${z}" style="stroke:var(--mut)" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+ <text x="${l-8}" y="${Y(mx)+4}" text-anchor="end" style="fill:var(--up)">+${Math.round(mx)}</text><text x="${l-8}" y="${Y(mn)+4}" text-anchor="end" style="fill:var(--dn)">−${Math.round(-mn)}</text><text x="${l-8}" y="${z+4}" text-anchor="end">0</text>`;
+ for(const k of[...new Set(legs.map(x=>x.k))])g+=`<line x1="${X(k)}" x2="${X(k)}" y1="${H-b}" y2="${H-b+6}" style="stroke:var(--mut)"/><text x="${X(k)}" y="${H-b+20}" text-anchor="middle">${f(k,0)}</text>`;
+ const be=[];for(let i=1;i<=n;i++)if((ys[i-1]<0)!==(ys[i]<0)){const x=xs[i-1]+(xs[i]-xs[i-1])*(0-ys[i-1])/(ys[i]-ys[i-1]);be.push(x);g+=`<circle cx="${X(x)}" cy="${z}" r="5" style="fill:var(--brand)" stroke="#fff" stroke-width="2"/>`}
+ g+=`<text x="${W-r}" y="${H-4}" text-anchor="end">Nifty at expiry →</text><text x="${l}" y="12">Profit or loss per unit (₹)</text>`;
+ return{html:svg(W,H,g,'Payoff at expiry'),mx,mn,be}}
+const STR={call:{n:'Buy call',legs:[{c:1,k:25800,p:120,q:1}],lo:25400,hi:26300,mp:'Unlimited'},put:{n:'Buy put',legs:[{c:0,k:25600,p:100,q:1}],lo:25100,hi:26000,mp:'Large'},
+ bull:{n:'Bull call spread',legs:[{c:1,k:25700,p:170,q:1},{c:1,k:25900,p:80,q:-1}],lo:25400,hi:26200},bear:{n:'Bear put spread',legs:[{c:0,k:25700,p:165,q:1},{c:0,k:25500,p:75,q:-1}],lo:25200,hi:26000},
+ condor:{n:'Iron condor',legs:[{c:1,k:25900,p:80,q:-1},{c:1,k:26000,p:50,q:1},{c:0,k:25500,p:75,q:-1},{c:0,k:25400,p:50,q:1}],lo:25200,hi:26200}};
+const FIG={
+ call:()=>payoffSvg(STR.call.legs,STR.call.lo,STR.call.hi).html+'<figcaption>Bought 25,800 call at ₹120. Loss is capped at 120; the blue dot is break-even at 25,920.</figcaption>',
+ put:()=>payoffSvg(STR.put.legs,STR.put.lo,STR.put.hi).html+'<figcaption>Bought 25,600 put at ₹100. Break-even at 25,500.</figcaption>',
+ decay(){const W=520,H=230,l=50,r=16,t=16,b=36,X=d=>l+(30-d)/30*(W-l-r),Y=v=>t+(170-v)/170*(H-t-b),p=[...Array(61)].map((_,i)=>[30-i/2,170*Math.sqrt((30-i/2)/30)]);
+  return svg(W,H,`<rect x="${X(7)}" y="${t}" width="${X(0)-X(7)}" height="${H-t-b}" style="fill:var(--dn);opacity:.08"/><text x="${(X(7)+X(0))/2}" y="${t+16}" text-anchor="middle" style="fill:var(--dn)">last week</text>
+  <polyline points="${pl(p,X,Y)}" fill="none" style="stroke:var(--brand)" stroke-width="3"/><line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" style="stroke:var(--line)"/>
+  ${[30,20,10,7,0].map(d=>`<text x="${X(d)}" y="${H-b+20}" text-anchor="middle">${d}</text>`).join('')}<text x="${l}" y="${H-2}">Days to expiry</text><text x="${l-8}" y="${Y(170)+4}" text-anchor="end">₹170</text><text x="${l-8}" y="${Y(0)+4}" text-anchor="end">₹0</text>`,'Time value falling faster near expiry')+'<figcaption>Time value of an at-the-money option. Half of it is lost in roughly the last quarter of its life.</figcaption>'},
+ iv(){const W=520,H=210,l=50,r=16,t=20,b=34,p=[[0,14],[2,14.5],[4,15],[6,16.5],[8,19],[9,22],[10,26],[10.3,17],[11,15.5],[13,14.5],[16,14]],X=x=>l+x/16*(W-l-r),Y=v=>t+(28-v)/16*(H-t-b);
+  return svg(W,H,`<line x1="${X(10)}" x2="${X(10)}" y1="${t}" y2="${H-b}" style="stroke:var(--mut)" stroke-dasharray="4 4"/><text x="${X(10)}" y="${H-b+20}" text-anchor="middle">Event</text>
+  <polyline points="${pl(p,X,Y)}" fill="none" style="stroke:var(--brand)" stroke-width="3" stroke-linejoin="round"/><text x="${X(6)}" y="${Y(20)}" text-anchor="end">IV builds up</text><text x="${X(11)}" y="${Y(22)}" style="fill:var(--dn)">IV crush</text>
+  <text x="${l-8}" y="${Y(26)+4}" text-anchor="end">26%</text><text x="${l-8}" y="${Y(14)+4}" text-anchor="end">14%</text><line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" style="stroke:var(--line)"/>`,'Implied volatility rising into an event and dropping after')+'<figcaption>Implied volatility around a scheduled event.</figcaption>'},
+ basis(){const W=520,H=220,l=50,r=60,t=16,b=34,X=x=>l+x/20*(W-l-r),Y=v=>t+(60-v)/60*(H-t-b),s=[[0,12],[3,18],[5,14],[8,24],[11,20],[14,30],[17,27],[20,34]],fu=s.map(([x,y])=>[x,y+18*(1-x/20)]);
+  return svg(W,H,`<polyline points="${pl(fu,X,Y)}" fill="none" style="stroke:var(--brand)" stroke-width="3"/><polyline points="${pl(s,X,Y)}" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/>
+  <text x="${X(0)+6}" y="${Y(33)}" style="fill:var(--brand)">Futures</text><text x="${X(0)+6}" y="${Y(6)}">Spot</text><line x1="${X(4)}" x2="${X(4)}" y1="${Y(30.5)}" y2="${Y(16.5)}" style="stroke:var(--mut)" stroke-dasharray="3 3"/><text x="${X(4)+6}" y="${Y(23)}">basis</text>
+  <line x1="${X(20)}" x2="${X(20)}" y1="${t}" y2="${H-b}" style="stroke:var(--mut)" stroke-dasharray="4 4"/><text x="${X(20)}" y="${H-b+20}" text-anchor="middle">Expiry</text><line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" style="stroke:var(--line)"/>`,'Futures price converging to spot at expiry')+'<figcaption>The futures premium shrinks to zero as expiry arrives.</figcaption>'},
+ matrix:()=>`<div class="mx"><span></span><b>OI rising</b><b>OI falling</b><b>Price up</b><div class="u"><strong>Long build-up</strong>New buyers. Bullish.</div><div class="u2"><strong>Short covering</strong>Sellers exiting. Bullish, less durable.</div><b>Price down</b><div class="d"><strong>Short build-up</strong>New sellers. Bearish.</div><div class="d2"><strong>Long unwinding</strong>Buyers exiting. Bearish, less durable.</div></div>`,
+ candle(){const W=520,H=230,c=(x,o,h,lw,cl,up)=>{const Y=v=>20+(100-v)*1.9,top=Y(Math.max(o,cl)),bot=Y(Math.min(o,cl));return`<line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(lw)}" style="stroke:var(--${up?'up':'dn'})" stroke-width="3"/><rect x="${x-26}" y="${top}" width="52" height="${bot-top}" rx="3" style="fill:var(--${up?'up':'dn'})"/>
+   ${[['High',h],[up?'Close':'Open',Math.max(o,cl)],[up?'Open':'Close',Math.min(o,cl)],['Low',lw]].map(([n,v])=>`<line x1="${x+30}" x2="${x+64}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--mut)" stroke-dasharray="3 3"/><text x="${x+70}" y="${Y(v)+4}">${n}</text>`).join('')}`};
+  return svg(W,H,c(120,30,92,12,74,1)+c(340,76,94,14,34,0)+`<text x="120" y="${H-4}" text-anchor="middle" style="fill:var(--up)">Closed higher</text><text x="340" y="${H-4}" text-anchor="middle" style="fill:var(--dn)">Closed lower</text>`,'Anatomy of a rising and a falling candle')},
+ trend(){const W=520,H=220,l=16,r=70,X=x=>l+x/24*(W-l-r),Y=v=>12+(70-v)*2.7,p=[[0,10],[2,18],[3,14],[5,26],[7,21],[9,34],[11,29],[13,42],[15,37],[17,50],[19,45],[21,58],[24,62]],ma=(k)=>p.map(([x,y])=>[x,y-k-(x<4?0:0)]);
+  const m20=[[0,8],[6,18],[12,31],[18,43],[24,56]],m50=[[0,4],[6,11],[12,21],[18,32],[24,44]];
+  return svg(W,H,`<polyline points="${pl(m50,X,Y)}" fill="none" style="stroke:var(--warn)" stroke-width="2"/><polyline points="${pl(m20,X,Y)}" fill="none" style="stroke:var(--brand)" stroke-width="2"/><polyline points="${pl(p,X,Y)}" fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="${X(24)+8}" y="${Y(62)+4}">Price</text><text x="${X(24)+8}" y="${Y(56)+8}" style="fill:var(--brand)">20-day</text><text x="${X(24)+8}" y="${Y(44)+8}" style="fill:var(--warn)">50-day</text>`,'Uptrend with price above the 20-day and 50-day averages')+'<figcaption>An uptrend: higher highs and higher lows, price above the 20-day average, the 20-day above the 50-day.</figcaption>'},
+ sr(){const W=520,H=220,l=16,r=100,X=x=>l+x/24*(W-l-r),Y=v=>12+(70-v)*2.7,p=[[0,22],[2,38],[4,21],[6,39],[8,23],[10,40],[12,26],[14,41],[16,52],[18,42],[20,56],[24,64]];
+  return svg(W,H,`<line x1="${l}" x2="${W-r}" y1="${Y(40)}" y2="${Y(40)}" style="stroke:var(--dn)" stroke-width="2" stroke-dasharray="6 4"/><line x1="${l}" x2="${X(14)}" y1="${Y(21)}" y2="${Y(21)}" style="stroke:var(--up)" stroke-width="2" stroke-dasharray="6 4"/>
+  <polyline points="${pl(p,X,Y)}" fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><text x="${W-r+6}" y="${Y(40)-6}" style="fill:var(--dn)">Resistance,</text><text x="${W-r+6}" y="${Y(40)+12}" style="fill:var(--up)">then support</text><text x="${X(7)}" y="${Y(21)+18}" text-anchor="middle" style="fill:var(--up)">Support</text>
+  <circle cx="${X(16)}" cy="${Y(52)}" r="0"/><text x="${X(15)}" y="${Y(54)}" text-anchor="end">breakout</text><text x="${X(18)}" y="${Y(42)+18}" text-anchor="middle">retest</text>`,'Price ranging between support and resistance, then breaking out')+'<figcaption>A range, a breakout, and the old resistance holding as support on the retest.</figcaption>'}
+};
+FIG.pnl=()=>{const R=[['Total income',271423,'var(--brand)'],['Expenses and one-offs',205936,'var(--mut)'],['Profit before tax',65487,'var(--brand)'],['Tax',16033,'var(--mut)'],['Net profit',49454,'var(--up)']];
+ return'<div class="hb">'+R.map(([n,v,c])=>`<div><span>${n}</span><i style="width:${v/271423*100}%;background:${c}"></i><b>₹${f(v,0)} cr</b></div>`).join('')+'</div><figcaption>TCS consolidated, year ended 31 March 2026, in ₹ crore. Expenses and tax are worked out from the reported totals.</figcaption>'};
+FIG.bs=()=>`<div class="bs"><div><b>What it owns</b><span style="flex:135705;background:var(--brand);color:#fff">Current assets<br>₹1,35,705 cr</span><span style="flex:46667;background:var(--tint)">Long-term assets<br>₹46,667 cr</span></div><div><b>Who has a claim</b><span style="flex:60914;background:var(--sf)">Due within a year<br>₹60,914 cr</span><span style="flex:12980;background:var(--sf)">Long-term liabilities ₹12,980 cr</span><span style="flex:108478;background:var(--up);color:#fff">Shareholders' equity<br>₹1,08,478 cr</span></div></div><figcaption>TCS balance sheet on 31 March 2026. Both columns add up to ₹1,82,372 crore.</figcaption>`;
+function valTool(el){const s=D&&D.stocks.find(x=>x.sym==='TCS'),live=s&&num(s.ltp);el.innerHTML=`<div class="fields" style="max-width:260px"><label>TCS share price (₹)<input id="vP" type="number" step="0.05" value="${live?s.ltp:''}" placeholder="Enter price"></label></div><p class="mut sm" style="margin:6px 0 0">${live?'Filled with the latest price on this site. Change it to see how the ratios move.':'Enter the current share price.'}</p><div class="stats" id="vO" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 0;box-shadow:none"></div>`;
+ const go=()=>{const p=parseFloat($('vP').value);if(!(p>0)){$('vO').innerHTML='<div style="border:0"><span>Enter a price above zero.</span></div>';return}
+  $('vO').innerHTML=`<div><span>Market value</span><b>₹${f(p*362/1e5,2)} L cr</b><span>price × 362 crore shares</span></div><div><span>P/E</span><b>${f(p/136,1)}</b><span>price ÷ EPS of ₹136</span></div><div><span>P/B</span><b>${f(p/296,1)}</b><span>price ÷ book ₹296</span></div><div style="border:0"><span>Dividend yield</span><b>${f(64/p*100,1)}%</b><span>${f(110/p*100,1)}% with the special</span></div>`};
+ el.oninput=go;go()}
+function payTool(el){let cur='bull';const draw=()=>{const s=STR[cur],r=payoffSvg(s.legs,s.lo,s.hi),lot=65;
+  el.innerHTML=`<div class="chips" style="margin-bottom:12px">${Object.entries(STR).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${v.n}</button>`).join('')}</div>${r.html}
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;box-shadow:none"><div><span>Max profit</span><b class="up">${s.mp||'₹'+f(r.mx,0)}</b><span>${s.mp?'grows with the move':'₹'+f(r.mx*lot,0)+' per lot of 65'}</span></div><div><span>Max loss</span><b class="dn">₹${f(-r.mn,0)}</b><span>₹${f(-r.mn*lot,0)} per lot of 65</span></div><div style="border:0"><span>Break-even</span><b>${r.be.map(x=>f(x,0)).join(' · ')}</b><span>${s.legs.map(g=>(g.q>0?'Buy ':'Sell ')+f(g.k,0)+(g.c?' CE':' PE')).join(', ')}</span></div></div>`};
+ el.onclick=e=>{const b=e.target.closest('button[data-k]');if(b){cur=b.dataset.k;draw()}};draw()}
+function sizeTool(el){el.innerHTML=`<div class="fields"><label>Capital (₹)<input id="zC" type="number" value="500000"></label><label>Risk per trade (%)<input id="zR" type="number" step="0.25" value="1"></label><label>Entry price<input id="zE" type="number" step="0.05" value="1240"></label><label>Stop price<input id="zS" type="number" step="0.05" value="1215"></label><label>Lot size (1 for shares)<input id="zL" type="number" value="1"></label></div><div class="stats" id="zO" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;box-shadow:none"></div>`;
+ const go=()=>{const v=i=>parseFloat($(i).value),C=v('zC'),R=v('zR'),E=v('zE'),S=v('zS'),L=Math.max(1,v('zL')||1),risk=C*R/100,per=Math.abs(E-S);
+  if(!(C>0&&R>0&&per>0)){$('zO').innerHTML='<div style="border:0"><span>Enter capital, risk and two different prices.</span></div>';return}
+  const q=Math.floor(risk/per/L)*L,val=q*E;$('zO').innerHTML=`<div><span>You can risk</span><b>₹${f(risk,0)}</b><span>₹${f(per)} per unit to the stop</span></div><div><span>Quantity</span><b>${q?f(q,0):'0'}</b><span>${L>1?(q/L)+' lot(s) of '+L:q?'shares':'stop too wide for this account'}</span></div><div style="border:0"><span>Position value</span><b>₹${f(val,0)}</b><span>${f(val/C*100,0)}% of capital</span></div>`};
+ el.oninput=go;go()}
+const mins=c=>c.ch.reduce((s,x)=>s+x.m,0);
+function learnHome(){const tot=CO.reduce((s,c)=>s+c.ch.length,0),done=[...readSet].length;
+ $('acadStats').textContent=`${CO.length} courses · ${tot} chapters · about ${Math.round(CO.reduce((s,c)=>s+mins(c),0)/5)*5} minutes of reading`+(done?` · ${done} read`:'');
+ $('acadGrid').innerHTML=CO.map((c,i)=>{const d=c.ch.filter((_,j)=>readSet.has(c.id+'-'+j)).length,nx=Math.min(c.ch.length-1,c.ch.findIndex((_,j)=>!readSet.has(c.id+'-'+j))<0?0:c.ch.findIndex((_,j)=>!readSet.has(c.id+'-'+j)));
+  return`<a class="course" href="#learn-${c.id}-${nx+1}"><span class="cn">Course ${i+1} · ${esc(c.level)}</span><h3>${esc(c.title)}</h3><p>${esc(c.blurb)}</p><ol>${c.ch.slice(0,4).map(x=>`<li>${esc(x.t)}</li>`).join('')}${c.ch.length>4?`<li class="mut">and ${c.ch.length-4} more</li>`:''}</ol><span class="pg"><i style="width:${d/c.ch.length*100}%"></i></span><span class="cf"><span>${c.ch.length} chapters · ${mins(c)} min</span><b>${d?d===c.ch.length?'Read again':'Continue':'Start'} →</b></span></a>`}).join('')}
+function learnRoute(h){const m=/^learn-([a-z]+)-(\d+)$/.exec(h),c=m&&CO.find(x=>x.id===m[1]),ci=c?Math.min(c.ch.length,Math.max(1,+m[2]))-1:0;
+ $('acadHome').hidden=!!c;$('acadRead').hidden=!c;if(!c){learnHome();return}
+ const ch=c.ch[ci];readSet.add(c.id+'-'+ci);try{localStorage.setItem('mooncharts.read',JSON.stringify([...readSet]))}catch(e){}
+ $('toc').innerHTML=`<a class="back" href="#learn">← All courses</a><b>${esc(c.title)}</b><ol>${c.ch.map((x,j)=>`<li><a href="#learn-${c.id}-${j+1}"${j===ci?' aria-current="page"':''} class="${readSet.has(c.id+'-'+j)?'rd':''}"><span>${j+1}</span>${esc(x.t)}</a></li>`).join('')}</ol>`;
+ const nxC=CO[CO.indexOf(c)+1],prev=ci>0?`<a class="btn" href="#learn-${c.id}-${ci}">← ${esc(c.ch[ci-1].t)}</a>`:'<span></span>',next=ci<c.ch.length-1?`<a class="btn pri" href="#learn-${c.id}-${ci+2}">${esc(c.ch[ci+1].t)} →</a>`:nxC?`<a class="btn pri" href="#learn-${nxC.id}-1">Next course: ${esc(nxC.title)} →</a>`:`<a class="btn pri" href="#learn">Back to all courses</a>`;
+ $('art').innerHTML=`<p class="crumb">${esc(c.title)} · Chapter ${ci+1} of ${c.ch.length} · ${ch.m} min read</p><h2>${esc(ch.t)}</h2>${ch.h}<div class="pn">${prev}${next}</div>`;
+ $('art').querySelectorAll('figure[data-fig]').forEach(x=>{const fn=FIG[x.dataset.fig];if(fn)x.innerHTML=fn()});
+ const pt=$('payTool'),st=$('sizeTool');pt&&payTool(pt);st&&sizeTool(st);const vt=$('valTool');vt&&valTool(vt);scrollTo(0,0)}
 /* ---------- routing and events ---------- */
 const VIEWS=['overview','options','futures','screeners','levels','learn'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
- for(const n of VIEWS)$('v-'+n).hidden=n!==v;document.querySelector('.band .top').hidden=v!=='overview';document.querySelector('.band').style.paddingTop=v==='overview'?'':'20px';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+function route(){const h=location.hash.slice(1),v=h.startsWith('learn')?'learn':VIEWS.includes(h)?h:'overview';if(v==='learn')learnRoute(h);
+ for(const n of VIEWS)$('v-'+n).hidden=n!==v;document.querySelector('.band .top').hidden=v!=='overview';document.querySelector('.band').style.paddingTop=v==='overview'?'':'20px';document.querySelector('.band').hidden=v==='learn';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(D){drawMap();drawOI()}}
 function pick(id,go){cur=id;if(D.indices.some(x=>x.id===id))optId=id;save();render();if(go){location.hash='levels';scrollTo(0,0)}}
 $('idx').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id,true)};
@@ -478,7 +505,7 @@ $('chipsO').onclick=e=>{const b=e.target.closest('button');if(b){optId=b.dataset
 $('q').oninput=screeners;$('fq').oninput=futures;
 $('chipsS').onclick=e=>{const b=e.target.closest('button');if(b){scr=b.dataset.id;screeners()}};
 $('chipsF').onclick=e=>{const b=e.target.closest('button');if(b){fbu=b.dataset.id;futures()}};
-$('chipsT').onclick=e=>{const b=e.target.closest('button');if(b){track=b.dataset.id;learn()}};learn();
+
 for(const i of['gS','gK','gT','gV','gR'])$(i).oninput=greeks;
 $('mGo').onclick=()=>{const v=i=>parseFloat($(i).value),h=v('mH'),l=v('mL'),c=v('mC');if(!(h>=l&&l>0&&c>0)){toast('Enter high, low and close (high at least low)');return}
  manual={id:'manual',name:$('mN').value.trim().toUpperCase()||'My numbers',spot:v('mS')>0?v('mS'):c,prev:{h,l,c},prev_close:c};pick('manual');scrollTo({top:$('chipsL').offsetTop-80})};
