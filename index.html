@@ -294,7 +294,7 @@ function status(){if(!D)return;const n=ist(),m=n.getHours()*60+n.getMinutes(),op
  $('feed').className='feed'+(live?' live':'');$('feed').lastElementChild.textContent=t;
  $('note').hidden=!D.note;$('note').textContent=D.note||'';
  $('src').textContent='Data source: '+(D.source||'not stated')+'. '+(ok?'Last update '+dm+' '+hm+' IST.':'');}
-async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j.indices)throw 0;j.stocks=j.stocks||[];D=j;
+async function load(){try{let j=null;for(const u of['https://raw.githubusercontent.com/Mulumathi/mooncharts/data/data.json','data.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const x=await r.json();if(x.indices){j=x;break}}}catch(e){}}if(!j)throw 0;j.stocks=j.stocks||[];D=j;
   if(!inst(cur))cur=D.indices[0].id;if(!D.indices.some(x=>x.id===optId))optId=D.indices[0].id;status();render()}
  catch(e){if(!D){$('feed').lastElementChild.textContent='Feed not reachable';$('idx').innerHTML='<p>data.json could not be loaded.</p>'}}}
 
@@ -354,7 +354,7 @@ function equity(){const secs=[...new Set(D.stocks.map(s=>s.sector).filter(Boolea
  const q=$('q').value.trim().toLowerCase(),rows=D.stocks.filter(s=>(!sel||s.sector===sel)&&(!q||(s.sym+' '+s.name).toLowerCase().includes(q)));
  $('eqT').innerHTML='<thead><tr><th>Stock</th><th>LTP</th><th>Change</th><th>S2</th><th>S1</th><th>Pivot</th><th>R1</th><th>R2</th><th>CPR</th><th>Position</th><th>52-week range</th></tr></thead><tbody>'+rows.map(s=>{const c=calc(inst('eq:'+s.sym));if(!c)return'';const p=c.pv.Classic,w=s.w52&&s.w52.h>s.w52.l?Math.max(0,Math.min(1,(c.S-s.w52.l)/(s.w52.h-s.w52.l))):null;
   return`<tr class="go" data-id="eq:${esc(s.sym)}"><td><b>${esc(s.sym)}</b><br><span class="mut sm">${esc(s.sector||'')}</span></td><td>${f(c.S)}</td><td class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chgp)}%</td><td class="up">${f(p.S2)}</td><td class="up">${f(p.S1)}</td><td><b>${f(p.P)}</b></td><td class="dn">${f(p.R1)}</td><td class="dn">${f(p.R2)}</td><td>${tag(c.cp.type)}</td><td>${c.pos}</td><td>${w==null?'–':`<span class="rng" title="${Math.round(w*100)}% of 52-week range"><i style="left:${w*68}px"></i></span>`}</td></tr>`}).join('')+'</tbody>';
- $('eqN').textContent=rows.length+' of '+D.stocks.length+' stocks. Add more symbols in the feed script.'}
+ $('eqN').textContent=rows.length+' of '+D.stocks.length+' stocks.'}
 
 /* ---------- routing and events ---------- */
 const VIEWS=['overview','levels','options','equity','learn'];
