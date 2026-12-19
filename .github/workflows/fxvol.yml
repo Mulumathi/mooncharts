@@ -1,0 +1,22 @@
+name: Mooncharts FX candles with volume
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [research/fx_volume.py, .github/workflows/fxvol.yml]
+permissions:
+  contents: write
+jobs:
+  candles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: |
+          git config user.name "mooncharts-feed"
+          git config user.email "mooncharts-feed@users.noreply.github.com"
+          python -u research/fx_volume.py
