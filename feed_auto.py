@@ -24,7 +24,8 @@ STRIKES_EACH_SIDE = 25
 BASE = "https://api.upstox.com/v2"
 RAW = "https://raw.githubusercontent.com/Mulumathi/mooncharts/data/"
 IST = ZoneInfo("Asia/Kolkata")
-FILES = ["data.json", "stocks.json", "hist.json"]
+FILES = ["data.json", "stocks.json", "hist.json", "co.json"]
+CO_PER_RUN = 900      # company profiles and yearly results refreshed per history run (fills all stocks in about 3 days)
 
 INDICES = [  # id, display name, exchange, Upstox instrument key, strike step
     ("nifty",     "Nifty 50",      "NSE", "NSE_INDEX|Nifty 50",           50),
@@ -144,6 +145,50 @@ def fetch_published(name):
         pass
     return False
 
+def company(isin):
+    """Business description and the last five years of revenue and net profit (Rs crore)."""
+    c = {"t": datetime.now(IST).date().isoformat()}
+    try:
+        p = get(f"/fundamentals/{isin}/profile")
+        about = (p.get("company_profile") if isinstance(p, dict) else None) or ""
+        c["about"] = about.strip()[:700]
+    except Exception:
+        pass
+    time.sleep(0.6)
+    for typ in ("consolidated", "standalone"):
+        try:
+            d = get(f"/fundamentals/{isin}/income-statement", type=typ, time_period="yearly")
+            cat = {x.get("category"): x.get("history") or [] for x in d.get("income_statement") or []}
+            rev = cat.get("revenue") or []
+            if rev:
+                per = [h.get("period") for h in rev][:5]
+                pick = lambda k: [next((h.get("value") for h in cat.get(k) or [] if h.get("period") == q), None) for q in per]
+                c["inc"] = {"type": typ, "per": per[::-1], "rev": pick("revenue")[::-1], "op": pick("operating_profit")[::-1], "np": pick("net_profit")[::-1]}
+                break
+        except Exception:
+            pass
+        time.sleep(0.6)
+    return c
+
+def run_companies(eqs, now):
+    old = json.loads(Path("co.json").read_text()) if fetch_published("co.json") else {}
+    co = old.get("c") or {}
+    stale = lambda k: k not in co or (now.date() - datetime.fromisoformat(co[k]["t"]).date()).days > 45
+    todo = [k for k in eqs if stale(M["eq"][k][0])][:CO_PER_RUN]
+    for n, key in enumerate(todo):
+        sym = M["eq"][key][0]
+        try:
+            co[sym] = company(key.split("|")[1])
+        except SystemExit:
+            raise
+        except Exception as e:
+            if n < 3:
+                print(f"  company failed for {sym}: {e}")
+        if n and n % 200 == 0:
+            print(f"  companies {n}/{len(todo)}")
+    Path("co.json").write_text(json.dumps({"built": now.isoformat(timespec="seconds"), "c": co}, separators=(",", ":"), ensure_ascii=False))
+    print(f"companies: {len(todo)} refreshed, {len(co)} on file, {sum(1 for v in co.values() if v.get('inc'))} with yearly results")
+
 def run_history(limit):
     now = datetime.now(IST); load_master()
     old = json.loads(Path("hist.json").read_text()) if fetch_published("hist.json") else {}
@@ -187,9 +232,16 @@ def run_history(limit):
         f = old.get("f") or {}
     print(f"fundamentals: {sum(1 for v in f.values() if v.get('pe') is not None)} stocks with P/E, {sum(1 for v in f.values() if v.get('sec'))} with sector")
     Path("hist.json").write_text(json.dumps({"built": now.isoformat(timespec="seconds"), "partial": bool(limit), "h": h, "f": f}, separators=(",", ":")))
+    try:
+        run_companies(eqs, now)
+    except SystemExit:
+        raise
+    except Exception as e:
+        print("companies failed:", e)
 
 def load_hist(now):
     """Use the published hist.json when it is recent; otherwise build a small one for indices and F&O stocks."""
+    fetch_published("co.json")      # keep it on the data branch when the live loop republishes
     if fetch_published("hist.json"):
         d = json.loads(Path("hist.json").read_text())
         age = (now - datetime.fromisoformat(d["built"])).days
