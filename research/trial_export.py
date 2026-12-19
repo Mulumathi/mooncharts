@@ -190,6 +190,7 @@ topic('mmm', 'Concepts', 'Market maker model', 'Does the market maker buy/sell m
       read=['Most structure breaks fail the course\'s own 1.5R rule: the next lower high is usually too close to the entry.', 'Every market has fewer than 50 trades. Treat any result here as a hint, not proof.'])
 
 out = dict(topics=T, meta={m: dict(first=META[m]['first'], last=META[m]['last']) for m in MK}, period=UL['period'])
+out['takeaway'] = dict(sizing=json.load(open(B + 'research/sizing_results.json')), vrp=json.load(open(B + 'research/vrp_results.json')))
 open(B + 'unlearn_data.js', 'w').write('window.UNLEARN=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 for t in T:
     print(f"{t['name'][:24]:24s} {t['verdict']:15s} " + ' | '.join(f"{v['label']}: {v['verdict']} ({v['pass_']})" for v in t['versions']))

@@ -52,6 +52,11 @@ css.textContent = `
 #v-unlearn .ver .vh .stamp{transform:none;font-size:11px}
 #v-unlearn .ver p.rt{color:var(--grey);margin:8px 0 0;max-width:62em}
 #v-unlearn td.ok{color:#2f6b3a;font-weight:500}
+#v-unlearn a.tk{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border-left:3px solid var(--red);padding:28px 30px 30px}#v-unlearn a.tk p:not(.kick){color:var(--grey);max-width:42em;margin:14px 0 22px}#v-unlearn a.tk .bk{display:inline-block}
+#v-unlearn .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:30px}#v-unlearn .big3 div{padding:20px 22px;border-right:1px solid var(--rule)}#v-unlearn .big3 div:last-child{border-right:0}#v-unlearn .big3 b{display:block;font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}#v-unlearn .big3 span{font-size:15px;color:var(--grey)}
+#v-unlearn .tsec{margin-top:56px}#v-unlearn .tsec h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.05;margin:0 0 14px}#v-unlearn .tsec>p{color:var(--grey);max-width:46em;margin:0 0 12px}
+#v-unlearn .warn{border:1.5px solid var(--red);padding:18px 22px;margin-top:22px;background:#fff}#v-unlearn .warn b{color:var(--red2)}
+@media(max-width:600px){#v-unlearn .tsec td:first-child{white-space:normal;min-width:120px;font-size:14px}#v-unlearn .tsec th,#v-unlearn .tsec td{padding:8px 6px}#v-unlearn .big3{grid-template-columns:minmax(0,1fr)}#v-unlearn .big3 div{border-right:0;border-bottom:1px solid var(--rule)}}
 #v-unlearn .what{font-size:18px;color:var(--ink);margin:0}
 #v-unlearn .courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:28px}
 #v-unlearn .courses a{padding:22px 24px 22px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
@@ -217,6 +222,7 @@ function home() {
     <div class="grid" id="ulGrid"></div>
     <p class="ulnote">Data: Nifty 50 and Bank Nifty (NSE), BTC and ETH (Binance futures), EUR/USD and GBP/USD (Dukascopy), ${esc(U.period)}. Test code: <a href="https://github.com/Mulumathi/mooncharts/tree/main/research">research/</a>.</p>
   </section>
+  <section class="blk"><a class="tk" href="#unlearn-takeaway"><p class="kick">The takeaway</p><h2 class="h2">What <span class="it">survives</span> the market</h2><p>${C.filter(c => c.versions.length).length} concepts, six markets, five years, and no Keep. Here is what that means for your trading: one rule, small size, and where a real edge comes from.</p><span class="bk">Read the takeaway →</span></a></section>
   ${courses()}
   <section class="blk" id="unlearn-method-s"><div class="meth">
     <div><p class="kick">Methodology</p><h2 class="h2">What counts<br>as an <span class="it">edge?</span></h2>
@@ -267,6 +273,52 @@ function casePage(i) {
   </div>`;
 }
 
+function takeawayPage() {
+  const K = U.takeaway, S = K.sizing, V = K.vrp, tested = C.filter(c => c.versions.length);
+  const care = tested.filter(c => c.verdict === 'Use with care').length, unl = tested.filter(c => c.verdict === 'Unlearn').length;
+  const pc = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%', cl = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+  const lab = { '+0.10R': 'Small edge: +0.10R a trade', '+0.00R': 'No edge: 0R a trade', '-0.10R': 'Typical tested pattern: −0.10R a trade' };
+  const risks = ['1%', '2%', '5%', '10%'];
+  const sizeTbl = (key, cap) => `<div class="tw"><h3>${cap}</h3><div class="scroll"><table><thead><tr><th>Rule</th>${risks.map(r => `<th>${r} risk</th>`).join('')}</tr></thead><tbody>${Object.keys(S).map(e => `<tr><td>${lab[e] || e}</td>${risks.map(r => { const v = S[e][r][key]; return key === 'median_end_pct' ? `<td class="${cl(v)}">${pc(v)}</td>` : `<td>${v}%</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  const P = V.premium, A = V.short_straddle_at_vix, Cc = V.control_priced_at_past_realised;
+  const CHECK = ['Write the exact rule before you look at a chart: entry, stop, exit, size.', 'Test it on at least five years and more than one market, after brokerage, taxes and slippage.', 'Compare it with random entries. If random does as well, the rule is noise.', 'Check both halves of the period. A rule that only worked in one half is luck until proven.', 'Trade one setup at a time and risk 1% or less a trade until the live results match the test.'];
+  return `<div class="uw">
+  <p class="crumb"><a href="#unlearn">Technical Analysis on Trial</a> / The takeaway</p>
+  <div class="chead"><div><h1>The takeaway</h1><p class="q">What survives the market.</p></div></div>
+  <p class="vline">We tested ${tested.length} popular indicators and concepts, the way they are taught online, on six markets over five years. Not one passed in most markets.</p>
+  <div class="big3"><div><b>0</b><span>passed in 4 or more of the 6 markets (Keep)</span></div><div><b>${care}</b><span>passed in only 1 to 3 markets, mostly on small samples (Use with care)</span></div><div><b class="it">${unl}</b><span>passed nowhere (Unlearn)</span></div></div>
+
+  <div class="tsec"><p class="kick">01 · Why patterns fail</p><h2>Learning more patterns does not add an edge</h2>
+    <ul class="ulread"><li>Costs eat small edges. Many rules made a little before costs and lost after them, especially intraday.</li>
+    <li>Famous levels behave like random lines. Fibonacci, pivots, CPR and the POC bounced about as often as lines drawn at random.</li>
+    <li>Results flip between periods. A rule that made money in 2022–24 often lost in 2025–26, and the other way round.</li>
+    <li>More patterns means more reasons to enter, not better entries. On a live chart, ten patterns will always show you a signal.</li></ul></div>
+
+  <div class="tsec"><p class="kick">02 · One rule, small size</p><h2>Size decides whether you <span class="it">survive</span></h2>
+    <p>The same rule, traded by 10,000 simulated traders for 500 trades each (35% win rate, winners twice the size of losers), with different risk per trade. Median result after 500 trades:</p>
+    ${sizeTbl('median_end_pct', 'Median account result after 500 trades')}
+    ${sizeTbl('fell_50pct_from_peak', 'Traders who saw the account fall 50% from its peak')}
+    <ul class="ulread"><li>With a small real edge, 1% risk grew the median account ${pc(S['+0.10R']['1%'].median_end_pct)} and almost nobody had a 50% fall. At 10% risk the same edge ended ${pc(S['+0.10R']['10%'].median_end_pct)}, and ${S['+0.10R']['10%'].lost_90pct}% lost 90% of the account.</li>
+    <li>Small size cannot rescue a bad rule. With −0.10R a trade, even 1% risk ended ${pc(S['-0.10R']['1%'].median_end_pct)}. It only loses more slowly.</li>
+    <li>So: risk management keeps you in the game. An edge is what makes the game worth playing. You need both.</li></ul></div>
+
+  <div class="tsec"><p class="kick">03 · Where a real edge comes from</p><h2>Someone has to <span class="it">pay</span> you</h2>
+    <p>Lasting edges come from a reason, not a shape on a chart: a buyer who pays extra for something they need. The best-known one in India is the volatility premium. Option buyers pay for protection, so options are usually priced for bigger moves than actually happen.</p>
+    <div class="big3"><div><b>${P.vix_above_realised_pct}%</b><span>of days India VIX was above the move Nifty actually made over the next month</span></div><div><b>${P.avg_vix}</b><span>average India VIX (expected yearly volatility, %)</span></div><div><b>${P.avg_realised_next21}</b><span>average volatility Nifty actually showed (%)</span></div></div>
+    <div class="tw"><h3>Estimate: selling a one-month at-the-money Nifty straddle priced at India VIX</h3><div class="scroll"><table><thead><tr><th>Version</th><th>Trades</th><th>Win rate</th><th>Avg per trade (% of Nifty)</th><th>2022–24</th><th>2025–26</th><th>Worst trade</th></tr></thead><tbody>
+      <tr><td>Priced at India VIX</td><td>${A.trades_per_run}</td><td>${A.win_pct}%</td><td class="${cl(A.avg_pnl_pct_spot)}">${pc(A.avg_pnl_pct_spot)}</td><td class="${cl(A.design_avg)}">${pc(A.design_avg)}</td><td class="${cl(A.check_avg)}">${pc(A.check_avg)}</td><td class="neg">${pc(A.worst_pct_spot)}</td></tr>
+      <tr><td>Control: priced with no premium</td><td>${Cc.trades_per_run}</td><td>${Cc.win_pct}%</td><td class="${cl(Cc.avg_pnl_pct_spot)}">${pc(Cc.avg_pnl_pct_spot)}</td><td class="${cl(Cc.design_avg)}">${pc(Cc.design_avg)}</td><td class="${cl(Cc.check_avg)}">${pc(Cc.check_avg)}</td><td class="neg">${pc(Cc.worst_pct_spot)}</td></tr></tbody></table></div></div>
+    <div class="warn"><b>This is not a trade recommendation.</b> These prices are estimated from India VIX, not real option quotes, and costs are an estimate (0.1% of Nifty a trade). The worst month lost ${pc(A.worst_pct_spot).replace('−', '')} of Nifty's value: an unhedged seller can lose more in one month than a year of premium. Any real version needs a hedge (buying further options) and very small size. We will test it with real option prices next.</div>
+    <p style="margin-top:18px">Other edges with a reason behind them, not yet tested here: trend following across many unrelated markets, and funding rates in crypto futures.</p></div>
+
+  <div class="tsec"><p class="kick">04 · Before you trade any concept</p><h2>A five-point check</h2>
+    <ol class="rules">${CHECK.map(x => `<li><div><p style="color:var(--ink);font-size:17px">${esc(x)}</p></div></li>`).join('')}</ol></div>
+
+  <p class="ulnote">Sizing figures: simulation, 10,000 runs of 500 trades, seeded (research/sizing_sim.py). Volatility figures: India VIX and Nifty 50 daily closes, ${V.period.slice(0, 4)}–${V.period.slice(9, 13)} (research/vrp_results.json). For educational purposes only. Not investment advice.</p>
+  <div class="pn"><a class="ln" href="#unlearn-cases">← All case files</a><a class="bk" href="#unlearn">Back to the start</a></div>
+  </div>`;
+}
+
 function grid(cat) {
   const g = document.getElementById('ulGrid'); if (!g) return;
   g.innerHTML = C.map((c, i) => [c, i]).filter(([c]) => !cat || c.cat === cat).map(([c, i]) =>
@@ -286,6 +338,7 @@ window.unlearnRoute = function (h) {
   let id = h.replace(/^unlearn-?/, '');
   const old = /^(i|c)-([a-z0-9]+)$/.exec(id);  // links from the earlier Unlearn tab
   if (old) id = ({ ema921: 'ema-crossover', ema2050: 'ema-2050', golden: 'golden-cross', fib: 'fibonacci', vp: 'volume-profile' })[old[2]] || old[2];
+  if (id === 'takeaway' && U.takeaway) { root.innerHTML = takeawayPage(); scrollTo(0, 0); document.title = 'The takeaway · Technical Analysis on Trial · Mooncharts'; return; }
   const i = C.findIndex(c => c.id === id);
   if (i >= 0) { root.innerHTML = casePage(i); scrollTo(0, 0); document.title = C[i].name + ' · Technical Analysis on Trial · Mooncharts'; return; }
   root.innerHTML = home(); grid('');
