@@ -21,6 +21,11 @@ CR = json.load(open('/home/claude/data/crypto.json'))
 COST = {'Nifty': 0.0004, 'Bank Nifty': 0.0004, 'BTC': 0.0012, 'ETH': 0.0012}
 FUND = {'Nifty': 0, 'Bank Nifty': 0, 'BTC': 0.0003, 'ETH': 0.0003}
 SPLIT = '2025-01-01'
+import os
+VPOC = {}
+if os.path.exists('/home/claude/data/vpoc.json'):
+    _v = json.load(open('/home/claude/data/vpoc.json'))
+    VPOC = {'BTC': {d: p for d, p, n in _v['BTCUSDT']}, 'ETH': {d: p for d, p, n in _v['ETHUSDT']}}
 
 RULES = {
  'fib': 'Swings on 1-hour bars (a swing high/low is the highest high/lowest low of 10 bars each side). Leg = swing low to the next swing high (and mirror). '
@@ -433,32 +438,39 @@ for mk, M in MK.items():
     for i in range(1, len(days)):
         q = days[i - 1]; tick = max((q['H'] - q['L']) / 60, 1e-9)
         pocs.append(poc(q['b5'], tick))
-    dpool = [abs(days[i]['O'] - pocs[i]) / lv[i]['prg'] for i in range(1, len(days))]
-    dpool = [x for x in dpool if x >= 0.05]
-    hit = []; hit_c = []; R = []; Ds = []; Rc = []
-    def touched(bars, lvl):
-        return any(b[3] <= lvl <= b[2] for b in bars)
-    for i in range(1, len(days)):
-        o = days[i]['O']; pc = pocs[i]; bars = days[i]['b5']; dist = abs(o - pc)
-        if dist < 0.05 * lv[i]['prg']: continue  # opened at the POC: nothing to test
-        hit.append(1 if touched(bars[1:], pc) else 0)
-        rd = random.choice(dpool) * lv[i]['prg']
-        rl = o + rd * random.choice((1, -1))
-        hit_c.append(1 if touched(bars[1:], rl) else 0)
-        for lev, store in ((pc, R), (rl, Rc)):
-            side = 1 if lev > o else -1
-            ent = bars[1][1]; dd = abs(lev - ent)
-            if dd < 0.05 * lv[i]['prg'] or (lev - ent) * side <= 0: continue
-            stop = ent - side * 0.5 * dd; risk = 0.5 * dd; rr = None
-            for b in bars[1:]:
-                if (b[3] <= stop if side == 1 else b[2] >= stop): rr = -1.0; break
-                if (b[2] >= lev if side == 1 else b[3] <= lev): rr = 2.0; break
-            if rr is None: rr = (bars[-1][4] - ent) * side / risk
-            store.append(rr - COST[mk] * ent / risk)
-            if lev == pc: Ds.append(days[i]['d'])
-    RES['vp'][mk] = {'days': len(hit), 'poc_touched_pct': round(100 * sum(hit) / len(hit), 1),
-                     'random_level_touched_pct': round(100 * sum(hit_c) / len(hit_c), 1), 'p': prop_test(sum(hit), len(hit), sum(hit_c), len(hit_c)),
-                     'trade': {**summ_R(R, Ds), 'random_avgR': round(st.mean(Rc), 3) if Rc else None}}
+    def run_vp(pocs, rng):
+        dpool = [abs(days[i]['O'] - pocs[i]) / lv[i]['prg'] for i in range(1, len(days))]
+        dpool = [x for x in dpool if x >= 0.05]
+        hit = []; hit_c = []; R = []; Ds = []; Rc = []
+        def touched(bars, lvl):
+            return any(b[3] <= lvl <= b[2] for b in bars)
+        for i in range(1, len(days)):
+            o = days[i]['O']; pc = pocs[i]; bars = days[i]['b5']; dist = abs(o - pc)
+            if dist < 0.05 * lv[i]['prg']: continue  # opened at the POC: nothing to test
+            hit.append(1 if touched(bars[1:], pc) else 0)
+            rd = rng.choice(dpool) * lv[i]['prg']
+            rl = o + rd * rng.choice((1, -1))
+            hit_c.append(1 if touched(bars[1:], rl) else 0)
+            for lev, store in ((pc, R), (rl, Rc)):
+                side = 1 if lev > o else -1
+                ent = bars[1][1]; dd = abs(lev - ent)
+                if dd < 0.05 * lv[i]['prg'] or (lev - ent) * side <= 0: continue
+                stop = ent - side * 0.5 * dd; risk = 0.5 * dd; rr = None
+                for b in bars[1:]:
+                    if (b[3] <= stop if side == 1 else b[2] >= stop): rr = -1.0; break
+                    if (b[2] >= lev if side == 1 else b[3] <= lev): rr = 2.0; break
+                if rr is None: rr = (bars[-1][4] - ent) * side / risk
+                store.append(rr - COST[mk] * ent / risk)
+                if lev == pc: Ds.append(days[i]['d'])
+        return {'days': len(hit), 'poc_touched_pct': round(100 * sum(hit) / len(hit), 1),
+                         'random_level_touched_pct': round(100 * sum(hit_c) / len(hit_c), 1), 'p': prop_test(sum(hit), len(hit), sum(hit_c), len(hit_c)),
+                         'trade': {**summ_R(R, Ds), 'random_avgR': round(st.mean(Rc), 3) if Rc else None}}
+    RES['vp'][mk] = run_vp(pocs, random)
+    if mk in VPOC:  # real traded volume from Binance futures (5-minute volume spread over each bar's range)
+        vp_ = [None] + [VPOC[mk].get(days[i - 1]['d']) for i in range(1, len(days))]
+        ok = [i for i in range(1, len(days)) if vp_[i] is not None]
+        RES['vp'][mk]['volume'] = run_vp([vp_[i] if vp_[i] is not None else pocs[i] for i in range(len(days))], random.Random(99))
+        RES['vp'][mk]['volume']['days_with_volume_poc'] = len(ok)
 
     # ===== Fibonacci 61.8 (1-hour swings) =====
     h = [b[2] for b in b60]; l = [b[3] for b in b60]; c = [b[4] for b in b60]; A = atr(h, l, c, 14); N = len(b60); W = 10

@@ -2,6 +2,7 @@
 import json
 J = json.load(open('/home/claude/work/trial_results.json'))
 R, META = J['results'], J['meta']
+VV = json.load(open('/home/claude/mooncharts/research/vp_volume_results.json'))
 MK = ['Nifty', 'Bank Nifty', 'BTC', 'ETH']
 pc = lambda v, d=1: '–' if v is None else f"{v:+.{d}f}%"
 p0 = lambda v: '–' if v is None else f"{v:.1f}%"
@@ -104,12 +105,17 @@ p = R['vp']
 cases.append(dict(id='volume-profile', cat='Volume', name='Volume profile', q='Is yesterday\'s busiest price a magnet today?',
   verdict='Unlearn', line='Price reached yesterday\'s POC no more often than a random level the same distance away.',
   rule='Yesterday\'s point of control (POC) pulls price back. If the market opens away from it, trade back toward it.',
-  test='Index feeds carry no volume, so the profile is built from time spent at each price (TPO, 5-minute bars), the same for all four markets. Control: a random level at a matched distance from the open. Trade: enter at the second 5-minute bar, stop half the distance the other way, target the POC. Costs included.',
+  test='Main test: profile built from time spent at each price (TPO, 5-minute bars) for all four markets, because the Nifty index feed has no volume. BTC and ETH were then rerun with real traded volume from Binance futures. Control: a random level at a matched distance from the open. Trade: enter at the second 5-minute bar, stop half the distance the other way, target the POC. Costs included.',
   tables=[dict(cap='Concept: did price touch the level today?', head=['Market', 'Days', 'POC touched', 'Random level touched', 'p-value'],
                rows=[[m, str(p[m]['days']), p0(p[m]['poc_touched_pct']), p0(p[m]['random_level_touched_pct']), pv(p[m]['p'])] for m in MK]),
           dict(cap='Trade: toward the POC', head=['Market', 'Trades', 'Win rate', 'Avg per trade', 'Random level'],
-               rows=[[m, str(p[m]['trade']['n']), f"{p[m]['trade']['win']}%", rr(p[m]['trade']['avgR']), rr(p[m]['trade']['random_avgR'])] for m in MK])],
-  read=['The POC is not a magnet. Any level at that distance gets touched about as often.', 'Note: a true volume profile needs futures or exchange volume. We will rerun this when that data is in.'],
+               rows=[[m, str(p[m]['trade']['n']), f"{p[m]['trade']['win']}%", rr(p[m]['trade']['avgR']), rr(p[m]['trade']['random_avgR'])] for m in MK]),
+          dict(cap='Real traded volume (Binance futures): BTC and ETH', head=['Market', 'Days', 'POC touched', 'Random level touched', 'p-value', 'Trade avg', 'Random level'],
+               rows=[[m, str(VV[m + '_volume']['days']), p0(VV[m + '_volume']['poc_touched_pct']), p0(VV[m + '_volume']['random_level_touched_pct']), pv(VV[m + '_volume']['p']),
+                      rr(VV[m + '_volume']['trade']['avgR']), rr(VV[m + '_volume']['trade']['random_avgR'])] for m in ('BTC', 'ETH')])],
+  read=['The POC is not a magnet. Any level at that distance gets touched about as often.',
+        'With real traded volume on BTC and ETH the answer is the same: the POC was touched on 63% of days, a random level on 62%, and trading toward it lost money.',
+        'Nifty and Bank Nifty use the time-based profile because the index feed has no volume. A futures-volume rerun will be added when that data is in.'],
   sketch='vp'))
 
 meta = {m: dict(first=META[m]['first'], last=META[m]['last']) for m in MK}
