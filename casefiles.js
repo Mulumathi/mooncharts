@@ -6,7 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 /* ---------- case data ---------- */
 const CASES = [{
-  id: 'ashoka', no: 1, name: 'Ashoka Buildcon', sym: 'ASHOKA', sector: 'Construction & Infra',
+  id: 'ashoka', health: 'weak', no: 1, name: 'Ashoka Buildcon', sym: 'ASHOKA', sector: 'Construction & Infra',
   price: '₹106', mcap: '₹2,976 Cr', date: '19 Dec 2026',
   puzzle: ['Sales fell <span class="cg">25%</span>.', 'Profit rose <span class="cg">49%</span>. How?'],
   teaser: 'Sales fell 25%. Profit rose 49%. How?',
@@ -60,7 +60,7 @@ const CASES = [{
   watch: ['Q3 FY27: does core profit recover without one-time items?', 'Order book ₹15,964 Cr: does it turn into sales growth?', 'More asset sales: more gains, smaller business'],
   sources: 'FY26 audited and Q2 FY27 results (company filings); price, book value, equity, cash flow, debtor days and promoter holding from Screener.in. Core profit is approximate: exceptional gains are taken before tax.'
 }, {
-  id: 'sharda', no: 2, name: 'Sharda Cropchem', sym: 'SHARDACROP', sector: 'Agrochemicals',
+  id: 'sharda', health: 'mixed', no: 2, name: 'Sharda Cropchem', sym: 'SHARDACROP', sector: 'Agrochemicals',
   price: '₹644', mcap: '₹5,811 Cr', date: '18 Dec 2026 close',
   puzzle: ['Debt-free. ROE <span class="cg">23%</span>. P/E only <span class="cg">9</span>.', 'What is the catch?'],
   teaser: 'Debt-free, ROE 23%, P/E only 9. What is the catch?',
@@ -114,7 +114,7 @@ const CASES = [{
   watch: ['Volume: does it turn positive again?', 'Free cash flow: does capex come down?', 'Debtor days near 166: do they fall?'],
   sources: 'FY26 annual figures and price from Screener.in (18 Dec 2026); Q2 FY27 results, volume split, cash and registrations from company release and concall (30 Oct 2026).'
 }, {
-  id: 'newgen', no: 3, name: 'Newgen Software', sym: 'NEWGEN', sector: 'IT – Software products',
+  id: 'newgen', health: 'good', no: 3, name: 'Newgen Software', sym: 'NEWGEN', sector: 'IT – Software products',
   price: '₹392', mcap: '₹5,592 Cr', date: '18 Dec 2026 close',
   puzzle: ['Sales grew <span class="cg">17%</span> a year for 3 years.', 'The stock fell <span class="cg">53%</span> in one. Why?'],
   teaser: 'Sales grew 17% a year for 3 years. The stock fell 53% in one. Why?',
@@ -246,6 +246,12 @@ css.textContent = `
 #v-cases .rd .eq b{font-size:22px}
 #v-cases .rd .eq .ans{border-color:rgba(255,45,70,.5);background:rgba(255,45,70,.08)}#v-cases .rd .eq .ans b{color:var(--r)}
 #v-cases .rd .nt{font-size:12px;color:#62626b;margin-top:8px}
+#v-cases .solved.h-good{background:radial-gradient(600px 200px at 0% 0%,rgba(255,255,255,.18),transparent),linear-gradient(120deg,#22c55e,#15803d 60%,#0b4d26)}
+#v-cases .solved.h-mixed{background:radial-gradient(600px 200px at 0% 0%,rgba(255,255,255,.2),transparent),linear-gradient(120deg,#f59e0b,#c2410c 60%,#7c2d12)}
+#v-cases .hb{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:1px}
+#v-cases .hb.h-good{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+#v-cases .hb.h-mixed{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+#v-cases .hb.h-weak{background:rgba(255,45,70,.15);color:#ff5a6e;border:1px solid rgba(255,45,70,.4)}
 #v-cases .foot{margin-top:28px;font-size:12px;color:#62626b;text-align:center}
 #v-cases .lead{color:#b4b4bc;font-size:18px;max-width:56ch;margin:14px 0 0}
 #v-cases .srch{margin-top:28px;width:100%;max-width:520px;border:1px solid var(--ln);border-radius:999px;padding:13px 20px;background:#0f0f12;color:var(--tx);font:inherit;font-size:15px;outline:none}
@@ -276,6 +282,8 @@ document.head.appendChild(css);
 
 /* ---------- pages ---------- */
 const no = n => '#' + String(n).padStart(3, '0');
+const HL = { good: 'HEALTHY', mixed: 'MIXED', weak: 'WEAK' };
+const hb = c => c.health ? `<span class="hb h-${c.health}">${HL[c.health]}</span>` : '';
 const viz = v => {
   if (!v) return '';
   if (v.type === 'split') return `<div class="split"><div class="a" style="width:${v.a}%"></div><div class="b" style="width:${100 - v.a}%"></div></div>
@@ -305,7 +313,7 @@ function casePage(c) {
   <div class="puzzle">${c.puzzle.join('<br>')}</div></div>
   <div class="cstats">${c.stats.map(([v, k, cl]) => `<div class="cstat"><div class="v mono ${cl}">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('')}</div></div>
   <div class="bento">${c.clues.map(clue).join('')}${kit(c)}${rdcf(c)}
-  <div class="sech"><h2>Verdict</h2></div><div class="solved"><small>CASE SOLVED</small><p>${esc(c.solved)}</p></div>
+  <div class="sech"><h2>Verdict</h2></div><div class="solved h-${c.health || 'weak'}"><small>CASE SOLVED · BUSINESS HEALTH: ${HL[c.health] || ''}</small><p>${esc(c.solved)}</p></div>
   <div class="watch">${c.watch.map((w, i) => `<div class="cwt"><b>WATCH ${String(i + 1).padStart(2, '0')}</b>${esc(w)}</div>`).join('')}</div></div>
   <div class="foot">Educational only · Not a buy or sell recommendation · Sources: ${esc(c.sources)}</div></div>`;
 }
@@ -321,7 +329,7 @@ function grid(q) {
   q = (q || '').trim().toLowerCase();
   const list = CASES.filter(c => !q || c.name.toLowerCase().includes(q) || c.sym.toLowerCase().includes(q));
   const g = document.getElementById('cfGrid');
-  g.innerHTML = list.map(c => `<a class="ccard" href="#cases-${c.id}"><div class="no">CASE ${no(c.no)}</div><h3>${esc(c.name)}</h3><div class="sec">${esc(c.sector)} · NSE: ${esc(c.sym)}</div><p>${esc(c.teaser)}</p><div class="go">Open the case →</div></a>`).join('')
+  g.innerHTML = list.map(c => `<a class="ccard" href="#cases-${c.id}"><div class="no">CASE ${no(c.no)}${hb(c)}</div><h3>${esc(c.name)}</h3><div class="sec">${esc(c.sector)} · NSE: ${esc(c.sym)}</div><p>${esc(c.teaser)}</p><div class="go">Open the case →</div></a>`).join('')
     + (q && !list.length ? '' : '<div class="ccard soon">More companies under investigation</div>');
   const e = document.getElementById('cfEmpty'); if (e) e.remove();
   if (q && !list.length) g.insertAdjacentHTML('afterend', `<p class="empty" id="cfEmpty">No case file for "${esc(q)}" yet.</p>`);
