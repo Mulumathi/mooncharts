@@ -1,0 +1,98 @@
+{
+ "Nifty": {
+  "first": "2022-01-03",
+  "last": "2026-10-05",
+  "funnel": {
+   "sweeps": 3221,
+   "with_staircase": 970,
+   "at_daily_level": 250,
+   "structure_break": 97,
+   "skipped_target_under_1.5R": 85,
+   "no_pullback_fill": 3,
+   "trades": 9
+  },
+  "n": 9,
+  "win": 11,
+  "avgR": -0.799,
+  "design_R": -0.538,
+  "check_R": -1.127,
+  "random_avgR": 0.181,
+  "n_design": 5,
+  "n_check": 4,
+  "p": 0.005,
+  "longs": 4,
+  "avg_T1_R": 2.904
+ },
+ "Bank Nifty": {
+  "first": "2022-01-03",
+  "last": "2026-10-05",
+  "funnel": {
+   "sweeps": 3489,
+   "with_staircase": 960,
+   "at_daily_level": 255,
+   "structure_break": 114,
+   "skipped_target_under_1.5R": 104,
+   "trades": 9,
+   "no_pullback_fill": 1
+  },
+  "n": 9,
+  "win": 22,
+  "avgR": -0.473,
+  "design_R": -0.165,
+  "check_R": -1.09,
+  "random_avgR": 0.095,
+  "n_design": 6,
+  "n_check": 3,
+  "p": 0.214,
+  "longs": 2,
+  "avg_T1_R": 3.271
+ },
+ "BTC": {
+  "first": "2022-01-01",
+  "last": "2026-10-28",
+  "funnel": {
+   "sweeps": 21870,
+   "with_staircase": 5886,
+   "at_daily_level": 1600,
+   "structure_break": 650,
+   "skipped_target_under_1.5R": 605,
+   "trades": 42,
+   "no_pullback_fill": 3
+  },
+  "n": 42,
+  "win": 36,
+  "avgR": -0.102,
+  "design_R": 0.131,
+  "check_R": -0.313,
+  "random_avgR": -0.22,
+  "n_design": 20,
+  "n_check": 22,
+  "p": 0.686,
+  "longs": 22,
+  "avg_T1_R": 2.038
+ },
+ "ETH": {
+  "first": "2022-01-01",
+  "last": "2026-10-28",
+  "funnel": {
+   "sweeps": 22015,
+   "with_staircase": 5822,
+   "at_daily_level": 1373,
+   "structure_break": 554,
+   "skipped_target_under_1.5R": 520,
+   "trades": 28,
+   "no_pullback_fill": 6
+  },
+  "n": 28,
+  "win": 46,
+  "avgR": 0.512,
+  "design_R": 0.414,
+  "check_R": 0.804,
+  "random_avgR": -0.045,
+  "n_design": 21,
+  "n_check": 7,
+  "p": 0.178,
+  "longs": 15,
+  "avg_T1_R": 2.218
+ }
+}

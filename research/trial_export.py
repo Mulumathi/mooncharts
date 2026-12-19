@@ -126,13 +126,46 @@ topic('volume-profile', 'Volume', 'Volume profile', 'Is yesterday\'s busiest pri
                      rows=[[m, 'Time', p0(p_[m]['poc_touched_pct']), p0(p_[m]['random_level_touched_pct']), pv(p_[m]['p'])] for m in MK] +
                           [[m, 'Real volume', p0(VV[m + '_volume']['poc_touched_pct']), p0(VV[m + '_volume']['random_level_touched_pct']), pv(VV[m + '_volume']['p'])] for m in ('BTC', 'ETH')])],
       read=['Nifty and Bank Nifty use the time profile because the index feed has no volume. A futures-volume rerun will follow.'], sketch='vp')
-topic('vwap', 'Volume', 'VWAP', 'Does price respect the session VWAP?', 'Volume-weighted average price of the session.', [], 'Not tested yet: needs Nifty futures volume.')
+import os
+if os.path.exists(B + 'research/vwap_results.json'):
+    W_ = json.load(open(B + 'research/vwap_results.json'))
+    def two(key, kind):
+        rows = []
+        for m in ('BTC', 'ETH'):
+            x = W_[m][key]
+            if kind == '%':
+                beat = x['total_pct'] > x['random_median_pct']; ok = x['total_pct'] > 0 and x['design_pct'] > 0 and x['check_pct'] > 0 and beat
+                rows.append(dict(m=m, n=x['n'], win=x['win'], res=x['total_pct'], is_=x['design_pct'], oos=x['check_pct'], beat=beat, ok=ok, unit='%'))
+            else:
+                beat = x['avgR'] > x['random_avgR']; ok = x['avgR'] > 0 and x['design_R'] > 0 and x['check_R'] > 0 and beat
+                rows.append(dict(m=m, n=x['n'], win=x['win'], res=x['avgR'], is_=x['design_R'], oos=x['check_R'], beat=beat, ok=ok, unit='R/t'))
+        rows += [dict(m=m, n=0, note='Not tested: the index feed has no volume, so VWAP cannot be built') for m in ('Nifty', 'Bank Nifty')]
+        return rows
+    va = two('cross', '%'); vb = two('pullback', 'R')
+    ka, da = verdict(va); kb, db = verdict(vb)
+    topic('vwap', 'Volume', 'VWAP', 'Does price respect the session VWAP?', 'Volume-weighted average price of the session, built from real traded volume.',
+          [dict(label='VWAP cross, 5-minute', text='After the first 30 minutes, buy a 5-minute close above VWAP, sell short a close below; flat at the session end.', rows=va, pass_=ka, verdict=da),
+           dict(label='VWAP pullback, 5-minute', text='After one hour of closes on one side of VWAP, trade the first touch of VWAP back in that direction. Stop 1 ATR, target 2x the risk, exit at the session end.', rows=vb, pass_=kb, verdict=db)],
+          W_['line'], evidence=[dict(cap='VWAP cross: what the trades cost', head=['Market', 'Trades', 'Earned per trade before costs', 'Paid in costs, total', 'Net result'],
+                rows=[[m, str(W_[m]['cross']['n']), pc(W_[m]['cross']['gross_avg_pct'], 3), pc(-W_[m]['cross']['cost_total_pct']), pc(W_[m]['cross']['total_pct'])] for m in ('BTC', 'ETH')])],
+          read=['Tested on BTC and ETH with real Binance futures volume. Nifty and Bank Nifty are not tested: the index feed has no volume, so their VWAP cannot be built honestly.',
+                'Pullback stops of 1 ATR on 5-minute bars are tight, so costs alone take most of a risk unit on every trade.', 'With only two markets tested, the best possible verdict here is Use with care.'])
+else:
+    topic('vwap', 'Volume', 'VWAP', 'Does price respect the session VWAP?', 'Volume-weighted average price of the session.', [], 'Not tested yet: needs Nifty futures volume.')
 topic('ict', 'Concepts', 'ICT 2022 model', 'Does the 2022 mentorship model hold up?', 'Inner Circle Trader\'s free 2022 mentorship model: liquidity sweep, shift in structure, entry in the fair value gap.',
       [v_live('ict', 0, 'Main model, 5-minute'), v_live('ict', 1, '"Son\'s model", 5-minute')],
       'Passed on 2 markets, but on 10 to 20 trades each: about 3 trades a year. Too rare to prove.', read=[UT['ict']['note']])
 topic('smc', 'Concepts', 'Smart Money Concepts', 'Do sweeps and fair value gaps beat chance?', 'Liquidity sweep, break of structure, then entry at the fair value gap.',
       [v_live('smc', 0, 'Sweep + BOS + FVG, 15-minute'), v_live('smc', 1, 'Previous-day high/low trap, 15-minute')], 'No market passed in either version.')
-topic('mmm', 'Concepts', 'Market maker model', 'Does the market maker buy/sell model work?', 'The buy and sell models taught in our Learn section.', [], 'Not tested yet: rules being written down exactly.')
+M_ = json.load(open(B + 'research/mmm_results.json'))
+topic('mmm', 'Concepts', 'Market maker model', 'Does the market maker buy/sell model work?', 'The buy and sell models taught in our Learn course: a staircase fall, a sweep at a higher-timeframe level, a break of structure, then the first pullback.',
+      [v_r('15-minute bars. Two or more lower highs; a sweep of the last low that closes back, inside a daily swing-low zone; a close above the last lower high within 8 hours; buy the first pullback to that level. Stop under the reversal low; half off at the next lower high, rest at the top of the staircase; skip if the first target is under 1.5R. Mirror for the sell model.',
+           'Buy and sell model, 15-minute', M_)],
+      'Passed only on ETH, on 28 trades. The full setup appeared just 9 times in five years on Nifty and Bank Nifty, and lost there.',
+      evidence=[dict(cap='How often the setup appears (five years)', head=['Market', 'Sweeps', 'After a staircase', 'At a daily level', 'Structure break', 'First target 1.5R+', 'Trades'],
+                     rows=[[m, f"{M_[m]['funnel']['sweeps']:,}", f"{M_[m]['funnel']['with_staircase']:,}", f"{M_[m]['funnel']['at_daily_level']:,}", f"{M_[m]['funnel']['structure_break']:,}",
+                            f"{M_[m]['funnel']['structure_break'] - M_[m]['funnel'].get('skipped_target_under_1.5R', 0)}", str(M_[m]['n'])] for m in MK])],
+      read=['Most structure breaks fail the course\'s own 1.5R rule: the next lower high is usually too close to the entry.', 'Every market has fewer than 50 trades. Treat any result here as a hint, not proof.'])
 
 out = dict(topics=T, meta={m: dict(first=META[m]['first'], last=META[m]['last']) for m in MK}, period=UL['period'])
 open(B + 'unlearn_data.js', 'w').write('window.UNLEARN=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
