@@ -244,6 +244,167 @@ window.COURSES = [
 <p>Every indicator is a calculation on price and volume. None of them knows anything the chart does not. Pick two that you understand and ignore the rest.</p>
 <ul class="kp"><li>Indicators summarise the past. They confirm; they do not forecast.</li><li>More indicators do not mean more information.</li></ul>`}
  ]},
+{id:"structure", title:"Market structure", level:"Beginner", blurb:"How to read any chart as a sequence of highs and lows: trends, ranges, breaks of structure, changes of character and the continuation setup, each drawn step by step.",
+ ch:[
+ {t:"Swings: the building blocks", m:3, h:`
+<p>Price never moves in a straight line. It pushes, pulls back, and pushes again. Each turning point is a <b>swing</b>: a swing high is a peak with lower prices on both sides, a swing low is a trough with higher prices on both sides.</p>
+<p>Market structure is nothing more than comparing each new swing with the one before it. Four labels cover every case.</p>
+<figure data-fig="s_swings"></figure>
+<div class="tblw"><table><tr><th>Label</th><th>Meaning</th><th>What it tells you</th></tr>
+<tr><td>HH</td><td>Higher high</td><td>Buyers pushed further than last time</td></tr>
+<tr><td>HL</td><td>Higher low</td><td>Buyers stepped in earlier than last time</td></tr>
+<tr><td>LH</td><td>Lower high</td><td>Sellers stepped in earlier than last time</td></tr>
+<tr><td>LL</td><td>Lower low</td><td>Sellers pushed further than last time</td></tr></table></div>
+<h4>How to mark them</h4>
+<ol><li>Open a chart and zoom out until you can see 100 to 150 candles.</li><li>Mark only the turning points you can see without squinting. If you have to argue about one, skip it.</li><li>Label each one against the previous swing of the same kind.</li></ol>
+<div class="rule"><b>Rule 1</b><p>Mark the swings before you form an opinion. The labels decide the trend; your view does not.</p></div>
+<ul class="kp"><li>A swing is a visible turning point.</li><li>HH, HL, LH and LL are the whole vocabulary of structure.</li></ul>`},
+ {t:"Trend and range", m:3, h:`
+<p>Once the swings are labelled, the market is in one of three states.</p>
+<h4>Uptrend: higher highs and higher lows</h4>
+<figure data-fig="s_swings"></figure>
+<p>Each pullback stops above the previous one. The uptrend stays valid for as long as the most recent higher low holds.</p>
+<h4>Downtrend: lower highs and lower lows</h4>
+<figure data-fig="s_down"></figure>
+<p>Each bounce stops below the previous one. The downtrend stays valid for as long as the most recent lower high holds.</p>
+<h4>Range: neither</h4>
+<p>Highs and lows stop making progress and price moves between a ceiling and a floor. Markets spend more time in ranges than in trends, and most trend-following losses come from treating a range as a trend.</p>
+<div class="ex"><b>Why this matters</b><p>In an uptrend, pullbacks are chances to buy and breakouts tend to continue. In a range, breakouts tend to fail and the edges are where the trades are. The same candle pattern means opposite things in the two states.</p></div>
+<ul class="kp"><li>Name the state first: uptrend, downtrend or range.</li><li>One level keeps a trend alive: the last higher low in an uptrend, the last lower high in a downtrend.</li></ul>`},
+ {t:"Break of structure", m:3, h:`
+<p>A <b>break of structure</b>, written BOS, is a trend doing what it is supposed to do: in an uptrend, price closes above the previous swing high. It confirms that the trend has continued.</p>
+<figure data-fig="s_bos"></figure>
+<ol class="stg"><li><b>A swing high forms.</b> Mark it with a horizontal line.</li><li><b>Price pulls back</b> and holds above the previous low: a higher low.</li><li><b>Price closes above the line.</b> That close is the break of structure.</li><li><b>The pullback low becomes the new level</b> that keeps the trend valid.</li></ol>
+<h4>Close, not wick</h4>
+<p>A candle that pokes above the high and closes back below it has not broken structure. It has swept the stops above the high, which is a different event with a different meaning. The Liquidity course covers it.</p>
+<div class="rule"><b>Rule 2</b><p>Count a break only when a candle closes beyond the level on the timeframe you are trading.</p></div>
+<ul class="kp"><li>BOS confirms continuation in the direction of the trend.</li><li>After each BOS, move your "trend is valid" level to the newest pullback low.</li></ul>`},
+ {t:"Change of character", m:4, h:`
+<p>A <b>change of character</b>, written CHoCH and also called a market structure break (MSB), is the first break against the trend. In an uptrend it is a close below the most recent higher low.</p>
+<figure data-fig="s_choch"></figure>
+<ol class="stg"><li><b>The last higher high.</b> The trend is still intact here.</li><li><b>The last higher low.</b> This is the level that keeps the uptrend valid.</li><li><b>A lower high.</b> Buyers fail to reach the previous peak. This is a warning, not a signal.</li><li><b>Close below the higher low.</b> The character has changed: sellers have done something they could not do during the whole trend.</li></ol>
+<h4>What it does and does not mean</h4>
+<p>A change of character says the uptrend is no longer confirmed. It does not say a downtrend has started. Often the market simply moves into a range. A downtrend is confirmed only when a lower high forms and price then breaks the new low.</p>
+<div class="ex"><b>BOS and CHoCH side by side</b><p>Both are closes beyond a swing level. A BOS is with the trend and confirms it. A CHoCH is against the trend and questions it.</p></div>
+<div class="rule"><b>Rule 3</b><p>After a change of character, stop buying pullbacks. Wait to see whether the market ranges or reverses before doing anything new.</p></div>
+<ul class="kp"><li>CHoCH or MSB: the first close beyond the level that kept the trend valid.</li><li>It ends the old trend's confirmation. It does not start a new trend by itself.</li></ul>`},
+ {t:"Ranges and deviations", m:4, h:`
+<p>When a trend pauses, the first high and the first pullback low after it become the edges of a <b>range</b>. Everyone can see those two lines, so stops collect just outside them.</p>
+<figure data-fig="s_dev"></figure>
+<ol class="stg"><li><b>Range high.</b> The trend's last peak. Buy stops rest above it.</li><li><b>Range low.</b> The first pullback low. Sell stops rest below it.</li><li><b>Deviation.</b> Price trades briefly below the range low and comes back inside.</li><li><b>Reclaim.</b> Price closes back above the range low and heads for the other side.</li></ol>
+<p>A <b>deviation</b> is a false break of a range edge. It triggers the stops below the low, finds no further selling, and returns. Because the stops above the range high are still untouched, the opposite edge becomes the natural target.</p>
+<h4>Deviation or real breakdown?</h4>
+<ul><li>A deviation is short: a few candles outside, then a close back inside.</li><li>A real breakdown closes outside, retests the edge from the other side and is rejected there.</li><li>You cannot tell them apart in the first candle. Wait for the close back inside.</li></ul>
+<ul class="kp"><li>The first high and low after a trend pause define the range.</li><li>A deviation below the low often leads to a move toward the high, and the reverse.</li></ul>`},
+ {t:"The bullish continuation setup", m:5, h:`
+<p>This setup puts the last four chapters together. An uptrend pauses in a range, shakes out the buyers below the range low, and then resumes.</p>
+<figure data-fig="s_cont"></figure>
+<ol class="stg"><li><b>Range high forms.</b> The uptrend cools off after a strong push.</li><li><b>Range low forms.</b> The first pullback sets the floor.</li><li><b>Price fails to make a new high.</b> The second push stops short, so price turns to the low instead.</li><li><b>Deviation.</b> Price dips below the range low and sweeps the stops there. The stops above the range are still untouched.</li><li><b>Break back into the range.</b> Price closes above the last small high (a structure break) and leaves a demand zone behind.</li></ol>
+<h4>The trade plan</h4>
+<div class="tblw"><table><tr><th>Part</th><th>Where</th></tr>
+<tr><td>Entry</td><td>A pullback into the demand zone after the break back into the range</td></tr>
+<tr><td>Stop</td><td>Below the deviation low</td></tr>
+<tr><td>First target</td><td>The middle of the range</td></tr>
+<tr><td>Final target</td><td>The range high and the stops above it</td></tr></table></div>
+<div class="ex"><b>Example in points</b><p>Range 25,400 to 25,900. Deviation low 25,310. Break back and pullback entry at 25,420, stop 25,290: risk 130 points. Middle of the range 25,650: 230 points, about 1.8R. Range high 25,900: 480 points, about 3.7R.</p></div>
+<div class="rule"><b>Rule 4</b><p>The setup needs an uptrend before the range. The same shape after a downtrend is a different pattern.</p></div>
+<ul class="kp"><li>Trend, range, failed high, deviation, break back.</li><li>Entry in demand, stop under the deviation, target the untouched side.</li></ul>`},
+ {t:"The bearish continuation setup", m:3, h:`
+<p>The mirror image. A downtrend pauses in a range, shakes out the sellers above the range high, and then resumes lower.</p>
+<figure data-fig="s_contb"></figure>
+<ol class="stg"><li><b>Range low forms.</b> The downtrend cools off after a strong fall.</li><li><b>Range high forms.</b> The first bounce sets the ceiling.</li><li><b>Price fails to make a new low.</b> The second drop stops short, so price turns to the high instead.</li><li><b>Deviation.</b> Price pokes above the range high and sweeps the stops there.</li><li><b>Break back into the range.</b> Price closes below the last small low and leaves a supply zone behind.</li></ol>
+<p>For investors who only buy shares, this is the pattern to recognise and stay out of: a stock in a downtrend that jumps above a recent high and falls back the same week.</p>
+<ul class="kp"><li>Same five steps, inverted.</li><li>A sharp move above a range in a downtrend is more often a trap than a recovery.</li></ul>`},
+ {t:"Two timeframes", m:3, h:`
+<p>Structure exists on every timeframe at once, and they often disagree. The daily chart can be in an uptrend while the 15-minute chart is in a downtrend: that is simply a pullback on the daily.</p>
+<h4>A working method</h4>
+<ol><li><b>Higher timeframe for direction.</b> Label the daily chart. Decide: uptrend, downtrend or range. Mark the level that keeps it valid.</li><li><b>Lower timeframe for timing.</b> Drop to 15-minute or hourly. Wait for its structure to turn in the direction of the higher timeframe: a change of character followed by a break of structure.</li><li><b>Trade only when both agree.</b></li></ol>
+<div class="tblw"><table><tr><th>Style</th><th>Direction chart</th><th>Timing chart</th></tr>
+<tr><td>Intraday index trading</td><td>Hourly</td><td>5-minute</td></tr>
+<tr><td>Swing trading stocks</td><td>Weekly</td><td>Daily</td></tr>
+<tr><td>Positional</td><td>Monthly</td><td>Weekly</td></tr></table></div>
+<div class="rule"><b>Rule 5</b><p>A lower-timeframe signal against the higher-timeframe trend is a pullback until the higher timeframe says otherwise.</p></div>
+<ul class="kp"><li>One chart for direction, one for timing, roughly four to six times apart.</li><li>Most confusing charts become clear one timeframe higher.</li></ul>`}
+ ]},
+{id:"liquidity", title:"Liquidity", level:"Intermediate", blurb:"Where orders collect on a chart and how price behaves around them: equal highs and lows, sweeps, inducement, fair value gaps, demand zones and premium and discount, with notes for NSE.",
+ ch:[
+ {t:"Where stops rest", m:4, h:`
+<p>A market moves toward orders. The most predictable orders are stop-losses, because nearly every trader is taught to put them in the same places.</p>
+<figure data-fig="liq"></figure>
+<h4>The usual locations</h4>
+<div class="tblw"><table><tr><th>Level</th><th>Who has orders there</th></tr>
+<tr><td>Equal highs or equal lows</td><td>Traders fading the level, and breakout traders waiting beyond it</td></tr>
+<tr><td>Previous day's high and low</td><td>Intraday traders using them as stops and triggers</td></tr>
+<tr><td>Previous week's high and low</td><td>Swing traders</td></tr>
+<tr><td>The first 15 minutes' range</td><td>Opening-range breakout traders</td></tr>
+<tr><td>Round numbers</td><td>Everyone: 25,000 on Nifty, ₹1,000 on a stock</td></tr>
+<tr><td>Trendlines with three touches</td><td>Stops just behind the line</td></tr></table></div>
+<p>The cleaner and more obvious a level looks, the more orders sit behind it. Two highs at almost the same price look like strong resistance. In practice they are a marked target.</p>
+<div class="rule"><b>Rule 1</b><p>Before each session, mark the previous day's high and low, the week's high and low, and any equal highs or lows. Those are the day's liquidity levels.</p></div>
+<ul class="kp"><li>Liquidity means resting orders, mostly stops.</li><li>Obvious levels hold the most orders.</li></ul>`},
+ {t:"The liquidity sweep", m:4, h:`
+<p>A <b>sweep</b> is a move through a liquidity level that fails to continue. Price trades beyond the level, the stops fire, and price returns to the other side.</p>
+<figure data-fig="l_sweep"></figure>
+<ol class="stg"><li><b>Equal lows form.</b> Sell stops build underneath.</li><li><b>Price drops through them.</b> The stops are triggered: longs are sold out and breakout sellers enter.</li><li><b>Price closes back above the level.</b> The selling was absorbed. Everyone who sold the break is now trapped.</li></ol>
+<h4>Sweep or breakout</h4>
+<div class="tblw"><table><tr><th></th><th>Sweep</th><th>Breakout</th></tr>
+<tr><td>Candle close</td><td>Back inside the level</td><td>Beyond the level</td></tr>
+<tr><td>Time spent beyond</td><td>One to three candles</td><td>Stays and builds</td></tr>
+<tr><td>Retest</td><td>None needed</td><td>Level holds from the other side</td></tr>
+<tr><td>What follows</td><td>Move toward the opposite liquidity</td><td>Continuation</td></tr></table></div>
+<p>A sweep is not a trade by itself. It becomes one when the lower timeframe then shows a change of character in the new direction, as covered in the Market structure course.</p>
+<div class="rule"><b>Rule 2</b><p>Never enter on the wick. Wait for the close back inside the level and a structure break in your direction.</p></div>
+<ul class="kp"><li>Sweep: beyond the level, then a close back inside.</li><li>Sweep plus change of character is the setup. A sweep alone is only information.</li></ul>`},
+ {t:"Inducement", m:3, h:`
+<p><b>Inducement</b> is a small, obvious level that forms just before the level that matters. It invites traders in early, and their stops become fuel for the real move.</p>
+<figure data-fig="l_induce"></figure>
+<ol class="stg"><li><b>A small pullback low forms</b> above a demand zone. It looks like the higher low of an uptrend.</li><li><b>Early buyers enter</b> with stops just below that small low.</li><li><b>Price takes the small low</b> and continues down into the demand zone beneath it.</li><li><b>The real move starts from the zone,</b> after the early buyers have been stopped out.</li></ol>
+<h4>How to use it</h4>
+<ul><li>When you see a tidy pullback low sitting just above a demand zone, expect it to be taken first.</li><li>Place your order in the zone, not at the tidy low.</li><li>If the tidy low holds and price leaves without you, let it go. There is always another setup.</li></ul>
+<ul class="kp"><li>The first obvious level is often the bait, and the zone behind it is the destination.</li><li>Patience here costs a few missed trades and saves many stopped ones.</li></ul>`},
+ {t:"Fair value gaps", m:4, h:`
+<p>When price moves very fast in one direction, it can leave a stretch where almost no two-way trading took place. On a chart this shows as three candles where the first and third do not overlap. The space between them is a <b>fair value gap</b>, also called an imbalance.</p>
+<figure data-fig="l_fvg"></figure>
+<h4>How to mark a bullish gap</h4>
+<ol><li>Find a large up candle.</li><li>Draw a box from the high of the candle before it to the low of the candle after it.</li><li>If those two do not overlap, the box is the gap.</li></ol>
+<h4>How price behaves around it</h4>
+<ul><li>Price often comes back into the gap before continuing. Buyers who missed the fast move get a second chance there.</li><li>A gap that holds on the first return supports continuation.</li><li>A gap that price closes straight through has failed. Do not keep trusting it.</li></ul>
+<div class="ex"><b>Not the same as an opening gap</b><p>On NSE, "gap" usually means the jump between yesterday's close and today's open. A fair value gap forms inside the session, between three consecutive candles. Both are areas of thin trading, and both tend to attract price back.</p></div>
+<ul class="kp"><li>Three candles, no overlap between the first and third.</li><li>Use the first return to the gap. Later returns are less reliable.</li></ul>`},
+ {t:"Demand and supply zones", m:4, h:`
+<p>A <b>demand zone</b> is the small area where a strong rally began. A <b>supply zone</b> is where a strong fall began. The last opposite-coloured candle before the move is often called an <b>order block</b>.</p>
+<figure data-fig="l_ob"></figure>
+<ol class="stg"><li><b>The origin.</b> A small down move or pause just before the rally.</li><li><b>A strong move away</b> that breaks structure. Without the break, the zone is not valid.</li><li><b>The return.</b> Price comes back to the zone. This is where the trade is considered.</li></ol>
+<h4>What makes a zone worth using</h4>
+<div class="tblw"><table><tr><th>Stronger</th><th>Weaker</th></tr>
+<tr><td>Price left fast and broke structure</td><td>Price drifted away</td></tr>
+<tr><td>A sweep happened just before it formed</td><td>No liquidity was taken</td></tr>
+<tr><td>First return to the zone</td><td>Third or fourth visit</td></tr>
+<tr><td>In the direction of the higher-timeframe trend</td><td>Against it</td></tr></table></div>
+<div class="rule"><b>Rule 3</b><p>A zone is used once. After price has traded through most of it, remove it from the chart.</p></div>
+<ul class="kp"><li>Zone = origin of a move that broke structure.</li><li>Stop goes beyond the far side of the zone.</li></ul>`},
+ {t:"Premium and discount", m:3, h:`
+<p>Take the range you are trading and draw a line through its middle. The upper half is called <b>premium</b>, the lower half <b>discount</b>.</p>
+<figure data-fig="l_pd"></figure>
+<p>The idea is the same as in any market: buy in the cheaper half, sell in the dearer half.</p>
+<ul><li>In an uptrend, look for buys only when a pullback reaches the discount half of the last up-move.</li><li>In a downtrend, look for sells only when a bounce reaches the premium half of the last down-move.</li><li>A buy signal high in premium has little room to the target and a long way to the stop.</li></ul>
+<div class="ex"><b>Example</b><p>A stock rallies from ₹800 to ₹1,000. The middle is ₹900. A demand zone at ₹860 is in discount and worth watching. A demand zone at ₹960 is in premium: skip it, however clean it looks.</p></div>
+<ul class="kp"><li>Midpoint of the range divides premium from discount.</li><li>It is a filter that removes trades. It does not create them.</li></ul>`},
+ {t:"Liquidity on NSE", m:5, h:`
+<p>These ideas were developed on currency and US index futures that trade almost around the clock. The Indian market has its own features, and they change how the concepts behave.</p>
+<h4>The opening gap</h4>
+<p>NSE cash and derivatives trade from 9:15 to 15:30. Global markets move for the other hours, so Nifty often opens above or below the previous day's range. A level can be swept at the open in a single print, with no chance to enter. Treat the first 15 minutes as information and wait for structure to form.</p>
+<h4>The levels Indian traders watch</h4>
+<ul><li>Previous day's high, low and close.</li><li>The 9:15 to 9:30 opening range.</li><li>Round strikes: every 50 points on Nifty, every 100 on Bank Nifty.</li><li>The weekly expiry day's high and low.</li></ul>
+<h4>Open interest: liquidity you can see</h4>
+<p>NSE publishes open interest for every strike. The strike with the largest call open interest often acts as a ceiling and the largest put open interest as a floor, because option sellers defend those levels. This is real position data, which currency traders do not have. The Options page on this site shows it for each index.</p>
+<h4>Expiry days</h4>
+<p>On expiry day, option positions drive the index more than chart structure does. Moves toward and away from heavy strikes can be sharp in the last hour. Sweeps are frequent and follow-through is unreliable.</p>
+<h4>Where it does not apply</h4>
+<ul><li><b>Illiquid stocks.</b> In thinly traded shares a "sweep" is often one small order. Stay with index and liquid F&amp;O names.</li><li><b>Circuit limits.</b> A stock locked at its limit cannot reach your target or your stop.</li><li><b>News days.</b> Budget, RBI policy and results override structure.</li></ul>
+<div class="rule"><b>Rule 4</b><p>Use these tools on Nifty, Bank Nifty and liquid F&amp;O stocks first. Check each idea against past charts before trusting it with money.</p></div>
+<ul class="kp"><li>Gaps, expiry and open interest make NSE different from a 24-hour market.</li><li>Open interest gives evidence for levels that chart reading alone can only guess.</li></ul>`}
+ ]},
 {id:"model", title:"The market maker model", level:"Intermediate", blurb:"A step-by-step guide to one popular way of reading a full price swing: where stops collect, how a fall is built, how it turns, and where a trade fits. Illustrated stage by stage.",
  ch:[
  {t:"Liquidity: where the orders are", m:4, h:`
