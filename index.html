@@ -191,7 +191,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 @media(max-width:800px){.stb,.ig{grid-template-columns:minmax(0,1fr)}.sn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pk{border-left:3px solid var(--brand);padding:2px 0 2px 16px;margin:4px 0 18px}.pk .lb{font-size:13px;color:var(--mut)}.pk h4{font:600 24px var(--disp);margin:2px 0 8px}
 .pk ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--mut)}.pk ul b{color:var(--ink);font-weight:500}.back{margin:-6px 0 16px}
-.other{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.other .lb{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}
+.other{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.lb.q{display:block;font-size:13px;color:var(--mut);margin:4px 0 8px}.other .lb{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}
 .ks{min-height:34px;padding:4px 8px;font:500 14px var(--mono);width:auto;text-align:right}.reset{margin:-4px 0 12px;min-height:34px;font-size:13px}
 </style>
 </head>
@@ -240,9 +240,12 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
   <div class="chips" id="chipsO"></div>
   <div class="card" id="opRead"></div>
   <div class="meters" id="opMeters"></div>
-  <div class="card" style="margin-top:16px"><h3>Strategy for today <small id="stSub">strikes and prices picked from the live chain</small></h3>
-    <div id="stPick"></div><div class="stb" id="stBody"></div>
-    <div class="other"><span class="lb">Compare with another strategy</span><div class="chips seg" id="stGrp"></div><div class="chips seg sub2" id="stList"></div></div></div>
+  <div class="card" style="margin-top:16px"><h3>Strategy builder <small id="stSub">filled in with live prices</small></h3>
+    <span class="lb q">1. Your view of the market</span><div class="chips seg" id="stGrp"></div>
+    <span class="lb q">2. Strategy</span><div class="chips seg sub2" id="stList"></div>
+    <div class="stb" id="stBody"></div>
+    <div class="other"><span class="lb">Strikes by probability <span class="mut">· delta ≈ chance of ending in the money, a guide for choosing sold strikes</span></span><div id="opProb"></div></div>
+    <p class="mut sm" style="margin:14px 0 0">A calculator: you choose the view, the strategy and the strikes. Mooncharts does not recommend any trade.</p></div>
   <div class="card" style="margin-top:16px"><h3>Through the day <small>every 3 minutes</small></h3><div id="intra"></div></div>
   <div class="card" style="margin-top:16px"><h3>Open interest <small><span class="kc"></span>Calls <span class="kp"></span>Puts</small></h3>
     <div class="chips seg" id="oiMode"><button data-m="oi" aria-pressed="true">Total</button><button data-m="chg" aria-pressed="false">Added today</button></div>
@@ -250,7 +253,6 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
   <div class="card" style="margin-top:16px"><h3>Option chain <small id="chSub"></small></h3>
     <div class="chips seg" id="chMode"><button data-m="near" aria-pressed="true">Near the money</button><button data-m="all" aria-pressed="false">All strikes</button></div>
     <div class="scroll oc" style="max-height:640px"><table id="chT"></table></div></div>
-  <div class="card" style="margin-top:16px"><h3>Strikes by probability</h3><div id="opProb"></div></div>
 </section>
 <section class="view" id="v-futures" hidden>
   <div class="hd"><div><h2>Futures</h2><p>Price and open interest read together. Rising OI means new positions; falling OI means positions closing.</p></div></div>
@@ -465,15 +467,6 @@ const STRATS=[
  ['move','lstr','Long straddle','Buy the ATM call and put. Needs a move bigger than the premium paid, in either direction.'],
  ['move','lstg','Long strangle','Buy an out-of-the-money call and put. Cheaper than a straddle, but needs an even bigger move.']];
 const GRP={range:'Range-bound',bull:'Bullish',bear:'Bearish',move:'Big move'};
-function autoPick(ctx,tilt,vix){const v=vix&&num(vix.v)?vix.v:null,why=[];
- if(tilt==='bull')why.push(`Put-call ratio ${f(ctx.pcr)} is above 1.2: writers are defending a floor.`);
- else if(tilt==='bear')why.push(`Put-call ratio ${f(ctx.pcr)} is below 0.7: writers are capping the upside.`);
- else why.push(`Put-call ratio ${f(ctx.pcr)} is balanced: no side in control, so a range is more likely than a trend.`);
- if(ctx.mp&&ctx.mc)why.push(`Writers' walls at ${f(ctx.mp,0)} and ${f(ctx.mc,0)}${ctx.st?`; the market prices a move of ±${f(ctx.st,0)}`:''}.`);
- if(v!=null)why.push(v>=20?`India VIX ${f(v)} is high: moves are large, so only capped-risk trades are shown.`:v<11?`India VIX ${f(v)} is very low: options are cheap, so buying a move costs little.`:`India VIX ${f(v)}: option prices are normal.`);
- let k=tilt==='bull'?'bps':tilt==='bear'?'bcsc':v!=null&&v<11?'lstr':'ic';
- const why2={bps:'A bull put spread earns if price simply stays above the sold put, with the loss capped.',bcsc:'A bear call spread earns if price simply stays below the sold call, with the loss capped.',lstr:'A long straddle gains from a big move in either direction; cheap options make it cheaper to try.',ic:'An iron condor earns if price stays inside the walls, with the loss capped on both sides.'}[k];
- return{k,g:STRATS.find(s=>s[1]===k)[0],why,why2}}
 function legsOf(id,ctx){const{atm,kc15,kp15,kc25,kp25,step,row,st}=ctx,L=(t,k,sd)=>{const r=row(k);const px=r&&r[t+'_ltp'];return num(px)?{t,k,sd,px}:null},w=4*step,fw=Math.max(step,Math.round((st||4*step)/step)*step);
  const m={sstr:[L('c',atm,-1),L('p',atm,-1)],sstg:[L('c',kc15,-1),L('p',kp15,-1)],ic:(()=>{const sc=ctx.mc&&ctx.mc>=ctx.S+(st||0)?ctx.mc:kc15,sp=ctx.mp&&ctx.mp<=ctx.S-(st||0)?ctx.mp:kp15;return[L('c',sc,-1),L('p',sp,-1),L('c',sc+w,1),L('p',sp-w,1)]})(),
   ifly:[L('c',atm,-1),L('p',atm,-1),L('c',atm+fw,1),L('p',atm-fw,1)],lc:[L('c',atm,1)],bcs:[L('c',atm,1),L('c',kc25,-1)],bps:[L('p',kp25,-1),L('p',kp25-w,1)],
@@ -488,10 +481,8 @@ function analyse(legs,ctx){const{S,iv,T,lot,st}=ctx,em=Math.max(st||0,S*.012),ks
  let pp=0;for(let i=0;i<n;i++)if((ys[i]+ys[i+1])/2>0)pp+=cdf(xs[i+1])-cdf(xs[i]);if(ys[0]>0)pp+=cdf(lo);if(ys[n]>0)pp+=1-cdf(hi);
  return{xs,ys,lo,hi,maxP:sl>1e-9||sr>1e-9?Infinity:mx,maxL:sl<-1e-9||sr<-1e-9?-Infinity:mn,be,net,pp}}
 function strategies(I,c,ctx,tilt,vix){
- const ap=autoPick(ctx,tilt,vix),key=I.id+D.updated;if(stAuto!==key){stAuto=key;stG=ap.g;stK=ap.k;stOv={}}
+ const key=I.id;if(stAuto!==key){stAuto=key;stOv={}}if(!stG)stG='range';
  const list=STRATS.filter(s=>s[0]===stG);if(!stK||!list.some(s=>s[1]===stK))stK=list[0][1];
- const isAuto=stK===ap.k,AN=STRATS.find(s=>s[1]===ap.k)[2];
- $('stPick').innerHTML=`<div class="pk"><span class="lb">Today's setup for ${esc(I.name)}</span><h4>${AN}</h4><ul>${ap.why.map(x=>`<li>${x}</li>`).join('')}<li><b>${ap.why2}</b></li></ul></div>`+(isAuto?'':`<button class="btn back" id="stBack">Back to today's setup: ${AN}</button>`);
  $('stGrp').innerHTML=Object.entries(GRP).map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===stG}">${n}</button>`).join('');
  $('stList').innerHTML=list.map(s=>`<button data-k="${s[1]}" aria-pressed="${s[1]===stK}">${s[2]}</button>`).join('');
  const S0=STRATS.find(s=>s[1]===stK),base=legsOf(stK,ctx),ov=stOv[stK]||{},legs=base&&base.map((l,i)=>{const k=ov[i];if(k==null)return l;const r=ctx.row(k),px=r&&r[l.t+'_ltp'];return num(px)?{...l,k,px}:l});const edited=Object.keys(ov).length>0;
@@ -499,9 +490,9 @@ function strategies(I,c,ctx,tilt,vix){
  const a=analyse(legs,ctx),u=ctx.lotTxt,mon=v=>v===Infinity?'Unlimited':v===-Infinity?'Unlimited':'₹'+f(Math.abs(v),0);
  const sell=legs.some(l=>l.sd<0)&&a.net>0,warn=vix&&vix.v>=20&&sell?`<p class="warn">India VIX is ${f(vix.v)}, at or above 20. Moves are large in this zone, so selling options carries more risk.</p>`:'';
  $('stBody').innerHTML=`<div class="stl"><p class="stx">${S0[3]}</p>
-  <table class="legs"><thead><tr><th>Leg</th><th>Strike</th><th>Price</th></tr></thead><tbody>${legs.map((l,i)=>`<tr><td><span class="${l.sd>0?'by':'sl'}">${l.sd>0?'Buy':'Sell'}</span> ${l.t==='c'?'Call':'Put'}</td><td><select class="ks" data-i="${i}" aria-label="Strike for leg ${i+1}">${ctx.ks.map(k=>`<option${k===l.k?' selected':''}>${k}</option>`).join('')}</select></td><td>₹${f(l.px)}</td></tr>`).join('')}</tbody></table>${edited?'<button class="btn reset" id="stReset">Reset to automatic strikes</button>':'<p class="mut sm" style="margin:-6px 0 12px">Strikes are picked automatically. Change any strike to see the new result.</p>'}
+  <table class="legs"><thead><tr><th>Leg</th><th>Strike</th><th>Price</th></tr></thead><tbody>${legs.map((l,i)=>`<tr><td><span class="${l.sd>0?'by':'sl'}">${l.sd>0?'Buy':'Sell'}</span> ${l.t==='c'?'Call':'Put'}</td><td><select class="ks" data-i="${i}" aria-label="Strike for leg ${i+1}">${ctx.ks.map(k=>`<option${k===l.k?' selected':''}>${k}</option>`).join('')}</select></td><td>₹${f(l.px)}</td></tr>`).join('')}</tbody></table>${edited?'<button class="btn reset" id="stReset">Reset to automatic strikes</button>':'<p class="mut sm" style="margin:-6px 0 12px">Change any strike to see the new result.</p>'}
   <dl class="sn"><div><dt>${a.net>=0?'You receive':'You pay'}</dt><dd>₹${f(Math.abs(a.net),0)}</dd></div><div><dt>Max profit</dt><dd class="up">${mon(a.maxP)}</dd></div><div><dt>Max loss</dt><dd class="dn">${mon(a.maxL)}</dd></div><div><dt>Breakeven</dt><dd>${a.be.length?a.be.map(x=>f(x,0)).join(' · '):'–'}</dd></div><div><dt>Chance of profit</dt><dd>≈ ${f(a.pp*100,0)}%</dd></div></dl>
-  ${warn}<p class="mut sm" style="margin:0">${u}. At last traded prices, held to expiry, before charges. Chance of profit uses ATM IV ${f(ctx.iv,1)}%. An example of how the strategy works, not a recommendation.</p></div><div class="stc" id="stChart"></div>`;
+  ${warn}<p class="mut sm" style="margin:0">${u}. At last traded prices, held to expiry, before charges. Chance of profit uses ATM IV ${f(ctx.iv,1)}%. Strikes start near standard deltas; change any of them.</p></div><div class="stc" id="stChart"></div>`;
  drawPay(a,ctx)}
 function drawPay(a,ctx){const el=$('stChart');if(!el)return;const W=el.clientWidth||600,H=260,l=58,r=12,t=14,b=28,{xs,ys,lo,hi}=a,S=ctx.S;
  const ymx=Math.max(...ys),ymn=Math.min(...ys),pad=(ymx-ymn)*.08||1,yh=ymx+pad,yl=ymn-pad,X=x=>l+(x-lo)/(hi-lo)*(W-l-r),Y=v=>t+(yh-v)/(yh-yl)*(H-t-b),y0=Y(0);
@@ -831,7 +822,6 @@ $('ovT').onclick=$('eqT').onclick=$('fuT').onclick=e=>{const r=e.target.closest(
 $('chipsL').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
 $('chipsO').onclick=e=>{const b=e.target.closest('button');if(b){optId=b.dataset.id;save();options()}};
 $('stGrp').onclick=e=>{const b=e.target.closest('button');if(b&&O&&O.ctx){stG=b.dataset.g;stK=null;strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};
-$('stPick').onclick=e=>{if(e.target.closest('#stBack')&&O&&O.ctx){stAuto=null;strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};
 $('stBody').onchange=e=>{const t=e.target.closest('select.ks');if(t&&O&&O.ctx){(stOv[stK]=stOv[stK]||{})[t.dataset.i]=+t.value;strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};
 $('stBody').onclick=e=>{if(e.target.closest('#stReset')&&O&&O.ctx){delete stOv[stK];strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};
 $('stList').onclick=e=>{const b=e.target.closest('button');if(b&&O&&O.ctx){stK=b.dataset.k;strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};

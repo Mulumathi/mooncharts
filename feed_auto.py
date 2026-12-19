@@ -307,12 +307,12 @@ def build():
         load_hist(now)
     ikeys = [i[3] for i in INDICES]
     fkeys = [f["key"] for u, f in M["futs"].items() if u in M["fo"] or u in ikeys]
-    q = quotes(ikeys + [VIX_KEY] + M["all"] + list(M["sect"].values()))
+    q = quotes(ikeys + M["all"] + list(M["sect"].values()))
     fq = quotes(fkeys) if fkeys else {}
     stamp = now.isoformat(timespec="seconds")
     out = {"updated": stamp, "source": "Upstox API", "indices": [], "stocks": [], "sectors": []}
     try:
-        out["vix"] = vix_row(q.get(VIX_KEY), now)
+        out["vix"] = vix_row(quotes([VIX_KEY]).get(VIX_KEY), now)   # separate call: a bad key cannot break the main batch
     except Exception as e:
         print("  VIX failed:", e)
     for id_, name, exch, key, step in INDICES:
