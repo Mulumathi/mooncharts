@@ -37,9 +37,28 @@ const CASES = [{
       so: 'Always rebuild the P/E from core profit.',
       find: 'Market cap · Clue 01' }
   ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '−25%', 'FY26 sales ÷ FY25 sales − 1', 'Revenue shrank as assets were sold.', 'weak'],
+      ['Order book cover', '2.1 yrs', 'Order book ÷ Annual sales = ₹15,964 ÷ ₹7,520', 'Work in hand for about 2 years.', 'good'] ] },
+    { g: 'Quality', t: [
+      ['Core ROE', '6.6%', 'Core profit ÷ Equity = ₹432 ÷ ₹6,579', 'Reported ROE is 15%, but one-time gains inflate it.', 'weak'],
+      ['Debtor days', '78', 'Receivables ÷ Sales × 365 (was 44)', 'Customers are paying slower.', 'watch'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹547 Cr', 'Cash from operations − Capex', 'Cash left after investing in the business.', 'good'],
+      ['FCF yield', '18.4%', 'FCF ÷ Market cap = ₹547 ÷ ₹2,976', 'Very high, so the market doubts this cash will last.', 'watch'] ] },
+    { g: 'Valuation', t: [
+      ['Price to book', '0.45×', 'Price ÷ Book value per share = ₹106 ÷ ₹235', 'Trades at under half its book value.', 'watch'],
+      ['EV / EBITDA', '2.3×', '(Market cap + Net debt) ÷ EBITDA = ₹4,798 ÷ ₹2,066', 'FY26 EBITDA still includes assets now sold.', 'watch'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '54.5%', 'Promoter shares ÷ Total shares', 'Majority stays with the founders.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹547 Cr', r: '12%', g: '−5.4%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹2,976 = ₹547 × (1 + g) ÷ (12% − g)',
+    so: 'At today\'s price, the market assumes free cash flow shrinks about 5% every year, forever.',
+    note: 'Simple model: FY26 FCF, 12% required return, no debt adjustment. Change the inputs and the answer changes.' },
   solved: 'Profit rose because Ashoka sold assets. The core business is shrinking, margins are falling and FY27 guidance is cut to flat to +5%. Debt is lower, but the engine is smaller.',
   watch: ['Q3 FY27: does core profit recover without one-time items?', 'Order book ₹15,964 Cr: does it turn into sales growth?', 'More asset sales: more gains, smaller business'],
-  sources: 'FY26 audited and Q2 FY27 results (company filings); price and operating cash flow from Screener.in. Core profit is approximate: exceptional gains are taken before tax.'
+  sources: 'FY26 audited and Q2 FY27 results (company filings); price, book value, equity, cash flow, debtor days and promoter holding from Screener.in. Core profit is approximate: exceptional gains are taken before tax.'
 }];
 window.CASEFILES = CASES;
 
@@ -99,6 +118,26 @@ css.textContent = `
 #v-cases .watch{grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 #v-cases .cwt{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px;font-size:14px}
 #v-cases .cwt b{display:block;font-size:11px;color:var(--r);letter-spacing:.12em;margin-bottom:6px}
+#v-cases .sech{grid-column:1/-1;margin:22px 0 -4px;display:flex;align-items:baseline;gap:12px}
+#v-cases .sech h2{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}
+#v-cases .sech span{font-size:13px;color:var(--mu)}
+#v-cases .kit{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+#v-cases .kg{background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:16px}
+#v-cases .kg>b{font-size:11px;color:var(--r);letter-spacing:.14em;text-transform:uppercase}
+#v-cases .kt{padding:12px 0;border-bottom:1px solid var(--ln)}#v-cases .kt:last-child{border:0;padding-bottom:2px}
+#v-cases .kt .krow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#v-cases .kt .kl{font-size:13px;color:#c9c9d1}
+#v-cases .kt .kv{font-size:24px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+#v-cases .kt .kv.t-good{color:#fff}#v-cases .kt .kv.t-weak{color:var(--r)}#v-cases .kt .kv.t-watch{color:#ffb15c}
+#v-cases .kt .ff{font-size:11.5px;color:#7d7d86;margin-top:2px}
+#v-cases .kt .km{font-size:13px;margin-top:4px}
+#v-cases .rd{grid-column:1/-1}
+#v-cases .rd .eq{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#v-cases .rd .eq div{flex:1;min-width:120px;background:rgba(255,255,255,.03);border:1px solid var(--ln);border-radius:14px;padding:12px}
+#v-cases .rd .eq small{display:block;font-size:11px;color:var(--mu)}
+#v-cases .rd .eq b{font-size:22px}
+#v-cases .rd .eq .ans{border-color:rgba(255,45,70,.5);background:rgba(255,45,70,.08)}#v-cases .rd .eq .ans b{color:var(--r)}
+#v-cases .rd .nt{font-size:12px;color:#62626b;margin-top:8px}
 #v-cases .foot{margin-top:28px;font-size:12px;color:#62626b;text-align:center}
 #v-cases .lead{color:#b4b4bc;font-size:18px;max-width:56ch;margin:14px 0 0}
 #v-cases .srch{margin-top:28px;width:100%;max-width:520px;border:1px solid var(--ln);border-radius:999px;padding:13px 20px;background:#0f0f12;color:var(--tx);font:inherit;font-size:15px;outline:none}
@@ -123,6 +162,7 @@ css.textContent = `
  #v-cases .ring{width:66px;height:66px;right:18px;top:18px}#v-cases .ring span{font-size:15px}
  #v-cases .watch{grid-template-columns:1fr}#v-cases .solved p{font-size:19px}
  #v-cases .grid{grid-template-columns:1fr}
+ #v-cases .kit{grid-template-columns:1fr}#v-cases .sech h2{font-size:22px}
 }`;
 document.head.appendChild(css);
 
@@ -142,6 +182,13 @@ const clue = (k, i) => `<div class="c${k.wide ? ' wide' : ''}"><div class="top">
   <div class="fx mono"><i>FORMULA</i>${esc(k.f)}</div>
   <div class="so">${esc(k.so)}</div><div class="find">Find it → ${esc(k.find)}</div></div>`;
 
+const kit = c => !c.kit ? '' : `<div class="sech"><h2>Fundamentals file</h2><span>Key numbers, each with its formula</span></div>
+  <div class="kit">${c.kit.map(g => `<div class="kg"><b>${esc(g.g)}</b>${g.t.map(([l, v, f, m, t]) => `<div class="kt"><div class="krow"><span class="kl">${esc(l)}</span><span class="kv mono t-${t}">${esc(v)}</span></div><div class="ff mono">${esc(f)}</div><div class="km">${esc(m)}</div></div>`).join('')}</div>`).join('')}</div>`;
+const rdcf = c => !c.rdcf ? '' : `<div class="c rd"><div class="top"><span class="n">DCF</span><span class="src">Reverse DCF</span></div>
+  <h2>What growth is the price assuming?</h2>
+  <div class="eq"><div><small>Free cash flow</small><b class="mono">${esc(c.rdcf.fcf)}</b></div><div><small>Required return</small><b class="mono">${esc(c.rdcf.r)}</b></div><div class="ans"><small>Growth the price assumes</small><b class="mono">${esc(c.rdcf.g)}</b></div></div>
+  <div class="fx mono"><i>FORMULA</i>${esc(c.rdcf.f)}</div>
+  <div class="so">${esc(c.rdcf.so)}</div><div class="nt">${esc(c.rdcf.note)}</div></div>`;
 function casePage(c) {
   return `<div class="cw"><a class="cback" href="#cases">← All case files</a><div class="hero"><div>
   <span class="pill"><span class="dot"></span>Case ${no(c.no)} · ${esc(c.sector)} · Solved</span>
@@ -149,8 +196,8 @@ function casePage(c) {
   <div class="meta">NSE: ${esc(c.sym)} · <b class="mono">${esc(c.price)}</b> · Mcap <b class="mono">${esc(c.mcap)}</b> · ${esc(c.date)}</div>
   <div class="puzzle">${c.puzzle.join('<br>')}</div></div>
   <div class="cstats">${c.stats.map(([v, k, cl]) => `<div class="cstat"><div class="v mono ${cl}">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('')}</div></div>
-  <div class="bento">${c.clues.map(clue).join('')}
-  <div class="solved"><small>CASE SOLVED</small><p>${esc(c.solved)}</p></div>
+  <div class="bento">${c.clues.map(clue).join('')}${kit(c)}${rdcf(c)}
+  <div class="sech"><h2>Verdict</h2></div><div class="solved"><small>CASE SOLVED</small><p>${esc(c.solved)}</p></div>
   <div class="watch">${c.watch.map((w, i) => `<div class="cwt"><b>WATCH ${String(i + 1).padStart(2, '0')}</b>${esc(w)}</div>`).join('')}</div></div>
   <div class="foot">Educational only · Not a buy or sell recommendation · Sources: ${esc(c.sources)}</div></div>`;
 }
