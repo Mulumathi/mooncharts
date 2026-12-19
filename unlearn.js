@@ -189,9 +189,9 @@ const STUDIES = [
 const RULES0 = [
   ['Write the rule before opening the chart.', 'Instrument, dates, settings, stop and exit are fixed first. Every qualifying signal counts, including the failures.'],
   ['Give chance a fair comparison.', 'A bounce at a famous level is compared with bounces at random levels. A trade is compared with random entries of the same length, direction and risk.'],
-  ['Separate prediction from profit.', 'Every result here is after costs: 0.04% per round trip on Nifty and Bank Nifty futures, 0.12% plus funding on Binance futures.'],
+  ['Separate prediction from profit.', 'Every result here is after costs: 0.04% per round trip on Nifty and Bank Nifty futures, 0.12% plus funding on Binance futures, 0.015–0.02% on EUR/USD and GBP/USD.'],
   ['Keep the final period untouched.', 'Rules are judged on 2022–24 and checked on 2025–26. The latest 50 sessions of each market are locked away for later replay.'],
-  ['One verdict rule for everything.', 'A market passes only if the rule made money after costs over the whole period, in 2022–24 and again in 2025–26, and beat random entries. 3–4 markets: Keep. 1–2: Use with care. None: Unlearn. A failed rule tells us only about the version and markets tested.'],
+  ['One verdict rule for everything.', 'A market passes only if the rule made money after costs over the whole period, in 2022–24 and again in 2025–26, and beat random entries. Out of six markets: 4–6 pass is Keep, 1–3 is Use with care, none is Unlearn. A failed rule tells us only about the version and markets tested.'],
 ];
 const RULES = RULES0;
 
@@ -206,7 +206,7 @@ function home() {
   <div class="hero">
     <div><p class="kick">Market investigations</p>
       <h1>Technical<br>Analysis<span class="it">on Trial.</span></h1>
-      <p class="lede">Can a chart tell you what happens next? We tested ${nT} popular indicators and concepts, the way YouTube and Instagram teach them, on Nifty, Bank Nifty, BTC and ETH. After costs, against chance.</p>
+      <p class="lede">Can a chart tell you what happens next? We tested ${nT} popular indicators and concepts, the way YouTube and Instagram teach them, on Nifty, Bank Nifty, BTC, ETH, EUR/USD and GBP/USD. After costs, against chance.</p>
       <div class="btns"><a class="bk" href="#unlearn-cases">Read the case files</a><a class="ln" href="#unlearn-method">How we test</a></div>
     </div>
     <div><figure style="margin:0">${heroChart()}</figure><p class="cap">Illustrative chart / Fibonacci retracement</p></div>
@@ -215,7 +215,7 @@ function home() {
   <section class="blk" id="unlearn-cases-s"><p class="kick">Case files</p><h2 class="h2">The verdicts</h2>
     <div class="chips" id="ulChips"><button aria-pressed="true" data-c="">All (${C.length})</button>${CAT.map(c => `<button aria-pressed="false" data-c="${c}">${c}</button>`).join('')}</div>
     <div class="grid" id="ulGrid"></div>
-    <p class="ulnote">Data: Nifty 50 and Bank Nifty, BTC and ETH (Binance futures), ${esc(U.period)}. Test code: <a href="https://github.com/Mulumathi/mooncharts/tree/main/research">research/</a>.</p>
+    <p class="ulnote">Data: Nifty 50 and Bank Nifty (NSE), BTC and ETH (Binance futures), EUR/USD and GBP/USD (Dukascopy), ${esc(U.period)}. Test code: <a href="https://github.com/Mulumathi/mooncharts/tree/main/research">research/</a>.</p>
   </section>
   ${courses()}
   <section class="blk" id="unlearn-method-s"><div class="meth">
@@ -262,7 +262,7 @@ function casePage(i) {
   ${c.versions.map(ver).join('')}
   ${c.evidence.map(tbl).join('')}
   ${c.read.length ? `<ul class="ulread">${c.read.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-  <p class="ulnote">Results are after costs: 0.04% per round trip on Nifty and Bank Nifty futures (2 and 6 points intraday), 0.10–0.12% plus funding on Binance futures. Pass = made money over the whole period, in 2022–24 and in 2025–26, and beat random entries. R is the amount risked on a trade.${small ? ' * Fewer than 30 trades: treat with extra caution.' : ''} p-value: the chance a gap is luck; above 0.05 means it could be. For educational purposes only.</p>
+  <p class="ulnote">Results are after costs: 0.04% per round trip on Nifty and Bank Nifty futures (2 and 6 points intraday), 0.10–0.12% plus funding on Binance futures, 0.015% on EUR/USD and 0.02% on GBP/USD. Pass = made money over the whole period, in 2022–24 and in 2025–26, and beat random entries. R is the amount risked on a trade.${small ? ' * Fewer than 30 trades: treat with extra caution.' : ''} p-value: the chance a gap is luck; above 0.05 means it could be. For educational purposes only.</p>
   <div class="pn">${prev ? `<a class="ln" href="#unlearn-${prev.id}">← ${esc(prev.name)}</a>` : '<span></span>'}${next ? `<a class="bk" href="#unlearn-${next.id}">${esc(next.name)} →</a>` : `<a class="bk" href="#unlearn">All case files</a>`}</div>
   </div>`;
 }

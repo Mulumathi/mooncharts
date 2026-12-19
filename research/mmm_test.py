@@ -13,7 +13,9 @@ import json, random, statistics as st, math
 from collections import defaultdict
 random.seed(5)
 NSE = json.load(open('/home/claude/data/candles.json')); CR = json.load(open('/home/claude/data/crypto.json'))
-COST = {'Nifty': 0.0004, 'Bank Nifty': 0.0004, 'BTC': 0.0012, 'ETH': 0.0012}
+COST = {'Nifty': 0.0004, 'Bank Nifty': 0.0004, 'BTC': 0.0012, 'ETH': 0.0012, 'EUR/USD': 0.00015, 'GBP/USD': 0.0002}
+import os
+FX = json.load(open('/tmp/fx.json')) if os.path.exists('/tmp/fx.json') else {}
 SPLIT = '2025-01-01'
 
 def sessions(name, src):
@@ -22,6 +24,9 @@ def sessions(name, src):
         for t, o, h, l, c in NSE[src]['m5']:
             if t[11:] < '15:30': days[t[:10]].append((t, o, h, l, c))
         mn = 60
+    elif src in FX:
+        for r in FX[src]['5m']: days[r[0][:10]].append(tuple(r))
+        mn = 200
     else:
         for r in CR[src]['5m']: days[r[0][:10]].append(tuple(r))
         mn = 280
@@ -141,7 +146,7 @@ def tst(x):
     if len(x) < 3: return 0
     s = st.pstdev(x); return 0 if not s else st.mean(x) / (s / math.sqrt(len(x)))
 OUT = {}
-for name, src in (('Nifty', 'Nifty 50'), ('Bank Nifty', 'Bank Nifty'), ('BTC', 'BTCUSDT'), ('ETH', 'ETHUSDT')):
+for name, src in [('Nifty', 'Nifty 50'), ('Bank Nifty', 'Bank Nifty'), ('BTC', 'BTCUSDT'), ('ETH', 'ETHUSDT')] + [(k[:3] + '/' + k[3:], k) for k in ('EURUSD', 'GBPUSD') if k in FX]:
     T, f, a, b = run(name, src)
     R = [t['R'] for t in T]; C = [t['ctl'] for t in T]
     A = [t['R'] for t in T if t['d'] < SPLIT]; Bb = [t['R'] for t in T if t['d'] >= SPLIT]

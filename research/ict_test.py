@@ -14,7 +14,7 @@ NY = dict(clock="NY", ref_open=time(0, 0), pre_start=time(0, 0), pre_end=time(8,
 IN = dict(clock="IST", ref_open=time(9, 15), pre_start=time(9, 15), pre_end=time(9, 30), win_start=time(9, 30),
           win_end=time(11, 30), cancel=time(12, 0), exit=time(15, 20), news_bar=time(9, 15))
 COST = {"Nifty 50": ("pts", 2), "Bank Nifty": ("pts", 6), "BTCUSDT": ("pct", 0.001), "ETHUSDT": ("pct", 0.001),
-        "EURUSD": ("pts", 0.00008), "GBPUSD": ("pts", 0.00012), "XAUUSD": ("pts", 0.30), "XAGUSD": ("pts", 0.03),
+        "EURUSD": ("pct", 0.00015), "GBPUSD": ("pct", 0.0002), "XAUUSD": ("pts", 0.30), "XAGUSD": ("pts", 0.03),
         "USA500IDXUSD": ("pts", 0.6), "USATECHIDXUSD": ("pts", 2.0)}
 
 

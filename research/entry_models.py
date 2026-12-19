@@ -3,7 +3,7 @@ import json, sys
 from collections import defaultdict
 
 COST = {"Nifty 50": 2.0, "Bank Nifty": 6.0}
-COST_PCT = {"BTCUSDT": 0.10, "ETHUSDT": 0.10}   # % of price per round trip
+COST_PCT = {"BTCUSDT": 0.10, "ETHUSDT": 0.10, "EURUSD": 0.015, "GBPUSD": 0.02}   # % of price per round trip
 
 def sessions(k):
     s = []

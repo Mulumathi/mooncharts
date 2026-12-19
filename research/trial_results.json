@@ -41,6 +41,22 @@
    "sessions": 1762,
    "buy_hold_pct_from_day200": 53.0,
    "day200": "2022-07-20"
+  },
+  "EUR/USD": {
+   "first": "2022-01-17",
+   "last": "2026-10-09",
+   "locked_from": "2026-10-12",
+   "sessions": 1222,
+   "buy_hold_pct_from_day200": 12.5,
+   "day200": "2022-10-31"
+  },
+  "GBP/USD": {
+   "first": "2022-01-17",
+   "last": "2026-10-09",
+   "locked_from": "2026-10-12",
+   "sessions": 1220,
+   "buy_hold_pct_from_day200": 15.4,
+   "day200": "2022-11-01"
   }
  },
  "results": {
@@ -111,6 +127,40 @@
      "check_R": -0.546,
      "p": 0.0,
      "random_avgR": -0.602
+    }
+   },
+   "EUR/USD": {
+    "legs": 1501,
+    "touches": 1019,
+    "bounce_pct": 29.8,
+    "random_touches": 1000,
+    "random_bounce_pct": 32.2,
+    "p": 0.25,
+    "trade": {
+     "n": 1019,
+     "win": 19,
+     "avgR": -0.455,
+     "design_R": -0.516,
+     "check_R": -0.357,
+     "p": 0.0,
+     "random_avgR": -0.507
+    }
+   },
+   "GBP/USD": {
+    "legs": 1479,
+    "touches": 1007,
+    "bounce_pct": 30.9,
+    "random_touches": 995,
+    "random_bounce_pct": 31.1,
+    "p": 0.934,
+    "trade": {
+     "n": 1007,
+     "win": 19,
+     "avgR": -0.488,
+     "design_R": -0.496,
+     "check_R": -0.475,
+     "p": 0.0,
+     "random_avgR": -0.541
     }
    }
   },
@@ -326,6 +376,112 @@
      "cost_total_pct": 353.0,
      "gross_avg_pct": 0.009
     }
+   },
+   "EUR/USD": {
+    "oversold_days": 51,
+    "oversold_next5_avg_pct": 0.23,
+    "oversold_next5_up_pct": 61,
+    "all_days_next5_avg_pct": 0.0,
+    "all_days_next5_up_pct": 49,
+    "overbought_days": 42,
+    "overbought_next5_avg_pct": -0.34,
+    "overbought_next5_up_pct": 40,
+    "oversold_vs_all_p": 0.156,
+    "daily_long_short": {
+     "n": 9,
+     "win": 78,
+     "avg_pct": 1.74,
+     "total_pct": 16.2,
+     "dd_pct": -6.1,
+     "design_pct": 21.8,
+     "check_pct": -4.6,
+     "p": 0.13,
+     "random_median_pct": -3.2,
+     "beats_random_pct": 94,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": 1.755
+    },
+    "daily_long_only": {
+     "n": 5,
+     "win": 80,
+     "avg_pct": 3.287,
+     "total_pct": 17.4,
+     "dd_pct": -0.1,
+     "design_pct": 15.7,
+     "check_pct": 1.5,
+     "p": 0.005,
+     "random_median_pct": 0.5,
+     "beats_random_pct": 94,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": 3.302
+    },
+    "intraday_15m": {
+     "n": 2066,
+     "win": 55,
+     "avg_pct": -0.011,
+     "total_pct": -21.1,
+     "dd_pct": -33.0,
+     "design_pct": 2.1,
+     "check_pct": -22.7,
+     "p": 0.182,
+     "random_median_pct": -29.5,
+     "beats_random_pct": 74,
+     "cost_total_pct": 31.0,
+     "gross_avg_pct": 0.004
+    }
+   },
+   "GBP/USD": {
+    "oversold_days": 62,
+    "oversold_next5_avg_pct": 0.34,
+    "oversold_next5_up_pct": 50,
+    "all_days_next5_avg_pct": -0.0,
+    "all_days_next5_up_pct": 48,
+    "overbought_days": 32,
+    "overbought_next5_avg_pct": -0.58,
+    "overbought_next5_up_pct": 28,
+    "oversold_vs_all_p": 0.127,
+    "daily_long_short": {
+     "n": 12,
+     "win": 92,
+     "avg_pct": 3.032,
+     "total_pct": 42.4,
+     "dd_pct": -2.0,
+     "design_pct": 29.3,
+     "check_pct": 10.2,
+     "p": 0.0,
+     "random_median_pct": 0.4,
+     "beats_random_pct": 100,
+     "cost_total_pct": 0.2,
+     "gross_avg_pct": 3.052
+    },
+    "daily_long_only": {
+     "n": 6,
+     "win": 100,
+     "avg_pct": 4.308,
+     "total_pct": 28.4,
+     "dd_pct": 0,
+     "design_pct": 20.5,
+     "check_pct": 6.6,
+     "p": 0.001,
+     "random_median_pct": 2.0,
+     "beats_random_pct": 99,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": 4.328
+    },
+    "intraday_15m": {
+     "n": 2056,
+     "win": 57,
+     "avg_pct": -0.018,
+     "total_pct": -31.6,
+     "dd_pct": -34.5,
+     "design_pct": -11.8,
+     "check_pct": -22.5,
+     "p": 0.046,
+     "random_median_pct": -36.9,
+     "beats_random_pct": 68,
+     "cost_total_pct": 41.1,
+     "gross_avg_pct": 0.002
+    }
    }
   },
   "ema": {
@@ -503,6 +659,94 @@
      "beats_random_pct": 0,
      "cost_total_pct": 940.4,
      "gross_avg_pct": 0.033
+    }
+   },
+   "EUR/USD": {
+    "daily_long_short": {
+     "n": 35,
+     "win": 46,
+     "avg_pct": 0.543,
+     "total_pct": 19.9,
+     "dd_pct": -4.3,
+     "design_pct": 18.1,
+     "check_pct": 1.5,
+     "p": 0.15,
+     "random_median_pct": -0.7,
+     "beats_random_pct": 87,
+     "cost_total_pct": 0.5,
+     "gross_avg_pct": 0.558
+    },
+    "daily_long_only": {
+     "n": 18,
+     "win": 44,
+     "avg_pct": 0.982,
+     "total_pct": 18.6,
+     "dd_pct": -2.2,
+     "design_pct": 12.0,
+     "check_pct": 5.8,
+     "p": 0.102,
+     "random_median_pct": 1.2,
+     "beats_random_pct": 96,
+     "cost_total_pct": 0.3,
+     "gross_avg_pct": 0.997
+    },
+    "intraday_15m": {
+     "n": 5124,
+     "win": 29,
+     "avg_pct": -0.013,
+     "total_pct": -50.5,
+     "dd_pct": -51.3,
+     "design_pct": -38.1,
+     "check_pct": -20.0,
+     "p": 0.0,
+     "random_median_pct": -53.7,
+     "beats_random_pct": 64,
+     "cost_total_pct": 76.9,
+     "gross_avg_pct": 0.002
+    }
+   },
+   "GBP/USD": {
+    "daily_long_short": {
+     "n": 35,
+     "win": 43,
+     "avg_pct": 0.34,
+     "total_pct": 12.0,
+     "dd_pct": -3.9,
+     "design_pct": 13.1,
+     "check_pct": -1.0,
+     "p": 0.26,
+     "random_median_pct": -0.2,
+     "beats_random_pct": 79,
+     "cost_total_pct": 0.7,
+     "gross_avg_pct": 0.36
+    },
+    "daily_long_only": {
+     "n": 18,
+     "win": 56,
+     "avg_pct": 0.794,
+     "total_pct": 15.0,
+     "dd_pct": -2.2,
+     "design_pct": 10.8,
+     "check_pct": 3.8,
+     "p": 0.058,
+     "random_median_pct": 0.2,
+     "beats_random_pct": 88,
+     "cost_total_pct": 0.4,
+     "gross_avg_pct": 0.814
+    },
+    "intraday_15m": {
+     "n": 5322,
+     "win": 26,
+     "avg_pct": -0.025,
+     "total_pct": -73.8,
+     "dd_pct": -73.8,
+     "design_pct": -57.6,
+     "check_pct": -38.3,
+     "p": 0.0,
+     "random_median_pct": -66.4,
+     "beats_random_pct": 4,
+     "cost_total_pct": 106.4,
+     "gross_avg_pct": -0.005
     }
    }
   },
@@ -750,6 +994,160 @@
     ],
     "all_days_next60_avg_pct": 5.4,
     "all_days_next60_up_pct": 55
+   },
+   "EUR/USD": {
+    "long_only": {
+     "n": 5,
+     "win": 20,
+     "avg_pct": -0.999,
+     "total_pct": -5.1,
+     "dd_pct": -8.0,
+     "design_pct": -8.0,
+     "check_pct": 3.2,
+     "p": 0.397,
+     "random_median_pct": 6.1,
+     "beats_random_pct": 10,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": -0.984
+    },
+    "long_short": {
+     "n": 10,
+     "win": 10,
+     "avg_pct": -2.805,
+     "total_pct": -25.2,
+     "dd_pct": -27.5,
+     "design_pct": -27.5,
+     "check_pct": 3.2,
+     "p": 0.006,
+     "random_median_pct": 4.0,
+     "beats_random_pct": 0,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": -2.79
+    },
+    "buy_hold_pct": 12.5,
+    "golden_crosses": [
+     [
+      "2022-12-29",
+      1.6
+     ],
+     [
+      "2024-01-05",
+      -1.4
+     ],
+     [
+      "2024-07-17",
+      -0.0
+     ],
+     [
+      "2024-08-20",
+      -4.6
+     ],
+     [
+      "2025-04-17",
+      2.8
+     ]
+    ],
+    "death_crosses": [
+     [
+      "2023-09-29",
+      4.2
+     ],
+     [
+      "2024-03-29",
+      -0.9
+     ],
+     [
+      "2024-07-25",
+      -0.2
+     ],
+     [
+      "2024-11-27",
+      -1.0
+     ],
+     [
+      "2026-04-17",
+      -3.0
+     ]
+    ],
+    "all_days_next60_avg_pct": 0.6,
+    "all_days_next60_up_pct": 58
+   },
+   "GBP/USD": {
+    "long_only": {
+     "n": 5,
+     "win": 0,
+     "avg_pct": -0.823,
+     "total_pct": -4.1,
+     "dd_pct": -4.1,
+     "design_pct": -1.5,
+     "check_pct": -2.6,
+     "p": 0.0,
+     "random_median_pct": 4.5,
+     "beats_random_pct": 16,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": -0.803
+    },
+    "long_short": {
+     "n": 11,
+     "win": 0,
+     "avg_pct": -2.251,
+     "total_pct": -22.4,
+     "dd_pct": -22.4,
+     "design_pct": -16.7,
+     "check_pct": -6.8,
+     "p": 0.001,
+     "random_median_pct": 4.1,
+     "beats_random_pct": 2,
+     "cost_total_pct": 0.2,
+     "gross_avg_pct": -2.231
+    },
+    "buy_hold_pct": 15.4,
+    "golden_crosses": [
+     [
+      "2023-01-12",
+      1.8
+     ],
+     [
+      "2024-01-09",
+      -1.1
+     ],
+     [
+      "2025-04-17",
+      1.6
+     ],
+     [
+      "2026-02-03",
+      -1.3
+     ],
+     [
+      "2026-05-01",
+      -1.8
+     ]
+    ],
+    "death_crosses": [
+     [
+      "2023-10-17",
+      4.9
+     ],
+     [
+      "2024-12-18",
+      2.9
+     ],
+     [
+      "2025-11-26",
+      1.9
+     ],
+     [
+      "2026-04-27",
+      -0.8
+     ],
+     [
+      "2026-07-09",
+      -1.6
+     ]
+    ],
+    "all_days_next60_avg_pct": 0.7,
+    "all_days_next60_up_pct": 61
    }
   },
   "st": {
@@ -896,6 +1294,78 @@
      "gross_total_sum_pct": 317.8,
      "cost_sum_pct": 639.1
     }
+   },
+   "EUR/USD": {
+    "daily_long_short": {
+     "n": 29,
+     "win": 28,
+     "avg_pct": -0.157,
+     "total_pct": -5.2,
+     "dd_pct": -13.2,
+     "design_pct": 3.0,
+     "check_pct": -8.0,
+     "p": 0.73,
+     "random_median_pct": -0.4,
+     "beats_random_pct": 38,
+     "cost_total_pct": 0.4,
+     "gross_avg_pct": -0.142,
+     "flips": 29,
+     "losing_flips_pct": 72
+    },
+    "intraday_15m": {
+     "n": 4158,
+     "win": 33,
+     "avg_pct": -0.02,
+     "total_pct": -56.6,
+     "dd_pct": -56.9,
+     "design_pct": -40.6,
+     "check_pct": -26.9,
+     "p": 0.0,
+     "random_median_pct": -48.4,
+     "beats_random_pct": 13,
+     "cost_total_pct": 62.4,
+     "gross_avg_pct": -0.005,
+     "flips": 4158,
+     "losing_flips_pct": 67,
+     "gross_total_sum_pct": -19.8,
+     "cost_sum_pct": 62.4
+    }
+   },
+   "GBP/USD": {
+    "daily_long_short": {
+     "n": 25,
+     "win": 44,
+     "avg_pct": -0.195,
+     "total_pct": -5.3,
+     "dd_pct": -9.9,
+     "design_pct": 2.6,
+     "check_pct": -7.7,
+     "p": 0.652,
+     "random_median_pct": -2.1,
+     "beats_random_pct": 40,
+     "cost_total_pct": 0.5,
+     "gross_avg_pct": -0.175,
+     "flips": 25,
+     "losing_flips_pct": 56
+    },
+    "intraday_15m": {
+     "n": 4204,
+     "win": 31,
+     "avg_pct": -0.029,
+     "total_pct": -71.4,
+     "dd_pct": -71.4,
+     "design_pct": -57.1,
+     "check_pct": -33.4,
+     "p": 0.0,
+     "random_median_pct": -58.0,
+     "beats_random_pct": 1,
+     "cost_total_pct": 84.1,
+     "gross_avg_pct": -0.009,
+     "flips": 4204,
+     "losing_flips_pct": 69,
+     "gross_total_sum_pct": -39.3,
+     "cost_sum_pct": 84.1
+    }
    }
   },
   "cpr": {
@@ -970,6 +1440,42 @@
      "p": 0.0,
      "random_avgR": -0.626
     }
+   },
+   "EUR/USD": {
+    "days": 1161,
+    "trend_day_pct_all": 18.3,
+    "narrow_days": 260,
+    "trend_day_pct_after_narrow": 15.8,
+    "trend_day_pct_after_quiet_prev_day": 19.3,
+    "narrow_vs_all_p": 0.343,
+    "narrow_day_range_vs_20d_avg": 0.98,
+    "trade": {
+     "n": 260,
+     "win": 8,
+     "avgR": -0.794,
+     "design_R": -1.052,
+     "check_R": -0.412,
+     "p": 0.0,
+     "random_avgR": -0.418
+    }
+   },
+   "GBP/USD": {
+    "days": 1159,
+    "trend_day_pct_all": 20.1,
+    "narrow_days": 263,
+    "trend_day_pct_after_narrow": 20.5,
+    "trend_day_pct_after_quiet_prev_day": 18.1,
+    "narrow_vs_all_p": 0.876,
+    "narrow_day_range_vs_20d_avg": 0.98,
+    "trade": {
+     "n": 263,
+     "win": 9,
+     "avgR": -0.852,
+     "design_R": -1.092,
+     "check_R": -0.537,
+     "p": 0.0,
+     "random_avgR": -0.247
+    }
    }
   },
   "pivot": {
@@ -1036,6 +1542,38 @@
      "p": 0.0,
      "random_avgR": -0.153
     }
+   },
+   "EUR/USD": {
+    "touches": 938,
+    "reversal_pct": 47.7,
+    "random_touches": 929,
+    "random_reversal_pct": 49.4,
+    "p": 0.448,
+    "trade": {
+     "n": 1045,
+     "win": 34,
+     "avgR": -0.157,
+     "design_R": -0.158,
+     "check_R": -0.154,
+     "p": 0.0,
+     "random_avgR": -0.122
+    }
+   },
+   "GBP/USD": {
+    "touches": 924,
+    "reversal_pct": 50.4,
+    "random_touches": 946,
+    "random_reversal_pct": 49.3,
+    "p": 0.612,
+    "trade": {
+     "n": 1023,
+     "win": 36,
+     "avgR": -0.168,
+     "design_R": -0.148,
+     "check_R": -0.204,
+     "p": 0.0,
+     "random_avgR": -0.155
+    }
    }
   },
   "vp": {
@@ -1097,6 +1635,112 @@
      "check_R": -0.376,
      "p": 0.0,
      "random_avgR": -0.299
+    }
+   },
+   "EUR/USD": {
+    "days": 872,
+    "poc_touched_pct": 56.9,
+    "random_level_touched_pct": 58.3,
+    "p": 0.561,
+    "trade": {
+     "n": 819,
+     "win": 36,
+     "avgR": -0.244,
+     "design_R": -0.276,
+     "check_R": -0.192,
+     "p": 0.0,
+     "random_avgR": -0.267
+    },
+    "volume": {
+     "days": 988,
+     "poc_touched_pct": 58.7,
+     "random_level_touched_pct": 57.1,
+     "p": 0.466,
+     "trade": {
+      "n": 944,
+      "win": 37,
+      "avgR": -0.203,
+      "design_R": -0.236,
+      "check_R": -0.149,
+      "p": 0.0,
+      "random_avgR": -0.305
+     },
+     "days_with_volume_poc": 1221
+    }
+   },
+   "GBP/USD": {
+    "days": 855,
+    "poc_touched_pct": 60.5,
+    "random_level_touched_pct": 59.3,
+    "p": 0.622,
+    "trade": {
+     "n": 809,
+     "win": 38,
+     "avgR": -0.235,
+     "design_R": -0.18,
+     "check_R": -0.32,
+     "p": 0.0,
+     "random_avgR": -0.249
+    },
+    "volume": {
+     "days": 929,
+     "poc_touched_pct": 60.4,
+     "random_level_touched_pct": 60.0,
+     "p": 0.85,
+     "trade": {
+      "n": 890,
+      "win": 37,
+      "avgR": -0.277,
+      "design_R": -0.251,
+      "check_R": -0.315,
+      "p": 0.0,
+      "random_avgR": -0.275
+     },
+     "days_with_volume_poc": 1219
+    }
+   }
+  },
+  "vwap": {
+   "EUR/USD": {
+    "cross": {
+     "n": 19355,
+     "win": 12,
+     "total_pct": -95.8,
+     "design_pct": -87.7,
+     "check_pct": -66.0,
+     "random_median_pct": -94.5,
+     "gross_avg_pct": -0.0013,
+     "cost_total_pct": 290.3
+    },
+    "pullback": {
+     "n": 1210,
+     "win": 38,
+     "avgR": -0.539,
+     "design_R": -0.495,
+     "check_R": -0.612,
+     "p": 0.0,
+     "random_avgR": -0.704
+    }
+   },
+   "GBP/USD": {
+    "cross": {
+     "n": 19532,
+     "win": 11,
+     "total_pct": -98.7,
+     "design_pct": -93.3,
+     "check_pct": -79.8,
+     "random_median_pct": -98.0,
+     "gross_avg_pct": -0.002,
+     "cost_total_pct": 390.6
+    },
+    "pullback": {
+     "n": 1203,
+     "win": 37,
+     "avgR": -0.714,
+     "design_R": -0.675,
+     "check_R": -0.778,
+     "p": 0.0,
+     "random_avgR": -0.825
     }
    }
   }

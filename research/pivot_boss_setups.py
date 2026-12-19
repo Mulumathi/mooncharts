@@ -33,8 +33,12 @@ random.seed(7)
 nse = json.load(open('/tmp/candles.json')); cr = json.load(open('/tmp/crypto.json'))
 MARKETS = {'Nifty': (nse['Nifty 50']['m5'], 'nse'), 'BankNifty': (nse['Bank Nifty']['m5'], 'nse'),
            'BTC': (cr['BTCUSDT']['5m'], 'cr'), 'ETH': (cr['ETHUSDT']['5m'], 'cr')}
-COST = {'nse': 0.0004, 'cr': 0.0012}
-END = {'nse': '15:15', 'cr': '23:45'}
+COST = {'nse': 0.0004, 'cr': 0.0012, 'fx': 0.00015, 'fx2': 0.0002}
+END = {'nse': '15:15', 'cr': '23:45', 'fx': '20:45', 'fx2': '20:45'}
+import os
+FX = json.load(open('/tmp/fx.json')) if os.path.exists('/tmp/fx.json') else {}
+if 'EURUSD' in FX: MARKETS['EURUSD'] = (FX['EURUSD']['5m'], 'fx')
+if 'GBPUSD' in FX: MARKETS['GBPUSD'] = (FX['GBPUSD']['5m'], 'fx2')
 
 def sessions(rows, kind):
     d = defaultdict(list)

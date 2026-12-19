@@ -16,6 +16,14 @@ def crypto_daily(rows):
 
 M = {'Nifty': (nse['Nifty 50']['d1'], 0.0004, 0), 'Bank Nifty': (nse['Bank Nifty']['d1'], 0.0004, 0),
      'BTC': (crypto_daily(cr['BTCUSDT']['5m']), 0.0012, 0.0003), 'ETH': (crypto_daily(cr['ETHUSDT']['5m']), 0.0012, 0.0003)}
+import os
+FX = json.load(open('/tmp/fx.json')) if os.path.exists('/tmp/fx.json') else {}
+def fx_daily(rows):  # forex: UTC days with at least 200 of 288 five-minute bars (Friday closes early)
+    d = defaultdict(list)
+    for r in rows: d[r[0][:10]].append(r)
+    return [[k, v[0][1], max(x[2] for x in v), min(x[3] for x in v), v[-1][4]] for k, v in sorted(d.items()) if len(v) >= 200]
+for k, cst in (('EURUSD', 0.00015), ('GBPUSD', 0.0002)):
+    if k in FX: M[k[:3] + '/' + k[3:]] = (fx_daily(FX[k]['5m']), cst, 0)
 
 def ema(x, n):
     k = 2 / (n + 1); out = [x[0]]

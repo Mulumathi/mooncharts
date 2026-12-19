@@ -1,6 +1,6 @@
 """Build unlearn.js (data for the Mooncharts 'Unlearn' tab) from the saved test results.
 One verdict rule for every topic, per market: PASS = made money after costs over five years, in BOTH 2022-24 and
-2025-26, and did better than random entries. Topic verdict: 3-4 markets pass = Keep; 1-2 = Use with care; 0 = Unlearn.
+2025-26, and did better than random entries. Topic verdict (six markets): 4-6 pass = Keep; 1-3 = Use with care; 0 = Unlearn.
 """
 import json
 
@@ -9,7 +9,9 @@ daily = json.load(open(W + 'unlearn_batch1_results.json'))
 intra = json.load(open(W + 'unlearn_batch1_intraday.json'))
 book = json.load(open(W + 'book_setups_results.json'))['results']
 ict = json.load(open('/home/claude/data/ict_results.json'))
-MK = ['Nifty', 'Bank Nifty', 'BTC', 'ETH']
+MK = ['Nifty', 'Bank Nifty', 'BTC', 'ETH', 'EUR/USD', 'GBP/USD']
+import os
+FXSMC = json.load(open('/home/claude/mooncharts/research/fx_smc_results.json')) if os.path.exists('/home/claude/mooncharts/research/fx_smc_results.json') else {}
 
 
 def row(m, n, win, res, is_, oos, beats, unit):
@@ -20,6 +22,7 @@ def row(m, n, win, res, is_, oos, beats, unit):
 def from_daily(name):
     out = []
     for m in MK:
+        if m not in daily: out.append(dict(m=m, n=0)); continue
         s = daily[m][name]['long and short']
         out.append(row(m, s['trades'], s['win_pct'], s['total_pct'], s['2022_24'].get('total_pct', 0),
                        s['2025_26'].get('total_pct', 0), s['total_pct'] > s['random_median_pct'], '%'))
@@ -29,6 +32,7 @@ def from_daily(name):
 def from_intra(name):
     out = []
     for m in MK:
+        if m not in intra: out.append(dict(m=m, n=0)); continue
         s = intra[m][name]
         out.append(row(m, s['trades'], s['win_pct'], s['total_pct'], s['2022_24'].get('total_pct', 0),
                        s['2025_26'].get('total_pct', 0), s['avg_pct'] > s['random_avg_pct'], '%'))
@@ -37,7 +41,7 @@ def from_intra(name):
 
 def from_book(name):
     out = []
-    for m, k in zip(MK, ['Nifty', 'BankNifty', 'BTC', 'ETH']):
+    for m, k in zip(MK, ['Nifty', 'BankNifty', 'BTC', 'ETH', 'EURUSD', 'GBPUSD']):
         s = book.get(k, {}).get(name)
         if not s:
             out.append(dict(m=m, n=0)); continue
@@ -49,9 +53,11 @@ def from_book(name):
 
 def from_ict(model):
     out = []
-    for m, k in zip(MK, ['Nifty 50', 'Bank Nifty', 'BTCUSDT', 'ETHUSDT']):
+    for m, k in zip(MK, ['Nifty 50', 'Bank Nifty', 'BTCUSDT', 'ETHUSDT', 'EURUSD', 'GBPUSD']):
+        if f'{k}|{model}|weekly=0|news=0|mss=close' not in ict: out.append(dict(m=m, n=0)); continue
         r = ict[f'{k}|{model}|weekly=0|news=0|mss=close']
         a, i, o = r['all'], r['ins'], r['oos']
+        if not a.get('n'): out.append(dict(m=m, n=0)); continue
         tot = lambda s: (s.get('avgR') or 0) * s.get('n', 0)
         out.append(row(m, a['n'], round(a['win']), tot(a), tot(i), tot(o), a['avgR'] > a['randR'], 'R'))
     return out
@@ -60,14 +66,14 @@ def from_ict(model):
 def from_tb(key):
     src = open('/home/claude/mooncharts/tested.js').read()
     tb, _ = json.JSONDecoder().raw_decode(src[src.index('window.TB=') + 10:])
-    return [row(o['m'], o['trades'], o['win'], o['net'], o['in'], o['out'], True, 'R') for o in tb['models'][key]]
+    return [row(o['m'], o['trades'], o['win'], o['net'], o['in'], o['out'], True, 'R') for o in tb['models'][key] + FXSMC.get(key, [])]
 
 
 def topic(id, name, what, rules, note='', tf=''):
     for r in rules:
         ok = sum(x.get('ok', False) for x in r['rows'])
         r['pass'] = ok
-        r['verdict'] = 'Keep' if ok >= 3 else 'Use with care' if ok >= 1 else 'Unlearn'
+        r['verdict'] = 'Keep' if ok >= 4 else 'Use with care' if ok >= 1 else 'Unlearn'
         n = sum(x.get('n', 0) for x in r['rows'])
         r['n'] = n
         r['win'] = round(sum(x.get('n', 0) * x.get('win', 0) for x in r['rows']) / n) if n else None

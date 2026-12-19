@@ -18,8 +18,9 @@ from collections import defaultdict
 random.seed(7)
 NSE = json.load(open('/home/claude/data/candles.json'))
 CR = json.load(open('/home/claude/data/crypto.json'))
-COST = {'Nifty': 0.0004, 'Bank Nifty': 0.0004, 'BTC': 0.0012, 'ETH': 0.0012}
-FUND = {'Nifty': 0, 'Bank Nifty': 0, 'BTC': 0.0003, 'ETH': 0.0003}
+COST = {'Nifty': 0.0004, 'Bank Nifty': 0.0004, 'BTC': 0.0012, 'ETH': 0.0012, 'EUR/USD': 0.00015, 'GBP/USD': 0.0002}
+FUND = {'Nifty': 0, 'Bank Nifty': 0, 'BTC': 0.0003, 'ETH': 0.0003, 'EUR/USD': 0, 'GBP/USD': 0}
+FX = json.load(open('/tmp/fx.json')) if __import__('os').path.exists('/tmp/fx.json') else {}  # Dukascopy 5m with volume (one venue)
 SPLIT = '2025-01-01'
 import os
 VPOC = {}
@@ -62,6 +63,27 @@ def sessions_cr(sym):
         days[t[:10]].append((t, o, h, l, c))
     return {d: b for d, b in days.items() if len(b) >= 280}
 
+def sessions_fx(sym):
+    days = defaultdict(list)
+    for t, o, h, l, c, v in FX[sym]['5mv']:
+        days[t[:10]].append((t, o, h, l, c))
+    return {d: b for d, b in days.items() if len(b) >= 200}
+
+def vol_poc_days(sym):
+    """Volume POC of each UTC day from Dukascopy volume: each bar's volume spread evenly over its range, 60 bins."""
+    days = defaultdict(list)
+    for r in FX[sym]['5mv']: days[r[0][:10]].append(r)
+    out = {}
+    for d, b in days.items():
+        if len(b) < 200: continue
+        H = max(x[2] for x in b); L = min(x[3] for x in b); tick = max((H - L) / 60, 1e-12); cnt = defaultdict(float)
+        for t, o, h, l, c, v in b:
+            lo, hi = int(l // tick), int(h // tick)
+            for k in range(lo, hi + 1): cnt[k] += v / (hi - lo + 1)
+        mx = max(cnt.values()); ks = sorted(k for k, v in cnt.items() if v == mx); mid = (b[0][1] + b[-1][4]) / 2
+        out[d] = (min(ks, key=lambda k: abs(k * tick - mid)) + 0.5) * tick
+    return out
+
 def agg(bars, k):
     out = []
     for i in range(0, len(bars) - k + 1, k):
@@ -70,8 +92,10 @@ def agg(bars, k):
     return out
 
 MK = {}
-for name, src in (('Nifty', 'Nifty 50'), ('Bank Nifty', 'Bank Nifty'), ('BTC', 'BTCUSDT'), ('ETH', 'ETHUSDT')):
-    S = sessions_nse(src) if src in NSE else sessions_cr(src)
+MLIST = [('Nifty', 'Nifty 50'), ('Bank Nifty', 'Bank Nifty'), ('BTC', 'BTCUSDT'), ('ETH', 'ETHUSDT')] + [(k[:3] + '/' + k[3:], k) for k in ('EURUSD', 'GBPUSD') if k in FX]
+for name, src in MLIST:
+    S = sessions_nse(src) if src in NSE else sessions_fx(src) if src in FX else sessions_cr(src)
+    if src in FX: VPOC[name] = vol_poc_days(src)
     ds = sorted(S)
     lock = ds[-50]
     ds = [d for d in ds if d < lock]
@@ -472,6 +496,69 @@ for mk, M in MK.items():
         RES['vp'][mk]['volume'] = run_vp([vp_[i] if vp_[i] is not None else pocs[i] for i in range(len(days))], random.Random(99))
         RES['vp'][mk]['volume']['days_with_volume_poc'] = len(ok)
 
+    # ===== VWAP (forex only here; BTC/ETH ran in the browser with Binance volume: vwap_browser.js) =====
+    src = dict(MLIST)[mk]
+    if src in FX:
+        rng = random.Random(7); vb = defaultdict(list)
+        for r in FX[src]['5mv']: vb[r[0][:10]].append(r)
+        VD = []
+        for x in days:
+            b = vb[x['d']]; pv = vv = 0; vw = []
+            for t_, o, h, l, c, v in b: pv += (h + l + c) / 3 * v; vv += v; vw.append(pv / vv if vv else c)
+            trr = [b[0][2] - b[0][3]] + [max(b[i][2] - b[i][3], abs(b[i][2] - b[i - 1][4]), abs(b[i][3] - b[i - 1][4])) for i in range(1, len(b))]
+            at = []; a = None
+            for i in range(len(b)):
+                if i == 13: a = sum(trr[:14]) / 14
+                elif i > 13: a = (a * 13 + trr[i]) / 14
+                at.append(a)
+            VD.append((x['d'], b, vw, at))
+        Tw = []
+        for d, b, vw, at in VD:
+            pos = 0; ent = 0; ei = 0
+            for i in range(6, len(b) - 1):
+                up = b[i - 1][4] <= vw[i - 1] and b[i][4] > vw[i]; dn = b[i - 1][4] >= vw[i - 1] and b[i][4] < vw[i]
+                tgt = 1 if up else -1 if dn else pos
+                if tgt != pos:
+                    px = b[i + 1][1]
+                    if pos: Tw.append(dict(d=d, side=pos, bars=i + 1 - ei, ret=(px / ent - 1) * pos - COST[mk]))
+                    pos = tgt; ent = px; ei = i + 1
+            if pos: Tw.append(dict(d=d, side=pos, bars=len(b) - ei, ret=(b[-1][4] / ent - 1) * pos - COST[mk]))
+        comp = lambda z: 100 * (math.prod(1 + t['ret'] for t in z) - 1) if z else None
+        tots = []
+        for _ in range(50):
+            eq = 1
+            for t in Tw:
+                d, b, vw, at = VD[rng.randrange(len(VD))]; s0 = 6 + rng.randrange(len(b) - 7); e0 = min(len(b) - 1, s0 + t['bars'] - 1)
+                eq *= 1 + (b[e0][4] / b[s0][1] - 1) * t['side'] - COST[mk]
+            tots.append(100 * (eq - 1))
+        tots.sort()
+        cross = dict(n=len(Tw), win=round(100 * sum(t['ret'] > 0 for t in Tw) / len(Tw)), total_pct=round(comp(Tw), 1),
+                     design_pct=round(comp([t for t in Tw if t['d'] < SPLIT]), 1), check_pct=round(comp([t for t in Tw if t['d'] >= SPLIT]), 1),
+                     random_median_pct=round(tots[25], 1), gross_avg_pct=round(100 * (st.mean(t['ret'] for t in Tw) + COST[mk]), 4), cost_total_pct=round(100 * COST[mk] * len(Tw), 1))
+        def simv(b, i0, side, ent, stop, tg):
+            risk = abs(ent - stop)
+            for i in range(i0, len(b)):
+                if (b[i][3] <= stop if side == 1 else b[i][2] >= stop): return -1.0
+                if (b[i][2] >= tg if side == 1 else b[i][3] <= tg): return 2.0
+            return (b[-1][4] - ent) * side / risk
+        Rw = []; Dw = []; Cw = []
+        for d, b, vw, at in VD:
+            run_ = 0; side = 0
+            for i in range(1, len(b) - 1):
+                s_ = 1 if b[i - 1][4] > vw[i - 1] else -1 if b[i - 1][4] < vw[i - 1] else 0
+                run_ = run_ + 1 if s_ and s_ == side else 1 if s_ else 0; side = s_
+                if run_ >= 12 and at[i - 1]:
+                    lvl = vw[i - 1]
+                    if (b[i][3] <= lvl if side == 1 else b[i][2] >= lvl):
+                        ent = min(lvl, b[i][1]) if side == 1 else max(lvl, b[i][1]); risk = at[i - 1]
+                        Rw.append(simv(b, i, side, ent, ent - side * risk, ent + side * 2 * risk) - COST[mk] * ent / risk); Dw.append(d)
+                        cs = []
+                        for _ in range(10):
+                            d2, b2, _v, _a = VD[rng.randrange(len(VD))]; k2 = 1 + rng.randrange(len(b2) - 2); e2 = b2[k2][1]; f = e2 / ent
+                            cs.append(simv(b2, k2, side, e2, e2 - side * risk * f, e2 + side * 2 * risk * f) - COST[mk] * e2 / (risk * f))
+                        Cw.append(st.mean(cs)); break
+        RES.setdefault('vwap', {})[mk] = dict(cross=cross, pullback={**summ_R(Rw, Dw), 'random_avgR': round(st.mean(Cw), 3)})
+
     # ===== Fibonacci 61.8 (1-hour swings) =====
     h = [b[2] for b in b60]; l = [b[3] for b in b60]; c = [b[4] for b in b60]; A = atr(h, l, c, 14); N = len(b60); W = 10
     sh = [i for i in range(W, N - W) if h[i] == max(h[i - W:i + W + 1])]
@@ -521,4 +608,5 @@ for mk, M in MK.items():
     print('done', mk, flush=True)
 
 json.dump(dict(rules=RULES, meta=META, results=RES), open('/home/claude/work/trial_results.json', 'w'), indent=1)
+json.dump(dict(rules=RULES, meta=META, results=RES), open('/home/claude/mooncharts/research/trial_results.json', 'w'), indent=1)
 print(json.dumps(META, indent=1))

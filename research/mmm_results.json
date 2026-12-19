@@ -94,5 +94,53 @@
   "p": 0.178,
   "longs": 15,
   "avg_T1_R": 2.218
+ },
+ "EUR/USD": {
+  "first": "2022-01-17",
+  "last": "2026-10-09",
+  "funnel": {
+   "sweeps": 14786,
+   "with_staircase": 3554,
+   "at_daily_level": 912,
+   "structure_break": 417,
+   "trades": 16,
+   "skipped_target_under_1.5R": 397,
+   "no_pullback_fill": 4
+  },
+  "n": 16,
+  "win": 31,
+  "avgR": -0.009,
+  "design_R": -0.446,
+  "check_R": 0.332,
+  "random_avgR": -0.188,
+  "n_design": 7,
+  "n_check": 9,
+  "p": 0.984,
+  "longs": 10,
+  "avg_T1_R": 2.602
+ },
+ "GBP/USD": {
+  "first": "2022-01-17",
+  "last": "2026-10-09",
+  "funnel": {
+   "sweeps": 14996,
+   "with_staircase": 3696,
+   "at_daily_level": 983,
+   "structure_break": 407,
+   "skipped_target_under_1.5R": 382,
+   "trades": 22,
+   "no_pullback_fill": 3
+  },
+  "n": 22,
+  "win": 36,
+  "avgR": -0.131,
+  "design_R": 0.212,
+  "check_R": -0.542,
+  "random_avgR": -0.238,
+  "n_design": 12,
+  "n_check": 10,
+  "p": 0.687,
+  "longs": 13,
+  "avg_T1_R": 2.311
  }
 }

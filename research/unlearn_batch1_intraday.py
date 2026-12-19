@@ -29,6 +29,10 @@ M = {'Nifty': (ist(nse['Nifty 50']['m5']), '09:15', '09:30', '11:00', '15:20', 0
      'Bank Nifty': (ist(nse['Bank Nifty']['m5']), '09:15', '09:30', '11:00', '15:20', 0.0004),
      'BTC': (ny(cr['BTCUSDT']['5m']), '09:30', '09:45', '12:00', '16:00', 0.0012),
      'ETH': (ny(cr['ETHUSDT']['5m']), '09:30', '09:45', '12:00', '16:00', 0.0012)}
+import os
+FX = json.load(open('/tmp/fx.json')) if os.path.exists('/tmp/fx.json') else {}
+for k, cst in (('EURUSD', 0.00015), ('GBPUSD', 0.0002)):
+    if k in FX: M[k[:3] + '/' + k[3:]] = (ny(FX[k]['5m']), '09:30', '09:45', '12:00', '16:00', cst)
 
 
 def sim(o, h, l, c, i0, side, entry, stop, tgt, last):
