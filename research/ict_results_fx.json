@@ -1,0 +1,1868 @@
+{
+ "EURUSD|A|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 9,
+   "avgR": -0.295,
+   "grossR": -0.162,
+   "randR": 0.426,
+   "win": 22.2,
+   "pf": 0.67,
+   "ret_ladder": -3.1,
+   "mdd_ladder": 3.1,
+   "ret_fixed": -2.8,
+   "mdd_fixed": 4.8
+  },
+  "ins": {
+   "n": 3,
+   "avgR": -0.565,
+   "grossR": -0.423,
+   "randR": 2.671,
+   "win": 33.3,
+   "pf": 0.27,
+   "ret_ladder": -1.6,
+   "mdd_ladder": 1.8,
+   "ret_fixed": -1.7,
+   "mdd_fixed": 2.3
+  },
+  "oos": {
+   "n": 6,
+   "avgR": -0.16,
+   "grossR": -0.031,
+   "randR": -0.697,
+   "win": 16.7,
+   "pf": 0.83,
+   "ret_ladder": -2.5,
+   "mdd_ladder": 2.5,
+   "ret_fixed": -1.1,
+   "mdd_fixed": 3.2
+  }
+ },
+ "EURUSD|A|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "EURUSD|A|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 7,
+   "avgR": -0.072,
+   "grossR": 0.078,
+   "randR": 0.853,
+   "win": 28.6,
+   "pf": 0.91,
+   "ret_ladder": -2.5,
+   "mdd_ladder": 2.5,
+   "ret_fixed": -0.6,
+   "mdd_fixed": 2.7
+  },
+  "ins": {
+   "n": 3,
+   "avgR": -0.565,
+   "grossR": -0.423,
+   "randR": 2.671,
+   "win": 33.3,
+   "pf": 0.27,
+   "ret_ladder": -1.6,
+   "mdd_ladder": 1.8,
+   "ret_fixed": -1.7,
+   "mdd_fixed": 2.3
+  },
+  "oos": {
+   "n": 4,
+   "avgR": 0.298,
+   "grossR": 0.453,
+   "randR": -0.51,
+   "win": 25.0,
+   "pf": 1.34,
+   "ret_ladder": -0.6,
+   "mdd_ladder": 1.8,
+   "ret_fixed": 1.1,
+   "mdd_fixed": 2.4
+  }
+ },
+ "EURUSD|A|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "EURUSD|son|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 16,
+   "avgR": -0.103,
+   "grossR": 0.012,
+   "randR": -0.159,
+   "win": 37.5,
+   "pf": 0.83,
+   "ret_ladder": -1.7,
+   "mdd_ladder": 3.1,
+   "ret_fixed": -1.7,
+   "mdd_fixed": 3.6
+  },
+  "ins": {
+   "n": 8,
+   "avgR": -0.059,
+   "grossR": 0.037,
+   "randR": 0.071,
+   "win": 37.5,
+   "pf": 0.89,
+   "ret_ladder": -0.2,
+   "mdd_ladder": 1.9,
+   "ret_fixed": -0.5,
+   "mdd_fixed": 3.0
+  },
+  "oos": {
+   "n": 8,
+   "avgR": -0.146,
+   "grossR": -0.013,
+   "randR": -0.388,
+   "win": 37.5,
+   "pf": 0.79,
+   "ret_ladder": -1.3,
+   "mdd_ladder": 2.2,
+   "ret_fixed": -1.2,
+   "mdd_fixed": 3.6
+  }
+ },
+ "EURUSD|son|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 2,
+   "avgR": -0.797,
+   "grossR": -0.75,
+   "randR": -0.091,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -1.2,
+   "mdd_ladder": 1.2,
+   "ret_fixed": -1.6,
+   "mdd_fixed": 1.6
+  },
+  "ins": {
+   "n": 1,
+   "avgR": -0.819,
+   "grossR": -0.75,
+   "randR": -0.056,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.8,
+   "mdd_ladder": 0.8,
+   "ret_fixed": -0.8,
+   "mdd_fixed": 0.8
+  },
+  "oos": {
+   "n": 1,
+   "avgR": -0.775,
+   "grossR": -0.75,
+   "randR": -0.125,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.8,
+   "mdd_ladder": 0.8,
+   "ret_fixed": -0.8,
+   "mdd_fixed": 0.8
+  }
+ },
+ "EURUSD|son|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 13,
+   "avgR": -0.133,
+   "grossR": -0.007,
+   "randR": -0.121,
+   "win": 38.5,
+   "pf": 0.8,
+   "ret_ladder": -2.8,
+   "mdd_ladder": 2.8,
+   "ret_fixed": -1.8,
+   "mdd_fixed": 3.6
+  },
+  "ins": {
+   "n": 6,
+   "avgR": -0.271,
+   "grossR": -0.165,
+   "randR": 0.106,
+   "win": 33.3,
+   "pf": 0.59,
+   "ret_ladder": -1.5,
+   "mdd_ladder": 1.9,
+   "ret_fixed": -1.7,
+   "mdd_fixed": 3.0
+  },
+  "oos": {
+   "n": 7,
+   "avgR": -0.014,
+   "grossR": 0.128,
+   "randR": -0.316,
+   "win": 42.9,
+   "pf": 0.98,
+   "ret_ladder": 0.8,
+   "mdd_ladder": 2.2,
+   "ret_fixed": -0.2,
+   "mdd_fixed": 3.6
+  }
+ },
+ "EURUSD|son|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 2,
+   "avgR": -0.797,
+   "grossR": -0.75,
+   "randR": -0.091,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -1.2,
+   "mdd_ladder": 1.2,
+   "ret_fixed": -1.6,
+   "mdd_fixed": 1.6
+  },
+  "ins": {
+   "n": 1,
+   "avgR": -0.819,
+   "grossR": -0.75,
+   "randR": -0.056,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.8,
+   "mdd_ladder": 0.8,
+   "ret_fixed": -0.8,
+   "mdd_fixed": 0.8
+  },
+  "oos": {
+   "n": 1,
+   "avgR": -0.775,
+   "grossR": -0.75,
+   "randR": -0.125,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.8,
+   "mdd_ladder": 0.8,
+   "ret_fixed": -0.8,
+   "mdd_fixed": 0.8
+  }
+ },
+ "EURUSD|A|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 12,
+   "avgR": -0.923,
+   "grossR": -0.803,
+   "randR": -0.054,
+   "win": 8.3,
+   "pf": 0.08,
+   "ret_ladder": -3.7,
+   "mdd_ladder": 3.7,
+   "ret_fixed": -10.6,
+   "mdd_fixed": 10.6
+  },
+  "ins": {
+   "n": 4,
+   "avgR": -1.057,
+   "grossR": -0.937,
+   "randR": 1.512,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -2.0,
+   "mdd_ladder": 2.0,
+   "ret_fixed": -4.2,
+   "mdd_fixed": 4.2
+  },
+  "oos": {
+   "n": 8,
+   "avgR": -0.857,
+   "grossR": -0.736,
+   "randR": -0.837,
+   "win": 12.5,
+   "pf": 0.12,
+   "ret_ladder": -2.8,
+   "mdd_ladder": 2.8,
+   "ret_fixed": -6.7,
+   "mdd_fixed": 6.7
+  }
+ },
+ "EURUSD|son|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 18,
+   "avgR": -0.289,
+   "grossR": -0.174,
+   "randR": -0.283,
+   "win": 27.8,
+   "pf": 0.57,
+   "ret_ladder": -0.3,
+   "mdd_ladder": 3.1,
+   "ret_fixed": -5.2,
+   "mdd_fixed": 7.9
+  },
+  "ins": {
+   "n": 10,
+   "avgR": 0.046,
+   "grossR": 0.144,
+   "randR": -0.13,
+   "win": 40.0,
+   "pf": 1.09,
+   "ret_ladder": 1.2,
+   "mdd_ladder": 1.9,
+   "ret_fixed": 0.4,
+   "mdd_fixed": 3.0
+  },
+  "oos": {
+   "n": 8,
+   "avgR": -0.707,
+   "grossR": -0.571,
+   "randR": -0.474,
+   "win": 12.5,
+   "pf": 0.16,
+   "ret_ladder": -2.2,
+   "mdd_ladder": 2.2,
+   "ret_fixed": -5.5,
+   "mdd_fixed": 5.5
+  }
+ },
+ "GBPUSD|A|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 12,
+   "avgR": 1.973,
+   "grossR": 2.13,
+   "randR": 0.301,
+   "win": 41.7,
+   "pf": 4.62,
+   "ret_ladder": 15.0,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 25.3,
+   "mdd_fixed": 3.4
+  },
+  "ins": {
+   "n": 5,
+   "avgR": 1.943,
+   "grossR": 2.069,
+   "randR": 0.737,
+   "win": 40.0,
+   "pf": 5.83,
+   "ret_ladder": 2.1,
+   "mdd_ladder": 0.8,
+   "ret_fixed": 9.6,
+   "mdd_fixed": 2.0
+  },
+  "oos": {
+   "n": 7,
+   "avgR": 1.995,
+   "grossR": 2.173,
+   "randR": -0.01,
+   "win": 42.9,
+   "pf": 4.09,
+   "ret_ladder": 12.5,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 14.3,
+   "mdd_fixed": 3.4
+  }
+ },
+ "GBPUSD|A|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "GBPUSD|A|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 9,
+   "avgR": 2.297,
+   "grossR": 2.472,
+   "randR": 0.083,
+   "win": 44.4,
+   "pf": 5.5,
+   "ret_ladder": 19.0,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 21.8,
+   "mdd_fixed": 3.4
+  },
+  "ins": {
+   "n": 3,
+   "avgR": 3.884,
+   "grossR": 4.031,
+   "randR": 0.622,
+   "win": 66.7,
+   "pf": 161.23,
+   "ret_ladder": 11.0,
+   "mdd_ladder": 0.1,
+   "ret_fixed": 11.8,
+   "mdd_fixed": 0.1
+  },
+  "oos": {
+   "n": 6,
+   "avgR": 1.504,
+   "grossR": 1.692,
+   "randR": -0.187,
+   "win": 33.3,
+   "pf": 3.0,
+   "ret_ladder": 7.2,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 8.9,
+   "mdd_fixed": 3.4
+  }
+ },
+ "GBPUSD|A|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "GBPUSD|son|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 14,
+   "avgR": 1.045,
+   "grossR": 1.175,
+   "randR": 0.092,
+   "win": 71.4,
+   "pf": 5.28,
+   "ret_ladder": 10.9,
+   "mdd_ladder": 1.0,
+   "ret_fixed": 15.5,
+   "mdd_fixed": 1.4
+  },
+  "ins": {
+   "n": 6,
+   "avgR": 0.887,
+   "grossR": 0.998,
+   "randR": 0.05,
+   "win": 66.7,
+   "pf": 4.69,
+   "ret_ladder": 3.1,
+   "mdd_ladder": 0.9,
+   "ret_fixed": 5.4,
+   "mdd_fixed": 1.4
+  },
+  "oos": {
+   "n": 8,
+   "avgR": 1.165,
+   "grossR": 1.308,
+   "randR": 0.123,
+   "win": 75.0,
+   "pf": 5.7,
+   "ret_ladder": 7.6,
+   "mdd_ladder": 1.0,
+   "ret_fixed": 9.6,
+   "mdd_fixed": 1.0
+  }
+ },
+ "GBPUSD|son|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "GBPUSD|son|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 7,
+   "avgR": 1.383,
+   "grossR": 1.563,
+   "randR": 0.1,
+   "win": 57.1,
+   "pf": 5.06,
+   "ret_ladder": 6.3,
+   "mdd_ladder": 1.0,
+   "ret_fixed": 9.9,
+   "mdd_fixed": 1.0
+  },
+  "ins": {
+   "n": 2,
+   "avgR": 1.644,
+   "grossR": 1.818,
+   "randR": -0.01,
+   "win": 50.0,
+   "pf": 9.18,
+   "ret_ladder": 1.4,
+   "mdd_ladder": 0.4,
+   "ret_fixed": 3.3,
+   "mdd_fixed": 0.4
+  },
+  "oos": {
+   "n": 5,
+   "avgR": 1.278,
+   "grossR": 1.461,
+   "randR": 0.144,
+   "win": 60.0,
+   "pf": 4.23,
+   "ret_ladder": 4.8,
+   "mdd_ladder": 1.0,
+   "ret_fixed": 6.4,
+   "mdd_fixed": 1.0
+  }
+ },
+ "GBPUSD|son|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "GBPUSD|A|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 13,
+   "avgR": 1.509,
+   "grossR": 1.666,
+   "randR": 0.055,
+   "win": 38.5,
+   "pf": 3.58,
+   "ret_ladder": 11.4,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 20.5,
+   "mdd_fixed": 3.4
+  },
+  "ins": {
+   "n": 7,
+   "avgR": 1.51,
+   "grossR": 1.644,
+   "randR": 0.265,
+   "win": 42.9,
+   "pf": 4.43,
+   "ret_ladder": 3.8,
+   "mdd_ladder": 1.0,
+   "ret_fixed": 10.6,
+   "mdd_fixed": 3.1
+  },
+  "oos": {
+   "n": 6,
+   "avgR": 1.507,
+   "grossR": 1.692,
+   "randR": -0.19,
+   "win": 33.3,
+   "pf": 3.01,
+   "ret_ladder": 7.3,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 9.0,
+   "mdd_fixed": 3.4
+  }
+ },
+ "GBPUSD|son|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 16,
+   "avgR": 0.785,
+   "grossR": 0.917,
+   "randR": 0.006,
+   "win": 62.5,
+   "pf": 3.63,
+   "ret_ladder": 8.8,
+   "mdd_ladder": 1.5,
+   "ret_fixed": 13.1,
+   "mdd_fixed": 2.0
+  },
+  "ins": {
+   "n": 8,
+   "avgR": 0.732,
+   "grossR": 0.854,
+   "randR": -0.019,
+   "win": 62.5,
+   "pf": 4.51,
+   "ret_ladder": 3.7,
+   "mdd_ladder": 0.9,
+   "ret_fixed": 5.9,
+   "mdd_fixed": 1.4
+  },
+  "oos": {
+   "n": 8,
+   "avgR": 0.838,
+   "grossR": 0.981,
+   "randR": 0.031,
+   "win": 62.5,
+   "pf": 3.16,
+   "ret_ladder": 5.4,
+   "mdd_ladder": 1.5,
+   "ret_fixed": 6.8,
+   "mdd_fixed": 2.0
+  }
+ },
+ "USA500IDXUSD|A|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 21,
+   "avgR": 0.489,
+   "grossR": 0.602,
+   "randR": -0.145,
+   "win": 38.1,
+   "pf": 1.75,
+   "ret_ladder": 5.1,
+   "mdd_ladder": 3.3,
+   "ret_fixed": 10.2,
+   "mdd_fixed": 5.3
+  },
+  "ins": {
+   "n": 21,
+   "avgR": 0.489,
+   "grossR": 0.602,
+   "randR": -0.145,
+   "win": 38.1,
+   "pf": 1.75,
+   "ret_ladder": 5.1,
+   "mdd_ladder": 3.3,
+   "ret_fixed": 10.2,
+   "mdd_fixed": 5.3
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|A|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 1,
+   "avgR": 1.563,
+   "grossR": 1.602,
+   "randR": 0.966,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 1.6,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 1.6,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": 1.563,
+   "grossR": 1.602,
+   "randR": 0.966,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 1.6,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 1.6,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|A|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 9,
+   "avgR": 0.041,
+   "grossR": 0.192,
+   "randR": -0.723,
+   "win": 33.3,
+   "pf": 1.06,
+   "ret_ladder": -1.5,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 0.2,
+   "mdd_fixed": 4.1
+  },
+  "ins": {
+   "n": 9,
+   "avgR": 0.041,
+   "grossR": 0.192,
+   "randR": -0.723,
+   "win": 33.3,
+   "pf": 1.06,
+   "ret_ladder": -1.5,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 0.2,
+   "mdd_fixed": 4.1
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|A|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|son|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 19,
+   "avgR": 0.628,
+   "grossR": 0.73,
+   "randR": 0.076,
+   "win": 78.9,
+   "pf": 6.95,
+   "ret_ladder": 11.1,
+   "mdd_ladder": 1.1,
+   "ret_fixed": 12.5,
+   "mdd_fixed": 1.1
+  },
+  "ins": {
+   "n": 19,
+   "avgR": 0.628,
+   "grossR": 0.73,
+   "randR": 0.076,
+   "win": 78.9,
+   "pf": 6.95,
+   "ret_ladder": 11.1,
+   "mdd_ladder": 1.1,
+   "ret_fixed": 12.5,
+   "mdd_fixed": 1.1
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|son|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 1,
+   "avgR": 0.619,
+   "grossR": 0.691,
+   "randR": 0.308,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.6,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.6,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": 0.619,
+   "grossR": 0.691,
+   "randR": 0.308,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.6,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.6,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|son|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 10,
+   "avgR": 0.925,
+   "grossR": 1.052,
+   "randR": 0.177,
+   "win": 80.0,
+   "pf": 68.8,
+   "ret_ladder": 9.1,
+   "mdd_ladder": 0.1,
+   "ret_fixed": 9.6,
+   "mdd_fixed": 0.1
+  },
+  "ins": {
+   "n": 10,
+   "avgR": 0.925,
+   "grossR": 1.052,
+   "randR": 0.177,
+   "win": 80.0,
+   "pf": 68.8,
+   "ret_ladder": 9.1,
+   "mdd_ladder": 0.1,
+   "ret_fixed": 9.6,
+   "mdd_fixed": 0.1
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|son|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 1,
+   "avgR": 0.619,
+   "grossR": 0.691,
+   "randR": 0.308,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.6,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.6,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": 0.619,
+   "grossR": 0.691,
+   "randR": 0.308,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.6,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.6,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|A|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 22,
+   "avgR": 0.451,
+   "grossR": 0.581,
+   "randR": -0.118,
+   "win": 27.3,
+   "pf": 1.57,
+   "ret_ladder": -1.4,
+   "mdd_ladder": 3.6,
+   "ret_fixed": 9.6,
+   "mdd_fixed": 4.2
+  },
+  "ins": {
+   "n": 22,
+   "avgR": 0.451,
+   "grossR": 0.581,
+   "randR": -0.118,
+   "win": 27.3,
+   "pf": 1.57,
+   "ret_ladder": -1.4,
+   "mdd_ladder": 3.6,
+   "ret_fixed": 9.6,
+   "mdd_fixed": 4.2
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USA500IDXUSD|son|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 23,
+   "avgR": 0.696,
+   "grossR": 0.82,
+   "randR": 0.095,
+   "win": 78.3,
+   "pf": 5.82,
+   "ret_ladder": 15.8,
+   "mdd_ladder": 1.1,
+   "ret_fixed": 17.2,
+   "mdd_fixed": 1.4
+  },
+  "ins": {
+   "n": 23,
+   "avgR": 0.696,
+   "grossR": 0.82,
+   "randR": 0.095,
+   "win": 78.3,
+   "pf": 5.82,
+   "ret_ladder": 15.8,
+   "mdd_ladder": 1.1,
+   "ret_fixed": 17.2,
+   "mdd_fixed": 1.4
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USATECHIDXUSD|A|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 30,
+   "avgR": 1.076,
+   "grossR": 1.152,
+   "randR": 0.266,
+   "win": 36.7,
+   "pf": 2.67,
+   "ret_ladder": 14.1,
+   "mdd_ladder": 2.9,
+   "ret_fixed": 35.4,
+   "mdd_fixed": 7.0
+  },
+  "ins": {
+   "n": 18,
+   "avgR": 1.636,
+   "grossR": 1.714,
+   "randR": 0.231,
+   "win": 44.4,
+   "pf": 3.8,
+   "ret_ladder": 13.6,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 32.1,
+   "mdd_fixed": 3.9
+  },
+  "oos": {
+   "n": 12,
+   "avgR": 0.235,
+   "grossR": 0.309,
+   "randR": 0.318,
+   "win": 25.0,
+   "pf": 1.32,
+   "ret_ladder": 3.7,
+   "mdd_ladder": 2.9,
+   "ret_fixed": 2.5,
+   "mdd_fixed": 7.0
+  }
+ },
+ "USATECHIDXUSD|A|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 2,
+   "avgR": 0.778,
+   "grossR": 0.824,
+   "randR": 0.828,
+   "win": 50.0,
+   "pf": 2.47,
+   "ret_ladder": 0.2,
+   "mdd_ladder": 1.1,
+   "ret_fixed": 1.5,
+   "mdd_fixed": 1.1
+  },
+  "ins": {
+   "n": 2,
+   "avgR": 0.778,
+   "grossR": 0.824,
+   "randR": 0.828,
+   "win": 50.0,
+   "pf": 2.47,
+   "ret_ladder": 0.2,
+   "mdd_ladder": 1.1,
+   "ret_fixed": 1.5,
+   "mdd_fixed": 1.1
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USATECHIDXUSD|A|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 15,
+   "avgR": 1.68,
+   "grossR": 1.761,
+   "randR": 0.093,
+   "win": 46.7,
+   "pf": 4.13,
+   "ret_ladder": 12.1,
+   "mdd_ladder": 1.9,
+   "ret_fixed": 27.1,
+   "mdd_fixed": 3.2
+  },
+  "ins": {
+   "n": 7,
+   "avgR": 2.627,
+   "grossR": 2.708,
+   "randR": 0.247,
+   "win": 57.1,
+   "pf": 6.84,
+   "ret_ladder": 10.5,
+   "mdd_ladder": 1.1,
+   "ret_fixed": 19.1,
+   "mdd_fixed": 1.1
+  },
+  "oos": {
+   "n": 8,
+   "avgR": 0.851,
+   "grossR": 0.933,
+   "randR": -0.043,
+   "win": 37.5,
+   "pf": 2.39,
+   "ret_ladder": 4.7,
+   "mdd_ladder": 1.9,
+   "ret_fixed": 6.7,
+   "mdd_fixed": 3.2
+  }
+ },
+ "USATECHIDXUSD|A|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USATECHIDXUSD|son|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 34,
+   "avgR": 0.2,
+   "grossR": 0.254,
+   "randR": -0.008,
+   "win": 70.6,
+   "pf": 1.91,
+   "ret_ladder": 3.1,
+   "mdd_ladder": 1.6,
+   "ret_fixed": 6.9,
+   "mdd_fixed": 1.9
+  },
+  "ins": {
+   "n": 20,
+   "avgR": 0.203,
+   "grossR": 0.264,
+   "randR": 0.032,
+   "win": 70.0,
+   "pf": 1.94,
+   "ret_ladder": 1.1,
+   "mdd_ladder": 1.6,
+   "ret_fixed": 4.1,
+   "mdd_fixed": 1.9
+  },
+  "oos": {
+   "n": 14,
+   "avgR": 0.195,
+   "grossR": 0.239,
+   "randR": -0.067,
+   "win": 71.4,
+   "pf": 1.86,
+   "ret_ladder": 2.0,
+   "mdd_ladder": 1.4,
+   "ret_fixed": 2.7,
+   "mdd_fixed": 1.9
+  }
+ },
+ "USATECHIDXUSD|son|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 3,
+   "avgR": 0.254,
+   "grossR": 0.288,
+   "randR": 0.214,
+   "win": 66.7,
+   "pf": 23.24,
+   "ret_ladder": 0.5,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.8,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 2,
+   "avgR": 0.231,
+   "grossR": 0.272,
+   "randR": 0.302,
+   "win": 50.0,
+   "pf": 14.48,
+   "ret_ladder": 0.2,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.5,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 1,
+   "avgR": 0.3,
+   "grossR": 0.321,
+   "randR": 0.038,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.3,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.3,
+   "mdd_fixed": 0.0
+  }
+ },
+ "USATECHIDXUSD|son|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 19,
+   "avgR": 0.163,
+   "grossR": 0.218,
+   "randR": 0.007,
+   "win": 73.7,
+   "pf": 1.59,
+   "ret_ladder": 1.1,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 3.1,
+   "mdd_fixed": 2.1
+  },
+  "ins": {
+   "n": 11,
+   "avgR": 0.107,
+   "grossR": 0.164,
+   "randR": 0.045,
+   "win": 72.7,
+   "pf": 1.37,
+   "ret_ladder": -0.6,
+   "mdd_ladder": 2.0,
+   "ret_fixed": 1.2,
+   "mdd_fixed": 1.1
+  },
+  "oos": {
+   "n": 8,
+   "avgR": 0.24,
+   "grossR": 0.292,
+   "randR": -0.044,
+   "win": 75.0,
+   "pf": 1.91,
+   "ret_ladder": 1.7,
+   "mdd_ladder": 1.6,
+   "ret_fixed": 1.9,
+   "mdd_fixed": 2.1
+  }
+ },
+ "USATECHIDXUSD|son|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "USATECHIDXUSD|A|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 25,
+   "avgR": -0.043,
+   "grossR": 0.034,
+   "randR": 0.174,
+   "win": 28.0,
+   "pf": 0.94,
+   "ret_ladder": -4.7,
+   "mdd_ladder": 4.7,
+   "ret_fixed": -1.4,
+   "mdd_fixed": 7.0
+  },
+  "ins": {
+   "n": 14,
+   "avgR": 0.247,
+   "grossR": 0.328,
+   "randR": 0.05,
+   "win": 35.7,
+   "pf": 1.36,
+   "ret_ladder": -2.3,
+   "mdd_ladder": 3.1,
+   "ret_fixed": 3.2,
+   "mdd_fixed": 4.0
+  },
+  "oos": {
+   "n": 11,
+   "avgR": -0.411,
+   "grossR": -0.34,
+   "randR": 0.332,
+   "win": 18.2,
+   "pf": 0.52,
+   "ret_ladder": -2.7,
+   "mdd_ladder": 2.9,
+   "ret_fixed": -4.5,
+   "mdd_fixed": 7.0
+  }
+ },
+ "USATECHIDXUSD|son|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 36,
+   "avgR": -0.017,
+   "grossR": 0.032,
+   "randR": -0.032,
+   "win": 61.1,
+   "pf": 0.94,
+   "ret_ladder": -3.0,
+   "mdd_ladder": 3.5,
+   "ret_fixed": -0.7,
+   "mdd_fixed": 4.4
+  },
+  "ins": {
+   "n": 20,
+   "avgR": 0.086,
+   "grossR": 0.146,
+   "randR": 0.031,
+   "win": 65.0,
+   "pf": 1.38,
+   "ret_ladder": -1.4,
+   "mdd_ladder": 2.3,
+   "ret_fixed": 1.7,
+   "mdd_fixed": 2.2
+  },
+  "oos": {
+   "n": 16,
+   "avgR": -0.146,
+   "grossR": -0.11,
+   "randR": -0.112,
+   "win": 56.2,
+   "pf": 0.63,
+   "ret_ladder": -1.2,
+   "mdd_ladder": 2.1,
+   "ret_fixed": -2.4,
+   "mdd_fixed": 4.4
+  }
+ },
+ "XAGUSD|A|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 17,
+   "avgR": 0.286,
+   "grossR": 0.568,
+   "randR": -0.048,
+   "win": 35.3,
+   "pf": 1.4,
+   "ret_ladder": -1.8,
+   "mdd_ladder": 2.5,
+   "ret_fixed": 4.5,
+   "mdd_fixed": 4.3
+  },
+  "ins": {
+   "n": 9,
+   "avgR": -0.321,
+   "grossR": -0.009,
+   "randR": -0.504,
+   "win": 33.3,
+   "pf": 0.49,
+   "ret_ladder": -1.6,
+   "mdd_ladder": 1.9,
+   "ret_fixed": -2.9,
+   "mdd_fixed": 4.1
+  },
+  "oos": {
+   "n": 8,
+   "avgR": 0.968,
+   "grossR": 1.217,
+   "randR": 0.464,
+   "win": 37.5,
+   "pf": 2.21,
+   "ret_ladder": 0.3,
+   "mdd_ladder": 2.2,
+   "ret_fixed": 7.6,
+   "mdd_fixed": 3.8
+  }
+ },
+ "XAGUSD|A|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 2,
+   "avgR": 2.217,
+   "grossR": 2.363,
+   "randR": 1.584,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 4.5,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 4.5,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": 2.015,
+   "grossR": 2.237,
+   "randR": 1.246,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 2.0,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 2.0,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 1,
+   "avgR": 2.42,
+   "grossR": 2.49,
+   "randR": 1.922,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 2.4,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 2.4,
+   "mdd_fixed": 0.0
+  }
+ },
+ "XAGUSD|A|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 7,
+   "avgR": 0.502,
+   "grossR": 0.817,
+   "randR": 0.071,
+   "win": 42.9,
+   "pf": 1.67,
+   "ret_ladder": -1.2,
+   "mdd_ladder": 1.7,
+   "ret_fixed": 3.3,
+   "mdd_fixed": 2.2
+  },
+  "ins": {
+   "n": 4,
+   "avgR": -0.056,
+   "grossR": 0.267,
+   "randR": -0.337,
+   "win": 50.0,
+   "pf": 0.91,
+   "ret_ladder": -1.2,
+   "mdd_ladder": 1.7,
+   "ret_fixed": -0.3,
+   "mdd_fixed": 2.2
+  },
+  "oos": {
+   "n": 3,
+   "avgR": 1.246,
+   "grossR": 1.55,
+   "randR": 0.614,
+   "win": 33.3,
+   "pf": 2.39,
+   "ret_ladder": 0.5,
+   "mdd_ladder": 1.4,
+   "ret_fixed": 3.6,
+   "mdd_fixed": 1.4
+  }
+ },
+ "XAGUSD|A|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 1,
+   "avgR": 2.015,
+   "grossR": 2.237,
+   "randR": 1.246,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 2.0,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 2.0,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": 2.015,
+   "grossR": 2.237,
+   "randR": 1.246,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 2.0,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 2.0,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "XAGUSD|son|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 12,
+   "avgR": -0.098,
+   "grossR": 0.163,
+   "randR": -0.252,
+   "win": 33.3,
+   "pf": 0.28,
+   "ret_ladder": -0.3,
+   "mdd_ladder": 0.4,
+   "ret_fixed": -1.2,
+   "mdd_fixed": 1.6
+  },
+  "ins": {
+   "n": 8,
+   "avgR": -0.205,
+   "grossR": 0.092,
+   "randR": -0.284,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.4,
+   "mdd_ladder": 0.4,
+   "ret_fixed": -1.6,
+   "mdd_fixed": 1.6
+  },
+  "oos": {
+   "n": 4,
+   "avgR": 0.117,
+   "grossR": 0.304,
+   "randR": -0.188,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.5,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.5,
+   "mdd_fixed": 0.0
+  }
+ },
+ "XAGUSD|son|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 1,
+   "avgR": -0.004,
+   "grossR": 0.115,
+   "randR": -0.06,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.0,
+   "mdd_ladder": 0.0,
+   "ret_fixed": -0.0,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": -0.004,
+   "grossR": 0.115,
+   "randR": -0.06,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.0,
+   "mdd_ladder": 0.0,
+   "ret_fixed": -0.0,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "XAGUSD|son|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 6,
+   "avgR": -0.193,
+   "grossR": 0.086,
+   "randR": -0.241,
+   "win": 16.7,
+   "pf": 0.05,
+   "ret_ladder": -0.3,
+   "mdd_ladder": 0.3,
+   "ret_fixed": -1.2,
+   "mdd_fixed": 1.2
+  },
+  "ins": {
+   "n": 5,
+   "avgR": -0.245,
+   "grossR": 0.055,
+   "randR": -0.287,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.3,
+   "mdd_ladder": 0.3,
+   "ret_fixed": -1.2,
+   "mdd_fixed": 1.2
+  },
+  "oos": {
+   "n": 1,
+   "avgR": 0.064,
+   "grossR": 0.245,
+   "randR": -0.009,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.1,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.1,
+   "mdd_fixed": 0.0
+  }
+ },
+ "XAGUSD|son|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 1,
+   "avgR": -0.004,
+   "grossR": 0.115,
+   "randR": -0.06,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.0,
+   "mdd_ladder": 0.0,
+   "ret_fixed": -0.0,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": -0.004,
+   "grossR": 0.115,
+   "randR": -0.06,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.0,
+   "mdd_ladder": 0.0,
+   "ret_fixed": -0.0,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "XAGUSD|A|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 18,
+   "avgR": 0.156,
+   "grossR": 0.442,
+   "randR": -0.196,
+   "win": 33.3,
+   "pf": 1.21,
+   "ret_ladder": -2.3,
+   "mdd_ladder": 2.7,
+   "ret_fixed": 2.4,
+   "mdd_fixed": 5.6
+  },
+  "ins": {
+   "n": 11,
+   "avgR": -0.389,
+   "grossR": -0.097,
+   "randR": -0.61,
+   "win": 27.3,
+   "pf": 0.5,
+   "ret_ladder": -2.7,
+   "mdd_ladder": 2.7,
+   "ret_fixed": -4.3,
+   "mdd_fixed": 5.6
+  },
+  "oos": {
+   "n": 7,
+   "avgR": 1.011,
+   "grossR": 1.289,
+   "randR": 0.454,
+   "win": 42.9,
+   "pf": 2.42,
+   "ret_ladder": 5.2,
+   "mdd_ladder": 1.8,
+   "ret_fixed": 7.0,
+   "mdd_fixed": 2.6
+  }
+ },
+ "XAGUSD|son|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 8,
+   "avgR": -0.268,
+   "grossR": -0.006,
+   "randR": -0.269,
+   "win": 37.5,
+   "pf": 0.13,
+   "ret_ladder": -0.5,
+   "mdd_ladder": 0.6,
+   "ret_fixed": -2.1,
+   "mdd_fixed": 2.4
+  },
+  "ins": {
+   "n": 5,
+   "avgR": -0.489,
+   "grossR": -0.207,
+   "randR": -0.289,
+   "win": 0.0,
+   "pf": 0.0,
+   "ret_ladder": -0.6,
+   "mdd_ladder": 0.6,
+   "ret_fixed": -2.4,
+   "mdd_fixed": 2.4
+  },
+  "oos": {
+   "n": 3,
+   "avgR": 0.102,
+   "grossR": 0.331,
+   "randR": -0.235,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.3,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.3,
+   "mdd_fixed": 0.0
+  }
+ },
+ "XAUUSD|A|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 23,
+   "avgR": -0.032,
+   "grossR": 0.054,
+   "randR": -0.31,
+   "win": 30.4,
+   "pf": 0.95,
+   "ret_ladder": -0.1,
+   "mdd_ladder": 2.8,
+   "ret_fixed": -1.0,
+   "mdd_fixed": 5.2
+  },
+  "ins": {
+   "n": 13,
+   "avgR": 0.148,
+   "grossR": 0.257,
+   "randR": -0.461,
+   "win": 30.8,
+   "pf": 1.25,
+   "ret_ladder": 0.1,
+   "mdd_ladder": 2.8,
+   "ret_fixed": 1.8,
+   "mdd_fixed": 4.7
+  },
+  "oos": {
+   "n": 10,
+   "avgR": -0.267,
+   "grossR": -0.21,
+   "randR": -0.112,
+   "win": 30.0,
+   "pf": 0.64,
+   "ret_ladder": -2.4,
+   "mdd_ladder": 2.5,
+   "ret_fixed": -2.7,
+   "mdd_fixed": 5.2
+  }
+ },
+ "XAUUSD|A|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 1,
+   "avgR": 2.357,
+   "grossR": 2.434,
+   "randR": 0.464,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 2.4,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 2.4,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 1,
+   "avgR": 2.357,
+   "grossR": 2.434,
+   "randR": 0.464,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 2.4,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 2.4,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "XAUUSD|A|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 10,
+   "avgR": -0.436,
+   "grossR": -0.362,
+   "randR": -0.088,
+   "win": 20.0,
+   "pf": 0.37,
+   "ret_ladder": -1.4,
+   "mdd_ladder": 1.4,
+   "ret_fixed": -4.3,
+   "mdd_fixed": 4.3
+  },
+  "ins": {
+   "n": 6,
+   "avgR": -0.465,
+   "grossR": -0.377,
+   "randR": -0.404,
+   "win": 16.7,
+   "pf": 0.27,
+   "ret_ladder": -1.0,
+   "mdd_ladder": 1.3,
+   "ret_fixed": -2.8,
+   "mdd_fixed": 3.7
+  },
+  "oos": {
+   "n": 4,
+   "avgR": -0.393,
+   "grossR": -0.34,
+   "randR": 0.387,
+   "win": 25.0,
+   "pf": 0.5,
+   "ret_ladder": -1.9,
+   "mdd_ladder": 1.9,
+   "ret_fixed": -1.6,
+   "mdd_fixed": 2.1
+  }
+ },
+ "XAUUSD|A|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 0
+  },
+  "ins": {
+   "n": 0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "XAUUSD|son|weekly=0|news=0|mss=close": {
+  "all": {
+   "n": 17,
+   "avgR": 0.275,
+   "grossR": 0.349,
+   "randR": -0.136,
+   "win": 76.5,
+   "pf": 2.42,
+   "ret_ladder": 4.9,
+   "mdd_ladder": 1.6,
+   "ret_fixed": 4.7,
+   "mdd_fixed": 2.5
+  },
+  "ins": {
+   "n": 9,
+   "avgR": 0.59,
+   "grossR": 0.682,
+   "randR": -0.207,
+   "win": 88.9,
+   "pf": 206.93,
+   "ret_ladder": 5.4,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 5.4,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 8,
+   "avgR": -0.08,
+   "grossR": -0.026,
+   "randR": -0.055,
+   "win": 62.5,
+   "pf": 0.8,
+   "ret_ladder": -0.2,
+   "mdd_ladder": 1.6,
+   "ret_fixed": -0.7,
+   "mdd_fixed": 2.5
+  }
+ },
+ "XAUUSD|son|weekly=0|news=1|mss=close": {
+  "all": {
+   "n": 2,
+   "avgR": 0.331,
+   "grossR": 0.389,
+   "randR": -0.024,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.7,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.7,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 2,
+   "avgR": 0.331,
+   "grossR": 0.389,
+   "randR": -0.024,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.7,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.7,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "XAUUSD|son|weekly=1|news=0|mss=close": {
+  "all": {
+   "n": 8,
+   "avgR": 0.123,
+   "grossR": 0.174,
+   "randR": -0.049,
+   "win": 75.0,
+   "pf": 1.47,
+   "ret_ladder": 1.4,
+   "mdd_ladder": 1.5,
+   "ret_fixed": 1.0,
+   "mdd_fixed": 2.1
+  },
+  "ins": {
+   "n": 3,
+   "avgR": 0.435,
+   "grossR": 0.505,
+   "randR": -0.278,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 1.3,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 1.3,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 5,
+   "avgR": -0.065,
+   "grossR": -0.025,
+   "randR": 0.087,
+   "win": 60.0,
+   "pf": 0.84,
+   "ret_ladder": 0.0,
+   "mdd_ladder": 1.5,
+   "ret_fixed": -0.3,
+   "mdd_fixed": 2.1
+  }
+ },
+ "XAUUSD|son|weekly=1|news=1|mss=close": {
+  "all": {
+   "n": 2,
+   "avgR": 0.331,
+   "grossR": 0.389,
+   "randR": -0.024,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.7,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.7,
+   "mdd_fixed": 0.0
+  },
+  "ins": {
+   "n": 2,
+   "avgR": 0.331,
+   "grossR": 0.389,
+   "randR": -0.024,
+   "win": 100.0,
+   "pf": null,
+   "ret_ladder": 0.7,
+   "mdd_ladder": 0.0,
+   "ret_fixed": 0.7,
+   "mdd_fixed": 0.0
+  },
+  "oos": {
+   "n": 0
+  }
+ },
+ "XAUUSD|A|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 29,
+   "avgR": 0.328,
+   "grossR": 0.416,
+   "randR": -0.118,
+   "win": 34.5,
+   "pf": 1.52,
+   "ret_ladder": 0.5,
+   "mdd_ladder": 3.5,
+   "ret_fixed": 9.2,
+   "mdd_fixed": 6.2
+  },
+  "ins": {
+   "n": 19,
+   "avgR": 0.779,
+   "grossR": 0.885,
+   "randR": -0.053,
+   "win": 42.1,
+   "pf": 2.49,
+   "ret_ladder": 2.9,
+   "mdd_ladder": 2.5,
+   "ret_fixed": 15.3,
+   "mdd_fixed": 3.2
+  },
+  "oos": {
+   "n": 10,
+   "avgR": -0.529,
+   "grossR": -0.474,
+   "randR": -0.243,
+   "win": 20.0,
+   "pf": 0.37,
+   "ret_ladder": -2.4,
+   "mdd_ladder": 2.4,
+   "ret_fixed": -5.2,
+   "mdd_fixed": 6.2
+  }
+ },
+ "XAUUSD|son|weekly=0|news=0|mss=touch": {
+  "all": {
+   "n": 20,
+   "avgR": 0.265,
+   "grossR": 0.34,
+   "randR": -0.073,
+   "win": 75.0,
+   "pf": 2.57,
+   "ret_ladder": 5.3,
+   "mdd_ladder": 1.6,
+   "ret_fixed": 5.4,
+   "mdd_fixed": 2.5
+  },
+  "ins": {
+   "n": 12,
+   "avgR": 0.534,
+   "grossR": 0.625,
+   "randR": -0.034,
+   "win": 83.3,
+   "pf": 48.7,
+   "ret_ladder": 6.2,
+   "mdd_ladder": 0.1,
+   "ret_fixed": 6.6,
+   "mdd_fixed": 0.1
+  },
+  "oos": {
+   "n": 8,
+   "avgR": -0.137,
+   "grossR": -0.088,
+   "randR": -0.131,
+   "win": 62.5,
+   "pf": 0.66,
+   "ret_ladder": -0.8,
+   "mdd_ladder": 1.6,
+   "ret_fixed": -1.1,
+   "mdd_fixed": 2.5
+  }
+ }
+}

@@ -160,9 +160,23 @@ if os.path.exists(B + 'research/vwap_results.json'):
                 'Pullback stops of 1 ATR on 5-minute bars are tight, so costs take a large part of a risk unit on every trade.'])
 else:
     topic('vwap', 'Volume', 'VWAP', 'Does price respect the session VWAP?', 'Volume-weighted average price of the session.', [], 'Not tested yet: needs Nifty futures volume.')
+
+FXR = json.load(open(B + 'research/ict_results_fx.json'))
+FXN = [('XAUUSD', 'Gold'), ('XAGUSD', 'Silver (179 days missing)'), ('USA500IDXUSD', 'S&P 500 (data ends Mar 2025)'), ('USATECHIDXUSD', 'Nasdaq 100')]
+def v_ict_fx(model, label, text):
+    rows = []
+    for k, m in FXN:
+        r = FXR[f'{k}|{model}|weekly=0|news=0|mss=close']; a, i, o = r['all'], r['ins'], r['oos']
+        tot = lambda x: None if not x.get('n') else round((x.get('avgR') or 0) * x['n'], 1)
+        beat = bool(a.get('n')) and a['avgR'] > a['randR']
+        ok = bool(a.get('n')) and tot(a) > 0 and (tot(i) or 0) > 0 and (tot(o) or 0) > 0 and beat
+        rows.append(dict(m=m, n=a.get('n', 0), win=round(a['win']) if a.get('n') else None, res=tot(a), is_=tot(i), oos=tot(o), beat=beat, ok=ok, unit='R'))
+    k, v = verdict(rows); return dict(label=label, text=text, rows=rows, pass_=k, verdict=v)
 topic('ict', 'Concepts', 'ICT 2022 model', 'Does the 2022 mentorship model hold up?', 'Inner Circle Trader\'s free 2022 mentorship model: liquidity sweep, shift in structure, entry in the fair value gap.',
-      [v_live('ict', 0, 'Main model, 5-minute'), v_live('ict', 1, '"Son\'s model", 5-minute')],
-      'Each version passed on 3 of 6 markets, but on 10 to 25 trades each: about 3 trades a year. Too rare to prove.', read=[UT['ict']['note'].replace('10-20 trades', '10-25 trades')])
+      [v_live('ict', 0, 'Main model, 5-minute'), v_live('ict', 1, '"Son\'s model", 5-minute'),
+       v_ict_fx('A', 'Main model on gold, silver and US indices, 5-minute', 'Same rules on the New York clock, his own setting. Data: Dukascopy, Jan 2022 to Dec 2026, gaps shown in the market name.'),
+       v_ict_fx('son', '"Son\'s model" on gold, silver and US indices, 5-minute', 'Same entry and stop, fixed target 0.12% of price.')],
+      'Each version passed on 3 of 6 markets (Nifty/ETH/GBP/USD and Nifty/Bank Nifty/GBP/USD). On gold, silver and US indices it passed only on the Nasdaq 100; gold and silver failed. About 3 to 6 trades a year per market: too rare to prove.', read=[UT['ict']['note'].replace('10-20 trades', '10-25 trades'), 'Gold, silver, S&P 500 and Nasdaq 100 together, main model: 91 trades, +0.51R a trade after costs, 35% win rate, +0.55R better than random entries. Promising, but gold and silver on their own lost or failed one period.'])
 topic('smc', 'Concepts', 'Smart Money Concepts', 'Do sweeps and fair value gaps beat chance?', 'Liquidity sweep, break of structure, then entry at the fair value gap.',
       [v_live('smc', 0, 'Sweep + BOS + FVG, 15-minute'), v_live('smc', 1, 'Previous-day high/low trap, 15-minute')], 'No market passed in either version.')
 M_ = json.load(open(B + 'research/mmm_results.json'))

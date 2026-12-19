@@ -31,7 +31,9 @@ def load():
     fx = f"{DATA}/fx"
     if os.path.isdir(fx):
         for f in sorted(os.listdir(fx)):
-            mk[f[:-5]] = (to_ny(json.load(open(f"{fx}/{f}"))), NY)
+            df = to_ny(json.load(open(f"{fx}/{f}")))
+            df = df[df.t.dt.weekday != 6].reset_index(drop=True)  # Sunday-evening bars: weekend stub, not a session
+            mk[f[:-5]] = (df, NY)
     return mk
 
 
