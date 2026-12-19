@@ -103,16 +103,6 @@ details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
 .books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.book{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg);box-shadow:var(--sh)}.book h3{margin-top:10px;font-size:18px}.book p{margin:0;font-size:15px}
 @media(max-width:1000px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr)}}
 .gl{columns:2;column-gap:32px;font-size:15px}.gl dt{font-weight:600}.gl dd{margin:0 0 10px;color:var(--mut);break-inside:avoid}
-.ul .sub{margin-bottom:20px}.ul .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ulc{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg);box-shadow:var(--sh);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
-@media(hover:hover){.ulc:hover{transform:translateY(-2px);border-color:var(--brand)}}
-.ulc h3{font-size:19px;font-weight:800;margin:0}.ulc .tf{font-size:12.5px;color:var(--mut)}.ulc .wr{font:800 34px var(--disp);line-height:1.1;margin-top:10px}.ulc .wr small{font:500 13px Inter,sans-serif;color:var(--mut);margin-left:6px}
-.ulc .rs{font-size:14px;color:var(--mut)}.vd{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:99px;margin-top:10px;align-self:flex-start}
-.vd.k{background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up)}.vd.c{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}.vd.u{background:color-mix(in srgb,var(--dn) 12%,transparent);color:var(--dn)}.vd.n{background:var(--sf);color:var(--mut)}
-.ul .det{max-width:900px}.ul .det h2{margin:6px 0}.ul .rule{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;background:var(--bg)}
-.ul .rule p{margin:0 0 10px;max-width:72ch}.ul table td.pos{color:var(--up);font-weight:700}.ul table td.neg{color:var(--dn);font-weight:700}.ul table th,.ul table td{text-align:right;padding:8px 10px}.ul table th:first-child,.ul table td:first-child{text-align:left}
-.ul .note{background:var(--sf);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--mut);max-width:72ch}
-@media(max-width:900px){.ul .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ul .grid{grid-template-columns:minmax(0,1fr)}}
 .acad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .course{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg);box-shadow:var(--sh);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
 @media(hover:hover){.course:hover{transform:translateY(-2px);border-color:var(--brand)}}
@@ -289,15 +279,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
     <article id="art"></article>
   </div>
 </section>
-<section class="view ul" id="v-unlearn" hidden>
-  <div id="ulHome">
-    <div class="hd"><div><h2>Unlearn</h2><p>Popular indicators and trading concepts, tested exactly as they are taught, on Nifty 50, Bank Nifty, BTC and ETH, five years, after costs, against random entries. Win rate is the share of trades that made money. A high win rate can still lose money, so each card also shows the result.</p></div></div>
-    <div class="chips sub" id="ulTabs"><button data-t="indicators" aria-pressed="true">Indicators</button><button data-t="concepts" aria-pressed="false">Concepts</button><button data-t="courses" aria-pressed="false">Courses</button></div>
-    <div class="grid" id="ulGrid"></div>
-    <p class="note" style="margin-top:28px" id="ulHow"></p>
-  </div>
-  <div id="ulDet" class="det" hidden></div>
-</section>
+<section id="v-unlearn" hidden></section>
 </main>
 
 <footer><div class="w"><b>Mooncharts</b>
@@ -307,6 +289,8 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 
 <script src="lessons.js"></script>
 <script src="tested.js"></script>
+<script src="unlearn_tested.js"></script>
+<script src="unlearn_data.js"></script>
 <script src="unlearn.js"></script>
 <script>
 {
@@ -664,23 +648,10 @@ function learnRoute(h){const m=/^learn-([a-z]+)-(\d+)$/.exec(h),c=m&&CO.find(x=>
  const pt=$('payTool'),st=$('sizeTool');pt&&payTool(pt);st&&sizeTool(st);const ct=$('cprTool');ct&&cprTool(ct);const vt=$('valTool');vt&&valTool(vt);scrollTo(0,0)}
 /* ---------- Unlearn tab ---------- */
 const ULMOVED=['busted','unlearn'];let ulTab='indicators';
-const vdCls=v=>v==='Keep'?'k':v==='Use with care'?'c':v==='Unlearn'?'u':'n';
-const fRes=(v,u)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en-IN',{maximumFractionDigits:1})+(u==='R'?'R':'%');
-function ulCard(t,kind){const r=t.rules[0];if(!r)return`<a class="ulc" href="#unlearn-${kind}-${t.id}"><h3>${esc(t.name)}</h3><span class="tf">${esc(t.what)}</span><span class="wr" style="font-size:20px">Not tested yet</span><span class="vd n">Coming next</span></a>`;
- return`<a class="ulc" href="#unlearn-${kind}-${t.id}"><h3>${esc(t.name)}</h3><span class="tf">${esc(r.tf)} candles · ${r.n.toLocaleString('en-IN')} trades${t.rules.length>1?` · ${t.rules.length} rules`:''}</span><span class="wr">${r.win}%<small>win rate</small></span><span class="rs">Profitable after costs on ${r.pass} of 4 markets</span><span class="vd ${vdCls(r.verdict)}">${r.verdict}</span></a>`}
-function ulHome(){const U=window.UL;document.querySelectorAll('#ulTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ulTab));
- if(ulTab==='courses'){$('ulGrid').innerHTML=CO.filter(c=>ULMOVED.includes(c.id)).map(c=>`<a class="ulc" href="#learn-${c.id}-1"><h3>${esc(c.title)}</h3><span class="tf">${c.ch.length} chapters · ${mins(c)} min</span><span class="rs" style="margin-top:8px">${esc(c.blurb)}</span><span class="vd c">Read →</span></a>`).join('')}
- else $('ulGrid').innerHTML=(U[ulTab]||[]).map(t=>ulCard(t,ulTab==='indicators'?'i':'c')).join('');
- $('ulHow').innerHTML=`<b>How we test.</b> ${esc(U.period)}. Each rule is written down before the test and followed exactly. Costs: NSE 0.04% per round trip (2 and 6 points for Nifty and Bank Nifty intraday), crypto 0.10-0.12%. A market counts as profitable only if the rule made money over the five years, in 2022-24 and again in 2025-26, and beat random entries. Keep: 3-4 markets. Use with care: 1-2. Unlearn: none. Not advice.`}
-function ulDetail(kind,id){const U=window.UL,t=(kind==='i'?U.indicators:U.concepts).find(x=>x.id===id);if(!t){location.hash='unlearn';return}
- const back=`<a class="back" href="#unlearn" onclick="ulTab='${kind==='i'?'indicators':'concepts'}'">← All ${kind==='i'?'indicators':'concepts'}</a>`;
- const tbl=r=>`<div class="tblw"><table><tr><th>Market</th><th>Trades</th><th>Win rate</th><th>Result, 5 yrs</th><th>2022-24</th><th>2025-26</th><th>Beat random</th><th>Pass</th></tr>${r.rows.map(x=>x.n?`<tr><td>${x.m}</td><td>${x.n.toLocaleString('en-IN')}</td><td>${x.win}%</td><td class="${x.res>0?'pos':'neg'}">${fRes(x.res,x.unit)}</td><td class="${x.is_>0?'pos':'neg'}">${fRes(x.is_,x.unit)}</td><td class="${x.oos>0?'pos':'neg'}">${fRes(x.oos,x.unit)}</td><td>${x.beat?'Yes':'No'}</td><td>${x.ok?'✓':'✗'}</td></tr>`:`<tr><td>${x.m}</td><td colspan="7" class="mut">Not part of this rule</td></tr>`).join('')}</table></div>`;
- $('ulDet').innerHTML=`${back}<h2>${esc(t.name)}</h2><p class="mut">${esc(t.what)}</p>${t.note?`<p class="note">${esc(t.note)}</p>`:''}${t.rules.map((r,i)=>`<div class="rule"><span class="tag">${t.rules.length>1?'Rule '+(i+1)+' · ':''}${esc(r.tf)} candles</span><p style="margin-top:10px">${esc(r.text)}</p><p><b style="font-size:22px">${r.win}% win rate</b> <span class="mut">across ${r.n.toLocaleString('en-IN')} trades · profitable on ${r.pass} of 4 markets</span> <span class="vd ${vdCls(r.verdict)}" style="margin:0 0 0 6px">${r.verdict}</span></p>${tbl(r)}</div>`).join('')}<p class="note">Result is after costs: % = compounded return of the rule over five years; R = total gain in units of the amount risked per trade. Win rate counts trades that ended in profit after costs.</p>`;scrollTo(0,0)}
-function ulRoute(h){const m=/^unlearn-(i|c)-([a-z0-9]+)$/.exec(h);$('ulHome').hidden=!!m;$('ulDet').hidden=!m;if(m)ulDetail(m[1],m[2]);else ulHome()}
-$('ulTabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(b){ulTab=b.dataset.t;ulHome()}};
+function ulRoute(h){if(window.unlearnRoute)unlearnRoute(h)}
 /* ---------- routing and events ---------- */
-const VIEWS=['overview','options','futures','screeners','levels','learn','unlearn'];
-function route(){const h=location.hash.slice(1),c0=/^learn-(busted|unlearn)-/.test(h),v=h.startsWith('unlearn')?'unlearn':h.startsWith('learn')?'learn':VIEWS.includes(h)?h:'overview';if(v==='learn')learnRoute(h);if(v==='unlearn')ulRoute(h);
+const VIEWS=['overview','options','futures','screeners','levels','learn','unlearn'];const TITLE0=document.title;
+function route(){const h=location.hash.slice(1),c0=/^learn-(busted|unlearn)-/.test(h),v=h.startsWith('unlearn')?'unlearn':h.startsWith('learn')?'learn':VIEWS.includes(h)?h:'overview';if(v==='learn')learnRoute(h);if(v==='unlearn')ulRoute(h);else document.title=TITLE0;
  for(const n of VIEWS)$('v-'+n).hidden=n!==v;document.querySelector('.band .top').hidden=v!=='overview';document.querySelector('.band').style.paddingTop=v==='overview'?'':'20px';document.querySelector('.band').hidden=v==='learn'||v==='unlearn';document.querySelectorAll('nav[aria-label=Sections] a').forEach(a=>a.getAttribute('href')==='#'+(c0?'unlearn':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(D){drawMap();drawOI()}}
 function pick(id,go){cur=id;if(D.indices.some(x=>x.id===id))optId=id;save();render();if(go){location.hash='levels';scrollTo(0,0)}}

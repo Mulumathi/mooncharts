@@ -129,7 +129,7 @@ data = dict(updated='19 Dec 2026', period='January 2022 to December 2026', marke
 js = ('/* Mooncharts Unlearn tab: test results. Built by research/build_unlearn.py from the Mooncharts tests.\n'
       '   Win rate = share of trades that made money after costs. Result = whole five years after costs. */\n'
       'window.UL=' + json.dumps(data, separators=(',', ':')) + ';\n')
-open('/home/claude/mooncharts/unlearn.js', 'w').write(js)
+open('/home/claude/mooncharts/unlearn_tested.js', 'w').write(js)
 for t in IND + CON:
     for r in t['rules']:
         print(f"{t['name'][:26]:26s} {r['tf']:9s} win={r['win']}% pass={r['pass']}/4 {r['verdict']:13s} {r['text'][:50]}")

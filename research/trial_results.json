@@ -1,0 +1,1104 @@
+{
+ "rules": {
+  "fib": "Swings on 1-hour bars (a swing high/low is the highest high/lowest low of 10 bars each side). Leg = swing low to the next swing high (and mirror). Concept: first touch of the 61.8% retracement; bounce = price moves 1 ATR(14, 1h) away in the trend direction before 1 ATR against. Control: the same test at a random level between 45% and 80% of the leg. Trade: buy at 61.8%, stop just beyond 78.6%, target the swing high (about 3.7R). Control: same trade at a random level.",
+  "rsi": "Daily RSI(14). Concept: return over the next 5 days after a close below 30 (oversold) and above 70, versus all days. Trade (most taught): buy when RSI crosses back above 30, sell when it crosses down from 70; also a 15-minute intraday version (exit at session end).",
+  "ema": "EMA 9 / EMA 21 crossover, the version most taught. Daily (long above, short below) and 15-minute intraday (flat at session end).",
+  "sma": "SMA 50 / SMA 200 golden cross on daily closes. Long while 50 > 200 and flat otherwise (as taught), compared with buy-and-hold; also long/short. Concept: return over the next 60 days after a golden cross versus random days.",
+  "st": "Supertrend (10, 3). Daily (long when green, short when red) and 15-minute intraday (flat at session end). Reported: flips, losing flips, cost share.",
+  "cpr": "CPR from the previous session. Narrow = width in the lowest 20% of the last 60 sessions. Trending day = opens in one end and closes in the other 20% of the day's range. Concept: chance of a trending day after a narrow CPR versus all days, and versus days that follow an equally quiet previous day. Trade: on narrow-CPR days, first 15-minute close above TC buys (below BC sells), stop at the other side of CPR, exit at session end.",
+  "pivot": "Classic floor pivots from the previous session. Concept: first touch of S1 (or R1) today; reversal = price moves 0.25 x previous-day range away from the level before the same distance through it. Control: a random level whose distance from the open is taken from another day's S1/R1 distance. Trade: buy at S1 / sell at R1, stop 0.25 x range beyond, target the pivot P, exit at session end.",
+  "vp": "Volume profile point of control (POC) from the previous session. The Nifty and Bank Nifty index feeds carry no volume, so the profile is built from time at price (TPO, 5-minute bars) for all four markets. Concept: does price touch yesterday's POC today more often than a random level at a matched distance from today's open? Trade (magnet): if today opens away from the POC, trade toward it at the next 5-minute open, stop 0.5 x the open-to-POC distance the other way, target the POC, exit at session end."
+ },
+ "meta": {
+  "Nifty": {
+   "first": "2022-01-03",
+   "last": "2026-10-05",
+   "locked_from": "2026-10-06",
+   "sessions": 1173,
+   "buy_hold_pct_from_day200": 26.7,
+   "day200": "2022-10-25"
+  },
+  "Bank Nifty": {
+   "first": "2022-01-03",
+   "last": "2026-10-05",
+   "locked_from": "2026-10-06",
+   "sessions": 1173,
+   "buy_hold_pct_from_day200": 31.8,
+   "day200": "2022-10-25"
+  },
+  "BTC": {
+   "first": "2022-01-01",
+   "last": "2026-10-28",
+   "locked_from": "2026-10-29",
+   "sessions": 1762,
+   "buy_hold_pct_from_day200": 247.7,
+   "day200": "2022-07-20"
+  },
+  "ETH": {
+   "first": "2022-01-01",
+   "last": "2026-10-28",
+   "locked_from": "2026-10-29",
+   "sessions": 1762,
+   "buy_hold_pct_from_day200": 53.0,
+   "day200": "2022-07-20"
+  }
+ },
+ "results": {
+  "fib": {
+   "Nifty": {
+    "legs": 353,
+    "touches": 249,
+    "bounce_pct": 25.7,
+    "random_touches": 244,
+    "random_bounce_pct": 25.4,
+    "p": 0.941,
+    "trade": {
+     "n": 249,
+     "win": 15,
+     "avgR": -0.487,
+     "design_R": -0.5,
+     "check_R": -0.464,
+     "p": 0.0,
+     "random_avgR": -0.565
+    }
+   },
+   "Bank Nifty": {
+    "legs": 377,
+    "touches": 265,
+    "bounce_pct": 23.4,
+    "random_touches": 262,
+    "random_bounce_pct": 21.8,
+    "p": 0.652,
+    "trade": {
+     "n": 265,
+     "win": 12,
+     "avgR": -0.607,
+     "design_R": -0.651,
+     "check_R": -0.547,
+     "p": 0.0,
+     "random_avgR": -0.318
+    }
+   },
+   "BTC": {
+    "legs": 2214,
+    "touches": 1487,
+    "bounce_pct": 32.9,
+    "random_touches": 1492,
+    "random_bounce_pct": 32.5,
+    "p": 0.826,
+    "trade": {
+     "n": 1487,
+     "win": 15,
+     "avgR": -0.632,
+     "design_R": -0.627,
+     "check_R": -0.64,
+     "p": 0.0,
+     "random_avgR": -0.615
+    }
+   },
+   "ETH": {
+    "legs": 2242,
+    "touches": 1515,
+    "bounce_pct": 32.5,
+    "random_touches": 1505,
+    "random_bounce_pct": 32.5,
+    "p": 0.977,
+    "trade": {
+     "n": 1515,
+     "win": 14,
+     "avgR": -0.58,
+     "design_R": -0.602,
+     "check_R": -0.546,
+     "p": 0.0,
+     "random_avgR": -0.602
+    }
+   }
+  },
+  "rsi": {
+   "Nifty": {
+    "oversold_days": 32,
+    "oversold_next5_avg_pct": 0.64,
+    "oversold_next5_up_pct": 69,
+    "all_days_next5_avg_pct": 0.13,
+    "all_days_next5_up_pct": 53,
+    "overbought_days": 93,
+    "overbought_next5_avg_pct": -0.1,
+    "overbought_next5_up_pct": 51,
+    "oversold_vs_all_p": 0.102,
+    "daily_long_short": {
+     "n": 5,
+     "win": 20,
+     "avg_pct": -4.44,
+     "total_pct": -21.8,
+     "dd_pct": -23.6,
+     "design_pct": -16.0,
+     "check_pct": -7.0,
+     "p": 0.244,
+     "random_median_pct": -23.5,
+     "beats_random_pct": 55,
+     "cost_total_pct": 0.2,
+     "gross_avg_pct": -4.4
+    },
+    "daily_long_only": {
+     "n": 2,
+     "win": 50,
+     "avg_pct": 3.867,
+     "total_pct": 7.5,
+     "dd_pct": -2.6,
+     "design_pct": 7.5,
+     "check_pct": null,
+     "p": 1.0,
+     "random_median_pct": 4.6,
+     "beats_random_pct": 62,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": 3.907
+    },
+    "intraday_15m": {
+     "n": 1410,
+     "win": 46,
+     "avg_pct": -0.038,
+     "total_pct": -42.8,
+     "dd_pct": -43.9,
+     "design_pct": -30.3,
+     "check_pct": -17.9,
+     "p": 0.011,
+     "random_median_pct": -45.2,
+     "beats_random_pct": 62,
+     "cost_total_pct": 56.4,
+     "gross_avg_pct": 0.002
+    }
+   },
+   "Bank Nifty": {
+    "oversold_days": 17,
+    "oversold_next5_avg_pct": 0.56,
+    "oversold_next5_up_pct": 53,
+    "all_days_next5_avg_pct": 0.18,
+    "all_days_next5_up_pct": 54,
+    "overbought_days": 93,
+    "overbought_next5_avg_pct": -0.08,
+    "overbought_next5_up_pct": 52,
+    "oversold_vs_all_p": 0.699,
+    "daily_long_short": {
+     "n": 11,
+     "win": 82,
+     "avg_pct": 2.728,
+     "total_pct": 33.0,
+     "dd_pct": -5.8,
+     "design_pct": 14.8,
+     "check_pct": 15.9,
+     "p": 0.043,
+     "random_median_pct": -24.3,
+     "beats_random_pct": 99,
+     "cost_total_pct": 0.4,
+     "gross_avg_pct": 2.768
+    },
+    "daily_long_only": {
+     "n": 5,
+     "win": 100,
+     "avg_pct": 5.905,
+     "total_pct": 33.0,
+     "dd_pct": 0,
+     "design_pct": 16.4,
+     "check_pct": 14.2,
+     "p": 0.0,
+     "random_median_pct": 10.5,
+     "beats_random_pct": 90,
+     "cost_total_pct": 0.2,
+     "gross_avg_pct": 5.945
+    },
+    "intraday_15m": {
+     "n": 1410,
+     "win": 48,
+     "avg_pct": -0.03,
+     "total_pct": -36.7,
+     "dd_pct": -41.2,
+     "design_pct": -20.0,
+     "check_pct": -20.9,
+     "p": 0.108,
+     "random_median_pct": -44.7,
+     "beats_random_pct": 75,
+     "cost_total_pct": 56.4,
+     "gross_avg_pct": 0.01
+    }
+   },
+   "BTC": {
+    "oversold_days": 72,
+    "oversold_next5_avg_pct": 1.98,
+    "oversold_next5_up_pct": 69,
+    "all_days_next5_avg_pct": 0.4,
+    "all_days_next5_up_pct": 52,
+    "overbought_days": 155,
+    "overbought_next5_avg_pct": 2.12,
+    "overbought_next5_up_pct": 61,
+    "oversold_vs_all_p": 0.056,
+    "daily_long_short": {
+     "n": 13,
+     "win": 77,
+     "avg_pct": 2.077,
+     "total_pct": -27.7,
+     "dd_pct": -73.6,
+     "design_pct": -54.3,
+     "check_pct": 58.2,
+     "p": 0.76,
+     "random_median_pct": -56.7,
+     "beats_random_pct": 62,
+     "cost_total_pct": 1.6,
+     "gross_avg_pct": 2.197
+    },
+    "daily_long_only": {
+     "n": 7,
+     "win": 86,
+     "avg_pct": 9.868,
+     "total_pct": 84.4,
+     "dd_pct": -7.7,
+     "design_pct": 60.9,
+     "check_pct": 14.6,
+     "p": 0.043,
+     "random_median_pct": 14.2,
+     "beats_random_pct": 69,
+     "cost_total_pct": 0.8,
+     "gross_avg_pct": 9.988
+    },
+    "intraday_15m": {
+     "n": 2895,
+     "win": 54,
+     "avg_pct": -0.099,
+     "total_pct": -97.0,
+     "dd_pct": -97.6,
+     "design_pct": -90.9,
+     "check_pct": -66.8,
+     "p": 0.009,
+     "random_median_pct": -97.4,
+     "beats_random_pct": 55,
+     "cost_total_pct": 347.4,
+     "gross_avg_pct": 0.021
+    }
+   },
+   "ETH": {
+    "oversold_days": 67,
+    "oversold_next5_avg_pct": 0.92,
+    "oversold_next5_up_pct": 58,
+    "all_days_next5_avg_pct": 0.3,
+    "all_days_next5_up_pct": 50,
+    "overbought_days": 148,
+    "overbought_next5_avg_pct": 1.75,
+    "overbought_next5_up_pct": 57,
+    "oversold_vs_all_p": 0.579,
+    "daily_long_short": {
+     "n": 11,
+     "win": 55,
+     "avg_pct": -3.18,
+     "total_pct": -64.6,
+     "dd_pct": -82.8,
+     "design_pct": -10.1,
+     "check_pct": -60.7,
+     "p": 0.72,
+     "random_median_pct": -60.6,
+     "beats_random_pct": 48,
+     "cost_total_pct": 1.3,
+     "gross_avg_pct": -3.06
+    },
+    "daily_long_only": {
+     "n": 6,
+     "win": 67,
+     "avg_pct": 0.857,
+     "total_pct": -9.0,
+     "dd_pct": -41.0,
+     "design_pct": 54.3,
+     "check_pct": -41.0,
+     "p": 0.918,
+     "random_median_pct": -23.0,
+     "beats_random_pct": 56,
+     "cost_total_pct": 0.7,
+     "gross_avg_pct": 0.977
+    },
+    "intraday_15m": {
+     "n": 2942,
+     "win": 55,
+     "avg_pct": -0.111,
+     "total_pct": -98.8,
+     "dd_pct": -99.3,
+     "design_pct": -92.7,
+     "check_pct": -82.9,
+     "p": 0.027,
+     "random_median_pct": -98.7,
+     "beats_random_pct": 48,
+     "cost_total_pct": 353.0,
+     "gross_avg_pct": 0.009
+    }
+   }
+  },
+  "ema": {
+   "Nifty": {
+    "daily_long_short": {
+     "n": 41,
+     "win": 29,
+     "avg_pct": 0.036,
+     "total_pct": -0.9,
+     "dd_pct": -21.7,
+     "design_pct": 22.5,
+     "check_pct": -19.1,
+     "p": 0.948,
+     "random_median_pct": 3.7,
+     "beats_random_pct": 41,
+     "cost_total_pct": 1.6,
+     "gross_avg_pct": 0.076
+    },
+    "daily_long_only": {
+     "n": 21,
+     "win": 38,
+     "avg_pct": 0.829,
+     "total_pct": 16.7,
+     "dd_pct": -11.8,
+     "design_pct": 28.2,
+     "check_pct": -8.9,
+     "p": 0.383,
+     "random_median_pct": 15.2,
+     "beats_random_pct": 55,
+     "cost_total_pct": 0.8,
+     "gross_avg_pct": 0.869
+    },
+    "intraday_15m": {
+     "n": 1087,
+     "win": 42,
+     "avg_pct": -0.013,
+     "total_pct": -13.5,
+     "dd_pct": -21.3,
+     "design_pct": -10.0,
+     "check_pct": -3.9,
+     "p": 0.302,
+     "random_median_pct": -35.7,
+     "beats_random_pct": 100,
+     "cost_total_pct": 43.5,
+     "gross_avg_pct": 0.027
+    }
+   },
+   "Bank Nifty": {
+    "daily_long_short": {
+     "n": 47,
+     "win": 30,
+     "avg_pct": -0.236,
+     "total_pct": -12.5,
+     "dd_pct": -18.9,
+     "design_pct": -8.8,
+     "check_pct": -4.1,
+     "p": 0.605,
+     "random_median_pct": 5.0,
+     "beats_random_pct": 29,
+     "cost_total_pct": 1.9,
+     "gross_avg_pct": -0.196
+    },
+    "daily_long_only": {
+     "n": 24,
+     "win": 38,
+     "avg_pct": 0.496,
+     "total_pct": 10.7,
+     "dd_pct": -10.3,
+     "design_pct": 5.7,
+     "check_pct": 4.7,
+     "p": 0.526,
+     "random_median_pct": 23.1,
+     "beats_random_pct": 33,
+     "cost_total_pct": 1.0,
+     "gross_avg_pct": 0.536
+    },
+    "intraday_15m": {
+     "n": 1048,
+     "win": 44,
+     "avg_pct": 0.012,
+     "total_pct": 11.5,
+     "dd_pct": -10.4,
+     "design_pct": 6.5,
+     "check_pct": 4.7,
+     "p": 0.471,
+     "random_median_pct": -34.5,
+     "beats_random_pct": 100,
+     "cost_total_pct": 41.9,
+     "gross_avg_pct": 0.052
+    }
+   },
+   "BTC": {
+    "daily_long_short": {
+     "n": 67,
+     "win": 28,
+     "avg_pct": 1.237,
+     "total_pct": 34.5,
+     "dd_pct": -55.3,
+     "design_pct": 8.3,
+     "check_pct": 24.2,
+     "p": 0.459,
+     "random_median_pct": -49.0,
+     "beats_random_pct": 79,
+     "cost_total_pct": 8.0,
+     "gross_avg_pct": 1.357
+    },
+    "daily_long_only": {
+     "n": 34,
+     "win": 32,
+     "avg_pct": 3.219,
+     "total_pct": 97.2,
+     "dd_pct": -41.0,
+     "design_pct": 99.4,
+     "check_pct": -1.1,
+     "p": 0.269,
+     "random_median_pct": 3.5,
+     "beats_random_pct": 77,
+     "cost_total_pct": 4.1,
+     "gross_avg_pct": 3.339
+    },
+    "intraday_15m": {
+     "n": 8094,
+     "win": 24,
+     "avg_pct": -0.108,
+     "total_pct": -100.0,
+     "dd_pct": -100.0,
+     "design_pct": -99.7,
+     "check_pct": -96.3,
+     "p": 0.0,
+     "random_median_pct": -100.0,
+     "beats_random_pct": 0,
+     "cost_total_pct": 971.3,
+     "gross_avg_pct": 0.012
+    }
+   },
+   "ETH": {
+    "daily_long_short": {
+     "n": 65,
+     "win": 28,
+     "avg_pct": 0.713,
+     "total_pct": -27.6,
+     "dd_pct": -82.9,
+     "design_pct": -80.2,
+     "check_pct": 265.5,
+     "p": 0.733,
+     "random_median_pct": -67.8,
+     "beats_random_pct": 73,
+     "cost_total_pct": 7.8,
+     "gross_avg_pct": 0.833
+    },
+    "daily_long_only": {
+     "n": 33,
+     "win": 30,
+     "avg_pct": 2.099,
+     "total_pct": 21.1,
+     "dd_pct": -44.4,
+     "design_pct": -33.1,
+     "check_pct": 81.0,
+     "p": 0.525,
+     "random_median_pct": -38.5,
+     "beats_random_pct": 73,
+     "cost_total_pct": 4.0,
+     "gross_avg_pct": 2.219
+    },
+    "intraday_15m": {
+     "n": 7837,
+     "win": 26,
+     "avg_pct": -0.087,
+     "total_pct": -100.0,
+     "dd_pct": -100.0,
+     "design_pct": -99.5,
+     "check_pct": -90.8,
+     "p": 0.0,
+     "random_median_pct": -100.0,
+     "beats_random_pct": 0,
+     "cost_total_pct": 940.4,
+     "gross_avg_pct": 0.033
+    }
+   }
+  },
+  "sma": {
+   "Nifty": {
+    "long_only": {
+     "n": 3,
+     "win": 33,
+     "avg_pct": 6.763,
+     "total_pct": 19.0,
+     "dd_pct": -5.1,
+     "design_pct": 25.4,
+     "check_pct": -5.1,
+     "p": 0.382,
+     "random_median_pct": 28.4,
+     "beats_random_pct": 34,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": 6.803
+    },
+    "long_short": {
+     "n": 5,
+     "win": 20,
+     "avg_pct": 1.898,
+     "total_pct": 6.5,
+     "dd_pct": -11.1,
+     "design_pct": 19.7,
+     "check_pct": -11.1,
+     "p": 0.723,
+     "random_median_pct": 24.8,
+     "beats_random_pct": 17,
+     "cost_total_pct": 0.2,
+     "gross_avg_pct": 1.938
+    },
+    "buy_hold_pct": 26.7,
+    "golden_crosses": [
+     [
+      "2023-06-01",
+      4.4
+     ],
+     [
+      "2025-06-05",
+      -0.6
+     ]
+    ],
+    "death_crosses": [
+     [
+      "2023-04-11",
+      9.0
+     ],
+     [
+      "2025-01-17",
+      2.7
+     ],
+     [
+      "2026-03-16",
+      2.7
+     ]
+    ],
+    "all_days_next60_avg_pct": 2.0,
+    "all_days_next60_up_pct": 62
+   },
+   "Bank Nifty": {
+    "long_only": {
+     "n": 3,
+     "win": 67,
+     "avg_pct": 8.32,
+     "total_pct": 25.5,
+     "dd_pct": -2.3,
+     "design_pct": 21.6,
+     "check_pct": 3.2,
+     "p": 0.147,
+     "random_median_pct": 45.1,
+     "beats_random_pct": 12,
+     "cost_total_pct": 0.1,
+     "gross_avg_pct": 8.36
+    },
+    "long_short": {
+     "n": 5,
+     "win": 40,
+     "avg_pct": 3.409,
+     "total_pct": 15.7,
+     "dd_pct": -6.4,
+     "design_pct": 21.6,
+     "check_pct": -4.8,
+     "p": 0.441,
+     "random_median_pct": 34.4,
+     "beats_random_pct": 19,
+     "cost_total_pct": 0.2,
+     "gross_avg_pct": 3.449
+    },
+    "buy_hold_pct": 31.8,
+    "golden_crosses": [
+     [
+      "2025-05-08",
+      3.4
+     ]
+    ],
+    "death_crosses": [
+     [
+      "2025-02-04",
+      8.0
+     ],
+     [
+      "2026-04-15",
+      3.3
+     ]
+    ],
+    "all_days_next60_avg_pct": 2.1,
+    "all_days_next60_up_pct": 64
+   },
+   "BTC": {
+    "long_only": {
+     "n": 4,
+     "win": 75,
+     "avg_pct": 14.889,
+     "total_pct": 49.9,
+     "dd_pct": -21.1,
+     "design_pct": 89.9,
+     "check_pct": -21.1,
+     "p": 0.361,
+     "random_median_pct": 27.9,
+     "beats_random_pct": 59,
+     "cost_total_pct": 0.5,
+     "gross_avg_pct": 15.009
+    },
+    "long_short": {
+     "n": 9,
+     "win": 56,
+     "avg_pct": 0.698,
+     "total_pct": -29.0,
+     "dd_pct": -55.1,
+     "design_pct": 19.1,
+     "check_pct": -40.4,
+     "p": 0.946,
+     "random_median_pct": -57.7,
+     "beats_random_pct": 61,
+     "cost_total_pct": 1.1,
+     "gross_avg_pct": 0.818
+    },
+    "buy_hold_pct": 247.7,
+    "golden_crosses": [
+     [
+      "2023-02-07",
+      20.2
+     ],
+     [
+      "2023-10-30",
+      22.1
+     ],
+     [
+      "2024-10-28",
+      34.8
+     ],
+     [
+      "2025-05-22",
+      5.1
+     ]
+    ],
+    "death_crosses": [
+     [
+      "2023-09-12",
+      43.9
+     ],
+     [
+      "2024-08-10",
+      -0.5
+     ],
+     [
+      "2025-04-07",
+      31.7
+     ],
+     [
+      "2025-11-16",
+      1.4
+     ]
+    ],
+    "all_days_next60_avg_pct": 7.5,
+    "all_days_next60_up_pct": 57
+   },
+   "ETH": {
+    "long_only": {
+     "n": 4,
+     "win": 50,
+     "avg_pct": 1.364,
+     "total_pct": -13.3,
+     "dd_pct": -44.2,
+     "design_pct": -27.6,
+     "check_pct": 19.7,
+     "p": 0.924,
+     "random_median_pct": -26.9,
+     "beats_random_pct": 55,
+     "cost_total_pct": 0.5,
+     "gross_avg_pct": 1.484
+    },
+    "long_short": {
+     "n": 9,
+     "win": 44,
+     "avg_pct": -2.622,
+     "total_pct": -43.8,
+     "dd_pct": -67.0,
+     "design_pct": -60.7,
+     "check_pct": 43.0,
+     "p": 0.753,
+     "random_median_pct": -62.8,
+     "beats_random_pct": 61,
+     "cost_total_pct": 1.1,
+     "gross_avg_pct": -2.502
+    },
+    "buy_hold_pct": 53.0,
+    "golden_crosses": [
+     [
+      "2023-02-09",
+      23.6
+     ],
+     [
+      "2023-11-21",
+      27.9
+     ],
+     [
+      "2024-12-05",
+      -24.0
+     ],
+     [
+      "2025-07-01",
+      81.9
+     ]
+    ],
+    "death_crosses": [
+     [
+      "2023-09-01",
+      11.5
+     ],
+     [
+      "2024-08-08",
+      -9.7
+     ],
+     [
+      "2025-03-01",
+      -19.1
+     ],
+     [
+      "2025-11-30",
+      -5.7
+     ]
+    ],
+    "all_days_next60_avg_pct": 5.4,
+    "all_days_next60_up_pct": 55
+   }
+  },
+  "st": {
+   "Nifty": {
+    "daily_long_short": {
+     "n": 35,
+     "win": 29,
+     "avg_pct": -0.76,
+     "total_pct": -25.5,
+     "dd_pct": -40.3,
+     "design_pct": -3.5,
+     "check_pct": -22.8,
+     "p": 0.261,
+     "random_median_pct": -2.0,
+     "beats_random_pct": 15,
+     "cost_total_pct": 1.4,
+     "gross_avg_pct": -0.72,
+     "flips": 35,
+     "losing_flips_pct": 71
+    },
+    "intraday_15m": {
+     "n": 1793,
+     "win": 43,
+     "avg_pct": -0.03,
+     "total_pct": -43.0,
+     "dd_pct": -47.3,
+     "design_pct": -33.7,
+     "check_pct": -14.0,
+     "p": 0.009,
+     "random_median_pct": -52.7,
+     "beats_random_pct": 86,
+     "cost_total_pct": 71.7,
+     "gross_avg_pct": 0.01,
+     "flips": 1793,
+     "losing_flips_pct": 57,
+     "gross_total_sum_pct": 17.7,
+     "cost_sum_pct": 71.7
+    }
+   },
+   "Bank Nifty": {
+    "daily_long_short": {
+     "n": 31,
+     "win": 29,
+     "avg_pct": -1.299,
+     "total_pct": -35.6,
+     "dd_pct": -45.9,
+     "design_pct": -32.3,
+     "check_pct": -4.8,
+     "p": 0.122,
+     "random_median_pct": 3.9,
+     "beats_random_pct": 5,
+     "cost_total_pct": 1.2,
+     "gross_avg_pct": -1.259,
+     "flips": 31,
+     "losing_flips_pct": 71
+    },
+    "intraday_15m": {
+     "n": 1748,
+     "win": 43,
+     "avg_pct": -0.029,
+     "total_pct": -41.6,
+     "dd_pct": -44.7,
+     "design_pct": -24.7,
+     "check_pct": -22.4,
+     "p": 0.055,
+     "random_median_pct": -53.4,
+     "beats_random_pct": 89,
+     "cost_total_pct": 69.9,
+     "gross_avg_pct": 0.011,
+     "flips": 1748,
+     "losing_flips_pct": 57,
+     "gross_total_sum_pct": 19.6,
+     "cost_sum_pct": 69.9
+    }
+   },
+   "BTC": {
+    "daily_long_short": {
+     "n": 40,
+     "win": 25,
+     "avg_pct": -1.453,
+     "total_pct": -63.4,
+     "dd_pct": -68.9,
+     "design_pct": -35.0,
+     "check_pct": -43.8,
+     "p": 0.547,
+     "random_median_pct": -46.0,
+     "beats_random_pct": 38,
+     "cost_total_pct": 4.8,
+     "gross_avg_pct": -1.333,
+     "flips": 40,
+     "losing_flips_pct": 75
+    },
+    "intraday_15m": {
+     "n": 5437,
+     "win": 31,
+     "avg_pct": -0.106,
+     "total_pct": -99.8,
+     "dd_pct": -99.8,
+     "design_pct": -96.3,
+     "check_pct": -95.2,
+     "p": 0.0,
+     "random_median_pct": -99.9,
+     "beats_random_pct": 75,
+     "cost_total_pct": 652.4,
+     "gross_avg_pct": 0.014,
+     "flips": 5437,
+     "losing_flips_pct": 69,
+     "gross_total_sum_pct": 77.6,
+     "cost_sum_pct": 652.4
+    }
+   },
+   "ETH": {
+    "daily_long_short": {
+     "n": 35,
+     "win": 46,
+     "avg_pct": 0.894,
+     "total_pct": -14.3,
+     "dd_pct": -64.0,
+     "design_pct": -34.3,
+     "check_pct": 30.4,
+     "p": 0.752,
+     "random_median_pct": -71.1,
+     "beats_random_pct": 74,
+     "cost_total_pct": 4.2,
+     "gross_avg_pct": 1.014,
+     "flips": 35,
+     "losing_flips_pct": 54
+    },
+    "intraday_15m": {
+     "n": 5326,
+     "win": 33,
+     "avg_pct": -0.06,
+     "total_pct": -98.6,
+     "dd_pct": -98.7,
+     "design_pct": -92.8,
+     "check_pct": -80.3,
+     "p": 0.028,
+     "random_median_pct": -99.9,
+     "beats_random_pct": 98,
+     "cost_total_pct": 639.1,
+     "gross_avg_pct": 0.06,
+     "flips": 5326,
+     "losing_flips_pct": 67,
+     "gross_total_sum_pct": 317.8,
+     "cost_sum_pct": 639.1
+    }
+   }
+  },
+  "cpr": {
+   "Nifty": {
+    "days": 1112,
+    "trend_day_pct_all": 22.1,
+    "narrow_days": 255,
+    "trend_day_pct_after_narrow": 24.3,
+    "trend_day_pct_after_quiet_prev_day": 24.8,
+    "narrow_vs_all_p": 0.45,
+    "narrow_day_range_vs_20d_avg": 0.96,
+    "trade": {
+     "n": 255,
+     "win": 35,
+     "avgR": -0.294,
+     "design_R": -0.312,
+     "check_R": -0.266,
+     "p": 0.005,
+     "random_avgR": -0.105
+    }
+   },
+   "Bank Nifty": {
+    "days": 1112,
+    "trend_day_pct_all": 20.5,
+    "narrow_days": 253,
+    "trend_day_pct_after_narrow": 24.1,
+    "trend_day_pct_after_quiet_prev_day": 22.1,
+    "narrow_vs_all_p": 0.205,
+    "narrow_day_range_vs_20d_avg": 0.93,
+    "trade": {
+     "n": 253,
+     "win": 34,
+     "avgR": -0.07,
+     "design_R": -0.253,
+     "check_R": 0.214,
+     "p": 0.61,
+     "random_avgR": -0.265
+    }
+   },
+   "BTC": {
+    "days": 1701,
+    "trend_day_pct_all": 13.1,
+    "narrow_days": 364,
+    "trend_day_pct_after_narrow": 12.4,
+    "trend_day_pct_after_quiet_prev_day": 15.9,
+    "narrow_vs_all_p": 0.722,
+    "narrow_day_range_vs_20d_avg": 0.92,
+    "trade": {
+     "n": 364,
+     "win": 7,
+     "avgR": -0.904,
+     "design_R": -0.617,
+     "check_R": -1.332,
+     "p": 0.001,
+     "random_avgR": -0.744
+    }
+   },
+   "ETH": {
+    "days": 1701,
+    "trend_day_pct_all": 13.5,
+    "narrow_days": 385,
+    "trend_day_pct_after_narrow": 10.6,
+    "trend_day_pct_after_quiet_prev_day": 12.8,
+    "narrow_vs_all_p": 0.13,
+    "narrow_day_range_vs_20d_avg": 0.96,
+    "trade": {
+     "n": 385,
+     "win": 9,
+     "avgR": -0.759,
+     "design_R": -0.814,
+     "check_R": -0.669,
+     "p": 0.0,
+     "random_avgR": -0.626
+    }
+   }
+  },
+  "pivot": {
+   "Nifty": {
+    "touches": 680,
+    "reversal_pct": 46.9,
+    "random_touches": 730,
+    "random_reversal_pct": 46.7,
+    "p": 0.94,
+    "trade": {
+     "n": 765,
+     "win": 35,
+     "avgR": -0.239,
+     "design_R": -0.219,
+     "check_R": -0.27,
+     "p": 0.0,
+     "random_avgR": -0.256
+    }
+   },
+   "Bank Nifty": {
+    "touches": 707,
+    "reversal_pct": 47.0,
+    "random_touches": 810,
+    "random_reversal_pct": 46.9,
+    "p": 0.986,
+    "trade": {
+     "n": 784,
+     "win": 36,
+     "avgR": -0.158,
+     "design_R": -0.162,
+     "check_R": -0.152,
+     "p": 0.001,
+     "random_avgR": -0.214
+    }
+   },
+   "BTC": {
+    "touches": 1361,
+    "reversal_pct": 45.3,
+    "random_touches": 1364,
+    "random_reversal_pct": 45.8,
+    "p": 0.769,
+    "trade": {
+     "n": 1453,
+     "win": 35,
+     "avgR": -0.292,
+     "design_R": -0.289,
+     "check_R": -0.297,
+     "p": 0.0,
+     "random_avgR": -0.315
+    }
+   },
+   "ETH": {
+    "touches": 1364,
+    "reversal_pct": 47.7,
+    "random_touches": 1376,
+    "random_reversal_pct": 49.1,
+    "p": 0.463,
+    "trade": {
+     "n": 1480,
+     "win": 39,
+     "avgR": -0.138,
+     "design_R": -0.143,
+     "check_R": -0.13,
+     "p": 0.0,
+     "random_avgR": -0.153
+    }
+   }
+  },
+  "vp": {
+   "Nifty": {
+    "days": 1106,
+    "poc_touched_pct": 46.5,
+    "random_level_touched_pct": 45.6,
+    "p": 0.67,
+    "trade": {
+     "n": 980,
+     "win": 35,
+     "avgR": -0.313,
+     "design_R": -0.242,
+     "check_R": -0.443,
+     "p": 0.0,
+     "random_avgR": -0.258
+    }
+   },
+   "Bank Nifty": {
+    "days": 1092,
+    "poc_touched_pct": 48.9,
+    "random_level_touched_pct": 48.7,
+    "p": 0.932,
+    "trade": {
+     "n": 948,
+     "win": 36,
+     "avgR": -0.263,
+     "design_R": -0.148,
+     "check_R": -0.477,
+     "p": 0.0,
+     "random_avgR": -0.154
+    }
+   },
+   "BTC": {
+    "days": 1428,
+    "poc_touched_pct": 60.1,
+    "random_level_touched_pct": 58.5,
+    "p": 0.381,
+    "trade": {
+     "n": 1368,
+     "win": 34,
+     "avgR": -0.453,
+     "design_R": -0.426,
+     "check_R": -0.5,
+     "p": 0.0,
+     "random_avgR": -0.41
+    }
+   },
+   "ETH": {
+    "days": 1430,
+    "poc_touched_pct": 60.6,
+    "random_level_touched_pct": 61.6,
+    "p": 0.565,
+    "trade": {
+     "n": 1371,
+     "win": 36,
+     "avgR": -0.299,
+     "design_R": -0.254,
+     "check_R": -0.376,
+     "p": 0.0,
+     "random_avgR": -0.299
+    }
+   }
+  }
+ }
+}
