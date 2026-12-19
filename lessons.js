@@ -291,7 +291,7 @@ window.COURSES = [
  {t:"Ranges and deviations", m:4, h:`
 <p>When a trend pauses, the first high and the first pullback low after it become the edges of a <b>range</b>. Everyone can see those two lines, so stops collect just outside them.</p>
 <figure data-fig="s_dev"></figure>
-<ol class="stg"><li><b>Range high.</b> The trend's last peak. Buy stops rest above it.</li><li><b>Range low.</b> The first pullback low. Sell stops rest below it.</li><li><b>Deviation.</b> Price trades briefly below the range low and comes back inside.</li><li><b>Reclaim.</b> Price closes back above the range low and heads for the other side.</li></ol>
+<ol class="stg"><li><b>Range high.</b> Buy stops rest above it.</li><li><b>Range low.</b> Sell stops rest below it.</li><li><b>Deviation.</b> Price slips below the low for a moment.</li><li><b>Reclaim.</b> Price closes back inside and heads for the high.</li></ol>
 <p>A <b>deviation</b> is a false break of a range edge. It triggers the stops below the low, finds no further selling, and returns. Because the stops above the range high are still untouched, the opposite edge becomes the natural target.</p>
 <h4>Deviation or real breakdown?</h4>
 <ul><li>A deviation is short: a few candles outside, then a close back inside.</li><li>A real breakdown closes outside, retests the edge from the other side and is rejected there.</li><li>You cannot tell them apart in the first candle. Wait for the close back inside.</li></ul>
@@ -299,7 +299,7 @@ window.COURSES = [
  {t:"The bullish continuation setup", m:5, h:`
 <p>This setup puts the last four chapters together. An uptrend pauses in a range, shakes out the buyers below the range low, and then resumes.</p>
 <figure data-fig="s_cont"></figure>
-<ol class="stg"><li><b>Range high forms.</b> The uptrend cools off after a strong push.</li><li><b>Range low forms.</b> The first pullback sets the floor.</li><li><b>Price fails to make a new high.</b> The second push stops short, so price turns to the low instead.</li><li><b>Deviation.</b> Price dips below the range low and sweeps the stops there. The stops above the range are still untouched.</li><li><b>Break back into the range.</b> Price closes above the last small high (a structure break) and leaves a demand zone behind.</li></ol>
+<ol class="stg"><li><b>Range high forms.</b> The uptrend takes a rest.</li><li><b>Range low forms.</b> The first pullback sets the floor.</li><li><b>Fails to make a new high.</b> Price turns and goes for the low instead.</li><li><b>Deviation.</b> Price dips below the low, takes the stops, and the stops above the range are still waiting.</li><li><b>Back in range.</b> Price breaks the last small high (MSB) and leaves a demand zone.</li></ol>
 <h4>The trade plan</h4>
 <div class="tblw"><table><tr><th>Part</th><th>Where</th></tr>
 <tr><td>Entry</td><td>A pullback into the demand zone after the break back into the range</td></tr>
@@ -312,7 +312,7 @@ window.COURSES = [
  {t:"The bearish continuation setup", m:3, h:`
 <p>The mirror image. A downtrend pauses in a range, shakes out the sellers above the range high, and then resumes lower.</p>
 <figure data-fig="s_contb"></figure>
-<ol class="stg"><li><b>Range low forms.</b> The downtrend cools off after a strong fall.</li><li><b>Range high forms.</b> The first bounce sets the ceiling.</li><li><b>Price fails to make a new low.</b> The second drop stops short, so price turns to the high instead.</li><li><b>Deviation.</b> Price pokes above the range high and sweeps the stops there.</li><li><b>Break back into the range.</b> Price closes below the last small low and leaves a supply zone behind.</li></ol>
+<ol class="stg"><li><b>Range low forms.</b> The downtrend takes a rest.</li><li><b>Range high forms.</b> The first bounce sets the ceiling.</li><li><b>Fails to make a new low.</b> Price turns and goes for the high instead.</li><li><b>Deviation.</b> Price pokes above the high, takes the stops, and the stops below the range are still waiting.</li><li><b>Back in range.</b> Price breaks the last small low (MSB) and leaves a supply zone.</li></ol>
 <p>For investors who only buy shares, this is the pattern to recognise and stay out of: a stock in a downtrend that jumps above a recent high and falls back the same week.</p>
 <ul class="kp"><li>Same five steps, inverted.</li><li>A sharp move above a range in a downtrend is more often a trap than a recovery.</li></ul>`},
  {t:"Two timeframes", m:3, h:`
