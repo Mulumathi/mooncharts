@@ -210,7 +210,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 <body>
 <header><div class="w">
   <a class="logo" href="#overview"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="var(--brand)"/><circle cx="15" cy="15" r="8.5" fill="#fff"/><circle cx="12" cy="12.5" r="2" fill="#c9d8fb"/><circle cx="18.5" cy="17" r="2.6" fill="#c9d8fb"/><circle cx="13" cy="19" r="1.2" fill="#c9d8fb"/></svg>Mooncharts</a>
-  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#stocks">Stocks</a><a href="#options">Options</a><a href="#futures">Futures</a><a href="#screeners">Screeners</a><a href="#learn">Learn</a><a href="#unlearn">Unlearn</a></nav>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#stocks">Stocks</a><a href="#cases">Case Files</a><a href="#options">Options</a><a href="#futures">Futures</a><a href="#screeners">Screeners</a><a href="#learn">Learn</a><a href="#unlearn">Unlearn</a></nav>
   <div class="feed" id="feed"><i></i><span>Loading feed</span></div>
 </div></header>
 
@@ -346,6 +346,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
   </div>
 </section>
 <section id="v-unlearn" hidden></section>
+<section id="v-cases" hidden></section>
 </main>
 
 <footer><div class="w"><b>Mooncharts</b>
@@ -358,6 +359,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 <script src="unlearn_tested.js?v=4"></script>
 <script src="unlearn_data.js?v=4"></script>
 <script src="unlearn.js?v=4"></script>
+<script src="casefiles.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -871,9 +873,9 @@ function learnRoute(h){const m=/^learn-([a-z]+)-(\d+)$/.exec(h),c=m&&CO.find(x=>
 const ULMOVED=['busted','unlearn'];let ulTab='indicators';
 function ulRoute(h){if(window.unlearnRoute)unlearnRoute(h)}
 /* ---------- routing and events ---------- */
-const VIEWS=['overview','stocks','options','futures','screeners','learn','unlearn'];const TITLE0=document.title;
-function route(){let h=location.hash.slice(1);if(h==='levels')h='stocks';const c0=/^learn-(busted|unlearn)-/.test(h),v=h.startsWith('unlearn')?'unlearn':h.startsWith('learn')?'learn':VIEWS.includes(h)?h:'overview';if(v==='learn')learnRoute(h);if(v==='unlearn')ulRoute(h);else document.title=TITLE0;
- for(const n of VIEWS)$('v-'+n).hidden=n!==v;document.querySelector('.band .top').hidden=v!=='overview';document.querySelector('.band').style.paddingTop=v==='overview'?'':'20px';document.querySelector('.band').hidden=v==='learn'||v==='unlearn';document.querySelectorAll('nav[aria-label=Sections] a').forEach(a=>a.getAttribute('href')==='#'+(c0?'unlearn':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const VIEWS=['overview','stocks','cases','options','futures','screeners','learn','unlearn'];const TITLE0=document.title;
+function route(){let h=location.hash.slice(1);if(h==='levels')h='stocks';const c0=/^learn-(busted|unlearn)-/.test(h),v=h.startsWith('unlearn')?'unlearn':h.startsWith('cases')?'cases':h.startsWith('learn')?'learn':VIEWS.includes(h)?h:'overview';if(v==='learn')learnRoute(h);if(v==='unlearn')ulRoute(h);else if(v==='cases'){if(window.casesRoute)casesRoute(h)}else document.title=TITLE0;
+ for(const n of VIEWS)$('v-'+n).hidden=n!==v;document.querySelector('.band .top').hidden=v!=='overview';document.querySelector('.band').style.paddingTop=v==='overview'?'':'20px';document.querySelector('.band').hidden=v==='learn'||v==='unlearn'||v==='cases';document.querySelectorAll('nav[aria-label=Sections] a').forEach(a=>a.getAttribute('href')==='#'+(c0?'unlearn':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(D){drawMap();drawOI()}}
 function pick(id,go){cur=id;if(D.indices.some(x=>x.id===id))optId=id;save();render();if(go){location.hash='stocks';scrollTo(0,0)}}
 $('idx').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id,true)};

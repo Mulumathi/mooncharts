@@ -1,0 +1,183 @@
+/* Mooncharts · Case Files: one company at a time, investigated by The Business Inspector.
+   Educational only. No buy/sell calls, no targets. Every number shows its formula and source. */
+(function () {
+const root = document.getElementById('v-cases'); if (!root) return;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- case data ---------- */
+const CASES = [{
+  id: 'ashoka', no: 1, name: 'Ashoka Buildcon', sym: 'ASHOKA', sector: 'Construction & Infra',
+  price: '₹106', mcap: '₹2,976 Cr', date: '19 Dec 2026',
+  puzzle: ['Sales fell <span class="cg">25%</span>.', 'Profit rose <span class="cg">49%</span>. How?'],
+  teaser: 'Sales fell 25%. Profit rose 49%. How?',
+  stats: [['−25%', 'FY26 sales', 'neg'], ['+49%', 'FY26 profit', ''], ['−119', 'Q2 FY27 ₹ Cr', 'neg']],
+  clues: [
+    { src: 'P&L', q: 'Look below the profit line', wide: true, big: '₹432 Cr', bigNote: 'core profit (approx.)',
+      viz: { type: 'split', a: 83, la: 'One-time gains 83%', lb: 'Core business 17%' },
+      f: 'Core profit = Net profit − Exceptional gains = ₹2,576 − ₹2,144',
+      so: 'Most of the profit came from selling subsidiaries, not from building roads.',
+      find: 'P&L · Exceptional items' },
+    { src: 'Margins', q: 'Is the core earning less?',
+      viz: { type: 'bars', b: [['30.8%', 'FY25', 62], ['27.5%', 'FY26', 55], ['19.6%', 'Q2 FY27', 39, 1]] },
+      f: 'EBITDA margin = EBITDA ÷ Revenue = ₹2,066 ÷ ₹7,520',
+      so: 'Yes. High-margin toll roads are being sold.',
+      find: 'P&L · Operating profit before depreciation' },
+    { src: 'Balance sheet', q: 'Where did the money go?',
+      viz: { type: 'bars', b: [['₹4,910', 'Debt Sep 25', 70], ['₹2,781', 'Debt Sep 26', 40], ['₹1,822', 'Net debt', 26, 1]] },
+      f: 'Net debt = Debt − Cash = ₹2,781 − ₹959',
+      so: 'It paid down debt. Cleaner, but the earning assets are gone.',
+      find: 'Balance sheet · Borrowings, Cash & bank' },
+    { src: 'Cash flow', q: 'Is the core profit real cash?', big: '₹655 Cr', bigNote: 'cash from operations', ring: '1.5×',
+      f: 'Cash from operations ÷ Core profit = ₹655 ÷ ₹432',
+      so: 'The small core profit is real cash. The headline profit is not.',
+      find: 'Cash flow statement · line 1' },
+    { src: 'Price', q: 'Is it as cheap as it looks?',
+      viz: { type: 'bars', b: [['~1.3×', 'Headline P/E', 14], ['~7×', 'Core P/E', 70, 1]] },
+      f: 'Core P/E = Market cap ÷ Core profit = ₹2,976 ÷ ₹432',
+      so: 'Always rebuild the P/E from core profit.',
+      find: 'Market cap · Clue 01' }
+  ],
+  solved: 'Profit rose because Ashoka sold assets. The core business is shrinking, margins are falling and FY27 guidance is cut to flat to +5%. Debt is lower, but the engine is smaller.',
+  watch: ['Q3 FY27: does core profit recover without one-time items?', 'Order book ₹15,964 Cr: does it turn into sales growth?', 'More asset sales: more gains, smaller business'],
+  sources: 'FY26 audited and Q2 FY27 results (company filings); price and operating cash flow from Screener.in. Core profit is approximate: exceptional gains are taken before tax.'
+}];
+window.CASEFILES = CASES;
+
+/* ---------- styles (scoped to #v-cases) ---------- */
+const css = document.createElement('style');
+css.textContent = `
+#v-cases{margin-inline:calc(50% - 50vw);--r:#ff2d46;--r2:#ff6a3d;--cd:#111115;--ln:rgba(255,255,255,.07);--mu:#8b8b94;--tx:#f4f4f6;
+ color-scheme:dark;background:#08080a;color:var(--tx);font:15px/1.5 Inter,"Helvetica Neue",system-ui,sans-serif;min-height:80vh;
+ background-image:radial-gradient(700px 420px at 85% -80px,rgba(255,45,70,.22),transparent 70%),radial-gradient(500px 300px at -10% 300px,rgba(255,45,70,.08),transparent 70%)}
+#v-cases *{box-sizing:border-box}
+#v-cases .cw{max-width:1100px;margin:0 auto;padding:40px 20px 70px}
+#v-cases .mono{font-family:"IBM Plex Mono","DejaVu Sans Mono",ui-monospace,monospace;letter-spacing:-.02em}
+#v-cases a{color:inherit;text-decoration:none}
+#v-cases h1,#v-cases h2{color:var(--tx);margin:0;font-family:inherit}
+#v-cases .pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mu);border:1px solid var(--ln);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.02)}
+#v-cases .dot{width:7px;height:7px;border-radius:50%;background:var(--r);box-shadow:0 0 10px var(--r)}
+#v-cases .cback{font-size:13px;color:var(--mu);display:inline-block;margin-bottom:16px}
+#v-cases .cback:hover{color:var(--tx)}
+#v-cases .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:18px;align-items:end}
+#v-cases h1{font-size:56px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:14px 0 10px}
+#v-cases .meta{color:var(--mu);font-size:13px}#v-cases .meta b{color:var(--tx)}
+#v-cases .puzzle{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:26px}
+#v-cases .cg{background:linear-gradient(90deg,var(--r),var(--r2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-cases .cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#v-cases .cstat{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px}
+#v-cases .cstat .v{font-size:26px;font-weight:700}#v-cases .cstat .v.neg{color:var(--r)}
+#v-cases .cstat .k{font-size:11px;color:var(--mu);margin-top:2px}
+#v-cases .bento{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+#v-cases .c{background:linear-gradient(180deg,#141418,#0f0f12);border:1px solid var(--ln);border-radius:24px;padding:22px;position:relative;overflow:hidden}
+#v-cases .c.wide{grid-column:span 2}
+#v-cases .top{display:flex;align-items:center;gap:10px}
+#v-cases .n{font-size:12px;font-weight:700;color:var(--r);background:rgba(255,45,70,.12);border:1px solid rgba(255,45,70,.3);border-radius:8px;padding:3px 8px}
+#v-cases .src{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.12em}
+#v-cases .c h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:12px 0 14px}
+#v-cases .big{display:flex;align-items:baseline;gap:10px}
+#v-cases .big b{font-size:44px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+#v-cases .big span{font-size:12px;color:var(--mu)}
+#v-cases .fx{margin-top:14px;font-size:12.5px;color:#c9c9d1;background:rgba(255,255,255,.03);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+#v-cases .fx i{font-style:normal;color:var(--r);font-size:10px;letter-spacing:.14em;font-family:Inter,system-ui,sans-serif;font-weight:700;display:block;margin-bottom:3px}
+#v-cases .so{margin-top:14px;font-size:15px}
+#v-cases .find{margin-top:8px;font-size:12px;color:#62626b}
+#v-cases .split{display:flex;height:12px;border-radius:99px;overflow:hidden;margin-top:16px;background:#1d1d22}
+#v-cases .split .a{background:linear-gradient(90deg,var(--r),var(--r2))}#v-cases .split .b{background:#f4f4f6}
+#v-cases .leg{display:flex;gap:16px;font-size:11px;color:var(--mu);margin-top:8px}
+#v-cases .leg em{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+#v-cases .bars{display:flex;align-items:flex-end;gap:14px;height:120px;margin-top:10px}
+#v-cases .bars>div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+#v-cases .bars .col{border-radius:8px 8px 3px 3px;background:#2a2a31;margin-bottom:6px}
+#v-cases .bars .col.r{background:linear-gradient(180deg,var(--r2),var(--r))}
+#v-cases .bars b{display:block;color:var(--tx);font-size:12px;margin-bottom:4px}
+#v-cases .ring{position:absolute;right:22px;top:22px;width:84px;height:84px;border-radius:50%;background:var(--r);display:flex;align-items:center;justify-content:center}
+#v-cases .ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#121216}
+#v-cases .ring span{position:relative;font-weight:800;font-size:18px}
+#v-cases .solved{grid-column:span 2;border-radius:24px;padding:28px;color:#fff;background:radial-gradient(600px 200px at 0% 0%,rgba(255,255,255,.18),transparent),linear-gradient(120deg,#ff2d46,#c8102e 60%,#7a0a1c)}
+#v-cases .solved small{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.85}
+#v-cases .solved p{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin:8px 0 0;max-width:820px}
+#v-cases .watch{grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#v-cases .cwt{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px;font-size:14px}
+#v-cases .cwt b{display:block;font-size:11px;color:var(--r);letter-spacing:.12em;margin-bottom:6px}
+#v-cases .foot{margin-top:28px;font-size:12px;color:#62626b;text-align:center}
+#v-cases .lead{color:#b4b4bc;font-size:18px;max-width:56ch;margin:14px 0 0}
+#v-cases .srch{margin-top:28px;width:100%;max-width:520px;border:1px solid var(--ln);border-radius:999px;padding:13px 20px;background:#0f0f12;color:var(--tx);font:inherit;font-size:15px;outline:none}
+#v-cases .srch:focus{border-color:rgba(255,45,70,.5)}
+#v-cases .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+#v-cases .ccard{display:block;background:linear-gradient(180deg,#141418,#0f0f12);border:1px solid var(--ln);border-radius:22px;padding:20px;transition:border-color .15s,transform .15s}
+#v-cases .ccard:hover{border-color:rgba(255,45,70,.45);transform:translateY(-2px)}
+#v-cases .ccard .no{font-size:11px;color:var(--r);font-weight:700;letter-spacing:.12em}
+#v-cases .ccard h3{font-size:22px;letter-spacing:-.03em;margin:8px 0 4px;color:var(--tx)}
+#v-cases .ccard .sec{font-size:12px;color:var(--mu)}
+#v-cases .ccard p{margin:14px 0 0;font-size:15px;font-weight:600}
+#v-cases .ccard .go{margin-top:16px;font-size:12px;color:var(--mu)}
+#v-cases .soon{border-style:dashed;color:var(--mu);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;min-height:170px}
+#v-cases .empty{color:var(--mu);margin-top:24px}
+@media(max-width:760px){
+ #v-cases .cw{padding:26px 14px 50px}#v-cases .hero{grid-template-columns:1fr}
+ #v-cases h1{font-size:40px}#v-cases .puzzle{font-size:25px;margin-top:18px}
+ #v-cases .cstat{padding:12px;border-radius:14px}#v-cases .cstat .v{font-size:19px}
+ #v-cases .bento{grid-template-columns:1fr;gap:12px;margin-top:24px}
+ #v-cases .c.wide,#v-cases .solved,#v-cases .watch{grid-column:span 1}
+ #v-cases .c{padding:18px;border-radius:20px}#v-cases .big b{font-size:36px}
+ #v-cases .ring{width:66px;height:66px;right:18px;top:18px}#v-cases .ring span{font-size:15px}
+ #v-cases .watch{grid-template-columns:1fr}#v-cases .solved p{font-size:19px}
+ #v-cases .grid{grid-template-columns:1fr}
+}`;
+document.head.appendChild(css);
+
+/* ---------- pages ---------- */
+const no = n => '#' + String(n).padStart(3, '0');
+const viz = v => {
+  if (!v) return '';
+  if (v.type === 'split') return `<div class="split"><div class="a" style="width:${v.a}%"></div><div class="b" style="width:${100 - v.a}%"></div></div>
+    <div class="leg"><span><em style="background:var(--r)"></em>${esc(v.la)}</span><span><em style="background:#f4f4f6"></em>${esc(v.lb)}</span></div>`;
+  return `<div class="bars">${v.b.map(([val, lab, h, red]) => `<div><b class="mono">${esc(val)}</b><div class="col${red ? ' r' : ''}" style="height:${h}px"></div>${esc(lab)}</div>`).join('')}</div>`;
+};
+const clue = (k, i) => `<div class="c${k.wide ? ' wide' : ''}"><div class="top"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="src">${esc(k.src)}</span></div>
+  ${k.ring ? `<div class="ring"><span class="mono">${esc(k.ring)}</span></div>` : ''}
+  <h2>${esc(k.q)}</h2>
+  ${k.big ? `<div class="big"><b class="mono">${esc(k.big)}</b><span>${esc(k.bigNote)}</span></div>` : ''}
+  ${viz(k.viz)}
+  <div class="fx mono"><i>FORMULA</i>${esc(k.f)}</div>
+  <div class="so">${esc(k.so)}</div><div class="find">Find it → ${esc(k.find)}</div></div>`;
+
+function casePage(c) {
+  return `<div class="cw"><a class="cback" href="#cases">← All case files</a><div class="hero"><div>
+  <span class="pill"><span class="dot"></span>Case ${no(c.no)} · ${esc(c.sector)} · Solved</span>
+  <h1>${esc(c.name)}</h1>
+  <div class="meta">NSE: ${esc(c.sym)} · <b class="mono">${esc(c.price)}</b> · Mcap <b class="mono">${esc(c.mcap)}</b> · ${esc(c.date)}</div>
+  <div class="puzzle">${c.puzzle.join('<br>')}</div></div>
+  <div class="cstats">${c.stats.map(([v, k, cl]) => `<div class="cstat"><div class="v mono ${cl}">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('')}</div></div>
+  <div class="bento">${c.clues.map(clue).join('')}
+  <div class="solved"><small>CASE SOLVED</small><p>${esc(c.solved)}</p></div>
+  <div class="watch">${c.watch.map((w, i) => `<div class="cwt"><b>WATCH ${String(i + 1).padStart(2, '0')}</b>${esc(w)}</div>`).join('')}</div></div>
+  <div class="foot">Educational only · Not a buy or sell recommendation · Sources: ${esc(c.sources)}</div></div>`;
+}
+function home() {
+  return `<div class="cw"><span class="pill"><span class="dot"></span>The Business Inspector</span>
+  <h1>Case Files</h1>
+  <p class="lead">Every company, investigated. One puzzle, five clues from the annual report, each with its formula and where to find it. Then the case is solved.</p>
+  <input class="srch" id="cfQ" type="search" placeholder="Search a company or symbol" aria-label="Search case files">
+  <div class="grid" id="cfGrid"></div>
+  <div class="foot">Educational only · Not a buy or sell recommendation</div></div>`;
+}
+function grid(q) {
+  q = (q || '').trim().toLowerCase();
+  const list = CASES.filter(c => !q || c.name.toLowerCase().includes(q) || c.sym.toLowerCase().includes(q));
+  const g = document.getElementById('cfGrid');
+  g.innerHTML = list.map(c => `<a class="ccard" href="#cases-${c.id}"><div class="no">CASE ${no(c.no)}</div><h3>${esc(c.name)}</h3><div class="sec">${esc(c.sector)} · NSE: ${esc(c.sym)}</div><p>${esc(c.teaser)}</p><div class="go">Open the case →</div></a>`).join('')
+    + (q && !list.length ? '' : '<div class="ccard soon">More companies under investigation</div>');
+  const e = document.getElementById('cfEmpty'); if (e) e.remove();
+  if (q && !list.length) g.insertAdjacentHTML('afterend', `<p class="empty" id="cfEmpty">No case file for "${esc(q)}" yet.</p>`);
+}
+
+window.casesRoute = function (h) {
+  const id = h.replace(/^cases-?/, '');
+  const c = CASES.find(x => x.id === id);
+  if (c) { root.innerHTML = casePage(c); scrollTo(0, 0); document.title = c.name + ' · Case Files · Mooncharts'; return; }
+  root.innerHTML = home(); grid('');
+  document.getElementById('cfQ').oninput = e => grid(e.target.value);
+  scrollTo(0, 0); document.title = 'Case Files · The Business Inspector · Mooncharts';
+};
+})();
