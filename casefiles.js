@@ -167,6 +167,60 @@ const CASES = [{
   solved: 'The business did not break: margins rose to 26%, 62% of revenue repeats every year and profit turns into cash. What changed is speed. Growth fell from 17% a year to about 5–6%, and the price was reset for that.',
   watch: ['India licence deals: do delayed orders close?', 'Annuity growth: does it stay in double digits?', 'Debtor days near 164: do they fall?'],
   sources: 'Annual figures, price, holdings and working capital from Screener.in (18 Dec 2026); Q1 and Q2 FY27 results and concall (23 Oct 2026); FY26 annuity share and Labour Code charge from company results.'
+}, {
+  id: 'gvtd', health: 'good', no: 4, name: 'GE Vernova T&D India', sym: 'GVT&D', sector: 'Power T&D equipment',
+  price: '₹4,237', mcap: '₹1,08,488 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Loss in FY23. <span class="cg">₹1,233 Cr</span> profit in FY26.', 'Now priced at <span class="cg">75×</span> earnings. What is priced in?'],
+  teaser: 'Loss in FY23, ₹1,233 Cr profit in FY26. Now 75× earnings. What is priced in?',
+  stats: [['+45%', 'FY26 sales', ''], ['₹21.4k Cr', 'order backlog', ''], ['75×', 'P/E', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually make?', wide: true, big: '1,200 kV', bigNote: 'top voltage it supplies',
+      f: 'Business = Grid equipment: power transformers, circuit breakers, gas insulated switchgear, instrument transformers, substation automation, FACTS and HVDC',
+      so: 'It is the listed Indian arm of GE Vernova\'s Grid Solutions business, with 5 factories. Its products carry power from plants onto the grid. FY26 sales were 67% domestic and 33% exports.',
+      find: 'Company website (gevernova.com, India page) · Annual report FY26' },
+    { src: 'Margins', q: 'Where did the profit come from?',
+      viz: { type: 'bars', b: [['4%', 'FY23', 10], ['10%', 'FY24', 24], ['19%', 'FY25', 46], ['28%', 'FY26', 68, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales = ₹1,706 ÷ ₹6,206 (FY26)',
+      so: 'Margins rose 6× in three years. Old low-priced contracts rolled off, state utilities were cut to under 2% of the backlog, and exports grew.',
+      find: 'P&L · Q4 FY26 concall' },
+    { src: 'Order book', q: 'How long is the work already in hand?', big: '3.5 yrs', bigNote: 'of FY26 sales',
+      f: 'Backlog cover = Order backlog ÷ Annual sales = ₹21,440 ÷ ₹6,206',
+      so: 'Very long visibility. But new orders are lumpy: Q1 FY27 orders fell 30%, Q2 rose 52%.',
+      find: 'Q2 FY27 results presentation · concall' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '123%', bigNote: 'FCF ÷ profit',
+      viz: { type: 'bars', b: [['₹1,233', 'Net profit', 50], ['₹1,710', 'Operating cash', 70], ['₹1,521', 'Free cash', 62, 1]] },
+      f: 'Free cash flow ÷ Net profit = ₹1,521 ÷ ₹1,233 (FY26)',
+      so: 'Yes, and more. Free cash was higher than profit. Debtor days fell from 204 to 128 in three years.',
+      find: 'Cash flow statement · Balance sheet · Trade receivables' },
+    { src: 'Price', q: 'What is the market paying?',
+      viz: { type: 'bars', b: [['75×', 'P/E', 52], ['71×', 'Price ÷ FCF', 49], ['33×', 'Price ÷ Book', 23, 1]] },
+      f: 'P/E = Price ÷ TTM EPS = ₹4,237 ÷ ₹56.13',
+      so: 'A very high price. The business is excellent; the question is how much future growth is already paid for.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+44.6%', 'FY26 sales ÷ FY25 sales − 1 = ₹6,206 ÷ ₹4,292 − 1', 'Q2 FY27: +32%.', 'good'],
+      ['Order inflow', '+37%', 'FY26 orders ₹14,780 Cr vs FY25', '92% of FY26 orders were domestic.', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '57.4%', 'Net profit ÷ Equity', 'Exceptionally high.', 'good'],
+      ['ROCE', '77.4%', 'EBIT ÷ Capital employed', 'Working capital days fell from 20 to 6.', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹1,521 Cr', 'Cash from operations − Capex (FY26)', 'Above net profit.', 'good'],
+      ['FCF yield', '1.4%', 'FCF ÷ Market cap = ₹1,521 ÷ ₹1,08,488', 'Low because the price is high.', 'watch'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '75.5×', 'Price ÷ TTM EPS = ₹4,237 ÷ ₹56.13', '', 'weak'],
+      ['Price to book', '32.8×', 'Price ÷ Book value per share = ₹4,237 ÷ ₹129', '', 'weak'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '51.0%', 'Promoter shares ÷ Total shares', 'Was 75%. GE sold shares through two OFS in Sep and Nov 2024.', 'watch'],
+      ['Royalty to group', '~3%', 'Royalty & group charges ÷ Revenue (FY26, ₹190 Cr)', 'Paid to the GE parent group.', 'watch'] ] }
+  ],
+  rdcf: { fcf: '₹1,521 Cr', r: '12%', g: '+10.5%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹1,08,488 = ₹1,521 × (1 + g) ÷ (12% − g)',
+    so: 'At today\'s price, the market assumes free cash flow grows about 10.5% a year, forever. That is close to the 12% required return, so a small change in growth moves the answer a lot.',
+    note: 'Simple model: FY26 FCF, 12% required return. When implied growth is this close to the required return, the result is very sensitive.' },
+  solved: 'The business turnaround is real: margins went from 4% to 28%, free cash beats profit, debt is almost nil (₹24 Cr) and 3.5 years of orders are in hand. The open question is the price, not the business: at 75× earnings, years of growth are already paid for, and management guides margins back to the mid-20s for FY27.',
+  watch: ['Margins: do they hold near guidance (mid-20s) or above?', 'Orders: lumpy quarters (Q1 −30%, Q2 +52%)', 'Promoter: any further stake sale by GE'],
+  sources: 'Standalone annual figures, price and holdings from Screener.in (18 Dec 2026); business description from the company website (gevernova.com India page); Q2 FY27 results and concall (Oct–Nov 2026); FY26 concall (May 2026); OFS filings on NSE (Sep and Nov 2024).'
 }];
 window.CASEFILES = CASES;
 
