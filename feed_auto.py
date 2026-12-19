@@ -39,6 +39,8 @@ STOCK_COLS = ["sym", "name", "ltp", "pc", "o", "h", "l", "vol", "av", "d20", "d5
               "c5", "c21", "c63", "c250", "yh", "yl", "yc", "ph", "pl", "pcl", "fo", "sec", "pe", "pb", "roe", "roce"]
 
 M, HIST, FUND, EXP = {}, {}, {}, {}
+VIX_KEY = "NSE_INDEX|India VIX"
+VIXH, INTRA = {}, {}   # VIX one-year range (cached per day); intraday series per index
 
 def headers():
     tok = os.environ.get("UPSTOX_TOKEN", "").strip()
@@ -254,18 +256,65 @@ def chain(key, expiry, spot, step):
             "c_ltp": cm.get("ltp"), "p_ltp": pm.get("ltp"), "c_iv": cg.get("iv") or None, "p_iv": pg.get("iv") or None})
     return sorted(rows, key=lambda x: x["k"])
 
+def vix_row(x, now):
+    """India VIX now, its change, and where it sits in the past year's range."""
+    if not x or not x.get("last_price"):
+        return None
+    v = x["last_price"]; pc = v - (x.get("net_change") or 0); d = now.date().isoformat()
+    if VIXH.get("d") != d:
+        try:
+            cl = [c[4] for c in candles(VIX_KEY, now)[:250]]
+            VIXH.update(d=d, lo=min(cl), hi=max(cl), cl=cl)
+        except Exception as e:
+            print("  VIX history failed:", e); VIXH.update(d=d, cl=[])
+    cl = VIXH.get("cl") or []
+    return {"v": v, "chg": round(v - pc, 2), "chg_pct": round((v - pc) / pc * 100, 2) if pc else None,
+            "lo": VIXH.get("lo"), "hi": VIXH.get("hi"),
+            "pct": round(sum(1 for c in cl if c < v) / len(cl) * 100) if cl else None}
+
+def seed_intra(today):
+    """After a restart, keep today's intraday points from the published file."""
+    try:
+        r = requests.get(RAW + "data.json", timeout=30).json()
+        if str(r.get("updated", ""))[:10] == today:
+            for i in r.get("indices", []):
+                if i.get("intra"):
+                    INTRA[i["id"]] = i["intra"]
+    except Exception:
+        pass
+    INTRA["_d"] = today
+
+def add_intra(row, now):
+    """One point per run in market hours: time, spot, ATM straddle, total call OI, total put OI."""
+    ch = row.get("chain") or []
+    if not ch or not ((9, 15) <= (now.hour, now.minute) <= (15, 30)):
+        return
+    s = row["spot"]; atm = min(ch, key=lambda r: abs(r["k"] - s))
+    st = (atm.get("c_ltp") or 0) + (atm.get("p_ltp") or 0) if atm.get("c_ltp") and atm.get("p_ltp") else None
+    pt = [now.strftime("%H:%M"), s, round(st, 2) if st else None, sum(r["c_oi"] or 0 for r in ch), sum(r["p_oi"] or 0 for r in ch)]
+    lst = INTRA.setdefault(row["id"], [])
+    if not lst or lst[-1][0] != pt[0]:
+        lst.append(pt)
+    row["intra"] = lst[-140:]
+
 def build():
     now = datetime.now(IST); today = now.date().isoformat()
+    if INTRA.get("_d") != today:
+        INTRA.clear(); seed_intra(today)
     if not M:
         load_master()
     if not HIST:
         load_hist(now)
     ikeys = [i[3] for i in INDICES]
     fkeys = [f["key"] for u, f in M["futs"].items() if u in M["fo"] or u in ikeys]
-    q = quotes(ikeys + M["all"] + list(M["sect"].values()))
+    q = quotes(ikeys + [VIX_KEY] + M["all"] + list(M["sect"].values()))
     fq = quotes(fkeys) if fkeys else {}
     stamp = now.isoformat(timespec="seconds")
     out = {"updated": stamp, "source": "Upstox API", "indices": [], "stocks": [], "sectors": []}
+    try:
+        out["vix"] = vix_row(q.get(VIX_KEY), now)
+    except Exception as e:
+        print("  VIX failed:", e)
     for id_, name, exch, key, step in INDICES:
         try:
             x = q[key]; row = {"id": id_, "name": name, "exch": exch, "step": step, "spot": x["last_price"]}
@@ -275,6 +324,7 @@ def build():
                 end = datetime.fromisoformat(exp + "T15:30:00").replace(tzinfo=IST)
                 dte = max(0.05, round((end - now).total_seconds() / 86400, 2))
             row.update(expiry=exp, dte=dte, chain=chain(key, exp, x["last_price"], step) if exp else [])
+            add_intra(row, now)
             out["indices"].append(row)
         except Exception as e:
             print(f"  skipped {name}: {e}")

@@ -165,7 +165,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 .oc tr.sp td span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px}
 .pt td,.pt th{text-align:right}.pt td:first-child,.pt th:first-child{text-align:left}
 @media(max-width:600px){#opRead .big{font-size:17px}.oc th,.oc td{padding:8px 6px}}
-.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;margin-top:16px;background:var(--bg)}
+.meters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;margin-top:16px;background:var(--bg)}
 .mt{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}.mt:last-child{border:0}
 .fig .wd{font:600 24px var(--disp);letter-spacing:-.01em}.mt .lb{font-size:13px;color:var(--mut);font-weight:500}.fig{font:600 26px var(--mono);letter-spacing:-.02em}
 .mt p{margin:0;font-size:14px;line-height:1.55;color:var(--mut)}.mt p strong{font-weight:600;color:var(--ink)}.mt p strong.up{color:var(--up)}.mt p strong.dn{color:var(--dn)}
@@ -178,6 +178,20 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 .oc td,.pt td,.rk b,.rs span{font-family:var(--mono);font-weight:500}.oc td.k{font-weight:600}
 @media(max-width:1000px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.mt:nth-child(2){border-right:0}.mt:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:600px){.meters{grid-template-columns:minmax(0,1fr)}.mt{border-right:0;border-bottom:1px solid var(--line)}}
+.gz i.zv{background:linear-gradient(to right,color-mix(in srgb,var(--up) 35%,var(--bg)),var(--line),color-mix(in srgb,var(--dn) 35%,var(--bg)));border-radius:4px}
+.sub2 button{min-height:32px;font-size:13px}.seg .fit{font-size:11px;font-weight:600;color:var(--up);margin-left:4px}.seg button[aria-pressed=true] .fit{color:#d7f5e3}
+.stb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin-top:6px}
+.stx{margin:0 0 12px;font-size:15px}.legs{margin-bottom:14px}.legs td,.legs th{padding:8px 10px}.legs td{font-family:var(--mono);font-weight:500}.legs td:first-child{font-family:var(--disp)}
+.by,.sl{font-size:12px;font-weight:600;padding:2px 7px;border-radius:4px;margin-right:4px}.by{background:light-dark(#dff3e7,#123524);color:var(--up)}.sl{background:light-dark(#fbe3e3,#3d1518);color:var(--dn)}
+.sn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:0 0 12px}.sn dt{font-size:12.5px;color:var(--mut)}.sn dd{margin:2px 0 0;font:600 17px var(--mono)}
+.warn{margin:0 0 10px;padding:10px 12px;border-left:3px solid var(--warn);background:light-dark(#fdf3df,#2a2210);font-size:14px}
+.ig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.ih{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:4px}.ih>span{color:var(--mut);font-size:13px}.ih span.up{color:var(--up)}.ih span.dn{color:var(--dn)}
+@media(max-width:1100px){.meters{grid-template-columns:repeat(3,minmax(0,1fr))}.mt{border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.meters{grid-template-columns:minmax(0,1fr)}.mt{border-right:0}}
+@media(max-width:800px){.stb,.ig{grid-template-columns:minmax(0,1fr)}.sn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pk{border-left:3px solid var(--brand);padding:2px 0 2px 16px;margin:4px 0 18px}.pk .lb{font-size:13px;color:var(--mut)}.pk h4{font:600 24px var(--disp);margin:2px 0 8px}
+.pk ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--mut)}.pk ul b{color:var(--ink);font-weight:500}.back{margin:-6px 0 16px}
+.other{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.other .lb{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -225,6 +239,10 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
   <div class="chips" id="chipsO"></div>
   <div class="card" id="opRead"></div>
   <div class="meters" id="opMeters"></div>
+  <div class="card" style="margin-top:16px"><h3>Strategy for today <small id="stSub">strikes and prices picked from the live chain</small></h3>
+    <div id="stPick"></div><div class="stb" id="stBody"></div>
+    <div class="other"><span class="lb">Compare with another strategy</span><div class="chips seg" id="stGrp"></div><div class="chips seg sub2" id="stList"></div></div></div>
+  <div class="card" style="margin-top:16px"><h3>Through the day <small>every 3 minutes</small></h3><div id="intra"></div></div>
   <div class="card" style="margin-top:16px"><h3>Open interest <small><span class="kc"></span>Calls <span class="kp"></span>Puts</small></h3>
     <div class="chips seg" id="oiMode"><button data-m="oi" aria-pressed="true">Total</button><button data-m="chg" aria-pressed="false">Added today</button></div>
     <div id="oi"></div></div>
@@ -430,6 +448,84 @@ let O=null,opMode='oi',chMode='near';
 const sc=v=>num(v)?(v>0?'+':v<0?'−':'')+cmp(Math.abs(v)):'–';
 function nearest(rows,side,S,T,tgt){let best=null;for(const r of rows){const call=side==='c';if(call?r.k<=S:r.k>=S)continue;const iv=r[side+'_iv'],ltp=r[side+'_ltp'];if(!num(iv)||!(iv>0)||!num(ltp))continue;
  const g=bs(S,r.k,T,.065,iv/100);if(!g)continue;const d=Math.abs(call?g.c.delta:g.p.delta);if(!best||Math.abs(d-tgt)<Math.abs(best.d-tgt))best={k:r.k,d,ltp}}return best}
+/* ---------- strategies ---------- */
+let stG=null,stK=null,stAuto=null;
+const STRATS=[
+ ['range','sstr','Short straddle','Sell the ATM call and put. Earns the most if price stays near this strike; loses fast on a big move either way.'],
+ ['range','sstg','Short strangle','Sell an out-of-the-money call and put. Wider room than a straddle, smaller premium, loss still open on both sides.'],
+ ['range','ic','Iron condor','A short strangle with cheaper options bought further out. Loss is capped on both sides, so margin is lower.'],
+ ['range','ifly','Iron butterfly','A short straddle with protection bought on both sides. Higher premium than a condor, narrower profit zone.'],
+ ['bull','lc','Long call','Buy the ATM call. Gains if price rises enough before expiry; time decay works against you every day.'],
+ ['bull','bcs','Bull call spread','Buy the ATM call, sell a higher call. Cheaper than a plain call; profit is capped at the higher strike.'],
+ ['bull','bps','Bull put spread','Sell a put below the price, buy a lower put. Collects premium if price stays above the sold strike.'],
+ ['bear','lp','Long put','Buy the ATM put. Gains if price falls enough before expiry; time decay works against you.'],
+ ['bear','bpsd','Bear put spread','Buy the ATM put, sell a lower put. Cheaper than a plain put; profit is capped at the lower strike.'],
+ ['bear','bcsc','Bear call spread','Sell a call above the price, buy a higher call. Collects premium if price stays below the sold strike.'],
+ ['move','lstr','Long straddle','Buy the ATM call and put. Needs a move bigger than the premium paid, in either direction.'],
+ ['move','lstg','Long strangle','Buy an out-of-the-money call and put. Cheaper than a straddle, but needs an even bigger move.']];
+const GRP={range:'Range-bound',bull:'Bullish',bear:'Bearish',move:'Big move'};
+function autoPick(ctx,tilt,vix){const v=vix&&num(vix.v)?vix.v:null,why=[];
+ if(tilt==='bull')why.push(`Put-call ratio ${f(ctx.pcr)} is above 1.2: writers are defending a floor.`);
+ else if(tilt==='bear')why.push(`Put-call ratio ${f(ctx.pcr)} is below 0.7: writers are capping the upside.`);
+ else why.push(`Put-call ratio ${f(ctx.pcr)} is balanced: no side in control, so a range is more likely than a trend.`);
+ if(ctx.mp&&ctx.mc)why.push(`Writers' walls at ${f(ctx.mp,0)} and ${f(ctx.mc,0)}${ctx.st?`; the market prices a move of ±${f(ctx.st,0)}`:''}.`);
+ if(v!=null)why.push(v>=20?`India VIX ${f(v)} is high: moves are large, so only capped-risk trades are shown.`:v<11?`India VIX ${f(v)} is very low: options are cheap, so buying a move costs little.`:`India VIX ${f(v)}: option prices are normal.`);
+ let k=tilt==='bull'?'bps':tilt==='bear'?'bcsc':v!=null&&v<11?'lstr':'ic';
+ const why2={bps:'A bull put spread earns if price simply stays above the sold put, with the loss capped.',bcsc:'A bear call spread earns if price simply stays below the sold call, with the loss capped.',lstr:'A long straddle gains from a big move in either direction; cheap options make it cheaper to try.',ic:'An iron condor earns if price stays inside the walls, with the loss capped on both sides.'}[k];
+ return{k,g:STRATS.find(s=>s[1]===k)[0],why,why2}}
+function legsOf(id,ctx){const{atm,kc15,kp15,kc25,kp25,step,row,st}=ctx,L=(t,k,sd)=>{const r=row(k);const px=r&&r[t+'_ltp'];return num(px)?{t,k,sd,px}:null},w=4*step,fw=Math.max(step,Math.round((st||4*step)/step)*step);
+ const m={sstr:[L('c',atm,-1),L('p',atm,-1)],sstg:[L('c',kc15,-1),L('p',kp15,-1)],ic:(()=>{const sc=ctx.mc&&ctx.mc>=ctx.S+(st||0)?ctx.mc:kc15,sp=ctx.mp&&ctx.mp<=ctx.S-(st||0)?ctx.mp:kp15;return[L('c',sc,-1),L('p',sp,-1),L('c',sc+w,1),L('p',sp-w,1)]})(),
+  ifly:[L('c',atm,-1),L('p',atm,-1),L('c',atm+fw,1),L('p',atm-fw,1)],lc:[L('c',atm,1)],bcs:[L('c',atm,1),L('c',kc25,-1)],bps:[L('p',kp25,-1),L('p',kp25-w,1)],
+  lp:[L('p',atm,1)],bpsd:[L('p',atm,1),L('p',kp25,-1)],bcsc:[L('c',kc25,-1),L('c',kc25+w,1)],lstr:[L('c',atm,1),L('p',atm,1)],lstg:[L('c',kc25,1),L('p',kp25,1)]}[id];
+ return m&&m.every(Boolean)?m:null}
+function payoff(legs,x){let v=0;for(const l of legs)v+=l.sd*((l.t==='c'?Math.max(0,x-l.k):Math.max(0,l.k-x))-l.px);return v}
+function analyse(legs,ctx){const{S,iv,T,lot,st}=ctx,em=Math.max(st||0,S*.012),ks=legs.map(l=>l.k),lo=Math.min(S-2.6*em,Math.min(...ks)-em*.6),hi=Math.max(S+2.6*em,Math.max(...ks)+em*.6),n=400,xs=[],ys=[];
+ for(let i=0;i<=n;i++){const x=lo+(hi-lo)*i/n;xs.push(x);ys.push(payoff(legs,x)*lot)}
+ const sl=(payoff(legs,hi+1)-payoff(legs,hi)),sr=(payoff(legs,lo-1)-payoff(legs,lo));
+ const kv=legs.map(l=>payoff(legs,l.k)*lot),mx=Math.max(...ys,...kv),mn=Math.min(...ys,...kv),be=[];for(let i=1;i<=n;i++)if((ys[i-1]<0)!==(ys[i]<0)){const t=ys[i-1]/(ys[i-1]-ys[i]);be.push(xs[i-1]+t*(xs[i]-xs[i-1]))}
+ const net=legs.reduce((a,l)=>a-l.sd*l.px,0)*lot,sig=(iv||12)/100*Math.sqrt(T),cdf=x=>x<=0?0:N(Math.log(x/S)/sig+sig/2);
+ let pp=0;for(let i=0;i<n;i++)if((ys[i]+ys[i+1])/2>0)pp+=cdf(xs[i+1])-cdf(xs[i]);if(ys[0]>0)pp+=cdf(lo);if(ys[n]>0)pp+=1-cdf(hi);
+ return{xs,ys,lo,hi,maxP:sl>1e-9||sr>1e-9?Infinity:mx,maxL:sl<-1e-9||sr<-1e-9?-Infinity:mn,be,net,pp}}
+function strategies(I,c,ctx,tilt,vix){
+ const ap=autoPick(ctx,tilt,vix),key=I.id+D.updated;if(stAuto!==key){stAuto=key;stG=ap.g;stK=ap.k}
+ const list=STRATS.filter(s=>s[0]===stG);if(!stK||!list.some(s=>s[1]===stK))stK=list[0][1];
+ const isAuto=stK===ap.k,AN=STRATS.find(s=>s[1]===ap.k)[2];
+ $('stPick').innerHTML=`<div class="pk"><span class="lb">Today's setup for ${esc(I.name)}</span><h4>${AN}</h4><ul>${ap.why.map(x=>`<li>${x}</li>`).join('')}<li><b>${ap.why2}</b></li></ul></div>`+(isAuto?'':`<button class="btn back" id="stBack">Back to today's setup: ${AN}</button>`);
+ $('stGrp').innerHTML=Object.entries(GRP).map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===stG}">${n}</button>`).join('');
+ $('stList').innerHTML=list.map(s=>`<button data-k="${s[1]}" aria-pressed="${s[1]===stK}">${s[2]}</button>`).join('');
+ const S0=STRATS.find(s=>s[1]===stK),legs=legsOf(stK,ctx);
+ if(!legs){$('stBody').innerHTML='<p class="mut">Prices for these strikes are not in the feed.</p>';return}
+ const a=analyse(legs,ctx),u=ctx.lotTxt,mon=v=>v===Infinity?'Unlimited':v===-Infinity?'Unlimited':'₹'+f(Math.abs(v),0);
+ const sell=legs.some(l=>l.sd<0)&&a.net>0,warn=vix&&vix.v>=20&&sell?`<p class="warn">India VIX is ${f(vix.v)}, at or above 20. Moves are large in this zone, so selling options carries more risk.</p>`:'';
+ $('stBody').innerHTML=`<div class="stl"><p class="stx">${S0[3]}</p>
+  <table class="legs"><thead><tr><th>Leg</th><th>Strike</th><th>Price</th></tr></thead><tbody>${legs.map(l=>`<tr><td><span class="${l.sd>0?'by':'sl'}">${l.sd>0?'Buy':'Sell'}</span> ${l.t==='c'?'Call':'Put'}</td><td>${f(l.k,0)}</td><td>₹${f(l.px)}</td></tr>`).join('')}</tbody></table>
+  <dl class="sn"><div><dt>${a.net>=0?'You receive':'You pay'}</dt><dd>₹${f(Math.abs(a.net),0)}</dd></div><div><dt>Max profit</dt><dd class="up">${mon(a.maxP)}</dd></div><div><dt>Max loss</dt><dd class="dn">${mon(a.maxL)}</dd></div><div><dt>Breakeven</dt><dd>${a.be.length?a.be.map(x=>f(x,0)).join(' · '):'–'}</dd></div><div><dt>Chance of profit</dt><dd>≈ ${f(a.pp*100,0)}%</dd></div></dl>
+  ${warn}<p class="mut sm" style="margin:0">${u}. At last traded prices, held to expiry, before charges. Chance of profit uses ATM IV ${f(ctx.iv,1)}%. An example of how the strategy works, not a recommendation.</p></div><div class="stc" id="stChart"></div>`;
+ drawPay(a,ctx)}
+function drawPay(a,ctx){const el=$('stChart');if(!el)return;const W=el.clientWidth||600,H=260,l=58,r=12,t=14,b=28,{xs,ys,lo,hi}=a,S=ctx.S;
+ const ymx=Math.max(...ys),ymn=Math.min(...ys),pad=(ymx-ymn)*.08||1,yh=ymx+pad,yl=ymn-pad,X=x=>l+(x-lo)/(hi-lo)*(W-l-r),Y=v=>t+(yh-v)/(yh-yl)*(H-t-b),y0=Y(0);
+ const pts=xs.map((x,i)=>X(x).toFixed(1)+','+Y(ys[i]).toFixed(1)).join(' '),area=`${X(lo)},${y0} ${pts} ${X(hi)},${y0}`,id='c'+Math.random().toString(36).slice(2,7);
+ let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Profit and loss at expiry"><defs><clipPath id="${id}u"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="${id}d"><rect x="0" y="${y0}" width="${W}" height="${H}"/></clipPath></defs>`;
+ g+=`<polygon points="${area}" clip-path="url(#${id}u)" class="fs" opacity=".16"/><polygon points="${area}" clip-path="url(#${id}d)" class="fr" opacity=".14"/>`;
+ g+=`<line x1="${l}" x2="${W-r}" y1="${y0}" y2="${y0}" stroke="var(--mut)"/><polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ for(const v of[ymx,ymn])if(Math.abs(v)>1)g+=`<text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v>0?'+':'−'}${cmp(Math.abs(v))}</text>`;
+ g+=`<text x="${l-6}" y="${y0+4}" text-anchor="end">0</text>`;
+ const xs2=X(S);g+=`<line x1="${xs2}" x2="${xs2}" y1="${t}" y2="${H-b}" stroke="var(--brand)" stroke-dasharray="4 3"/><text x="${xs2}" y="${H-8}" text-anchor="middle" style="fill:var(--brand);font-weight:600">Spot ${f(S,0)}</text>`;
+ for(const x of a.be){if(Math.abs(X(x)-xs2)<70)continue;g+=`<text x="${X(x)}" y="${H-8}" text-anchor="middle">${f(x,0)}</text><line x1="${X(x)}" x2="${X(x)}" y1="${y0-4}" y2="${y0+4}" stroke="var(--ink)"/>`}
+ el.innerHTML=g+'</svg>'}
+function drawIntra(I){const el=$('intra');if(!el)return;const d=(I&&I.intra)||[];
+ if(d.length<2){el.innerHTML='<p class="mut" style="margin:0">Fills in every 3 minutes while the market is open, 9:15 to 3:30 IST. Check back during market hours.</p>';return}
+ const W=el.clientWidth||600,sm=W<640,cw=sm?W:(W-24)/2,H=200;
+ const one=(ttl,series,fmt,note)=>{const l=52,r=10,t=10,b=24,all=series.flatMap(s=>s.v.filter(num)),mx=Math.max(...all),mn=Math.min(...all),p=(mx-mn)*.1||1,hi=mx+p,lo=mn-p,X=i=>l+i/(d.length-1)*(cw-l-r),Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);
+  let g=`<div class="ich"><div class="ih"><b>${ttl}</b><span>${note}</span></div><svg viewBox="0 0 ${cw} ${H}" height="${H}">`;
+  for(const v of[hi-p,lo+p])g+=`<line x1="${l}" x2="${cw-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  for(const s of series)g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2" points="${s.v.map((v,i)=>num(v)?X(i).toFixed(1)+','+Y(v).toFixed(1):'').filter(Boolean).join(' ')}"/>`;
+  const k=Math.max(1,Math.floor(d.length/4));d.forEach((p,i)=>{if(i%k===0||i===d.length-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i===d.length-1?'end':i===0?'start':'middle'}">${p[0]}</text>`});return g+'</svg></div>'};
+ const s0=d.find(p=>num(p[2])),s1=[...d].reverse().find(p=>num(p[2])),dl=s0&&s1?s1[2]-s0[2]:null;
+ const o0=d[0],o1=d[d.length-1],pc0=o0[4]/o0[3],pc1=o1[4]/o1[3];
+ el.innerHTML=`<div class="ig">${one('ATM straddle price',[{v:d.map(p=>p[2]),c:'var(--brand)'}],v=>f(v,0),num(dl)?(dl<0?`<span class="up">${sg(dl)} today</span> · sellers ahead`:`<span class="dn">${sg(dl)} today</span> · buyers ahead`):'')}
+ ${one('Total open interest',[{v:d.map(p=>p[3]),c:'var(--dn)'},{v:d.map(p=>p[4]),c:'var(--up)'}],cmp,`<span class="dn">Calls</span> · <span class="up">Puts</span> · PCR ${f(pc0)} → ${f(pc1)}`)}</div>
+ <p class="mut sm" style="margin:10px 0 0">A falling straddle means option sellers are winning the day; a rising one means the market expects more movement. Puts growing faster than calls means writers are adding support.</p>`}
 function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(optId),c=calc(I);O=c&&{I,c};
  if(!c||!c.cs){$('opRead').innerHTML='<p class="mut">No option chain for this index yet.</p>';$('oi').innerHTML='';$('chT').innerHTML='';$('opProb').innerHTML='';return}
  const cs=c.cs,S=c.S,step=I.step||1,ch=[...I.chain].sort((a,b)=>a.k-b.k),atm=ch.reduce((a,r)=>Math.abs(r.k-S)<Math.abs(a.k-S)?r:a);
@@ -444,6 +540,9 @@ function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(opt
  let bar='';if(mc&&mp){const pts=[mp.k,mc.k,S].concat(st?[S-st,S+st]:[]),lo0=Math.min(...pts),hi0=Math.max(...pts),pad=(hi0-lo0)*.08,lo=lo0-pad,hi=hi0+pad,x=v=>(v-lo)/(hi-lo)*100;
   bar=`<div class="rb"><div class="rl" style="left:${x(mp.k)}%;width:${x(mc.k)-x(mp.k)}%"></div>${st?`<div class="rm" style="left:${x(S-st)}%;width:${x(S+st)-x(S-st)}%"></div>`:''}
   <div class="rk s" style="left:${x(mp.k)}%"><b>${f(mp.k,0)}</b>Support</div><div class="rk r" style="left:${x(mc.k)}%"><b>${f(mc.k,0)}</b>Resistance</div><div class="rs" style="left:${x(S)}%"><span>${f(S,0)}</span></div></div>`}
+ const V=D.vix,vixM=()=>{if(!V||!num(V.v))return['India VIX','–','','Not in the feed yet. It appears after the next feed run.'];const r=num(V.lo)&&num(V.hi)&&V.hi>V.lo?(V.v-V.lo)/(V.hi-V.lo)*100:null;
+  const t=V.v<12?'<strong>Low.</strong> Options are cheap and the market is calm. Calm can end suddenly.':V.v<16?'<strong>Normal.</strong> Option prices are in their usual range.':V.v<20?'<strong>Elevated.</strong> Traders are paying more for protection. Expect wider swings.':'<strong class="dn">High.</strong> Fear is high, premiums are rich and daily moves are big. Selling options is riskiest here.';
+  return['India VIX',f(V.v),r!=null?`<div class="gz"><i style="width:100%" class="zv"></i><b style="left:${Math.min(100,Math.max(0,r))}%"></b></div><div class="gs"><span style="left:0;translate:0">${f(V.lo,1)}</span><span style="left:100%;translate:-100%">${f(V.hi,1)}</span></div>`:'',t+(num(V.pct)?` Higher than ${V.pct}% of the past year.`:'')]};
  const pcr=cs.pcr,pz=pcr>1.2?['up','Puts heavy','More puts are written than calls. Writers are betting the price will not fall much, so they see a floor. Read: bullish.']:pcr<.7?['dn','Calls heavy','More calls are written than puts. Writers are betting the price will not rise much, so they see a ceiling. Read: bearish.']:['','Balanced','Calls and puts are written in similar amounts. No side is in control. Read: neutral, often a range.'];
  const px=v=>Math.min(100,Math.max(0,v/2*100));
  const mpd=cs.pain-S,tot=Math.max(1,Math.abs(sumP)+Math.abs(sumC));
@@ -451,6 +550,7 @@ function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(opt
   ['Put-call ratio',f(pcr),`<div class="gz"><i style="width:35%" class="zd"></i><i style="width:25%"></i><i style="width:40%" class="zu"></i><b style="left:${px(pcr)}%"></b></div><div class="gs"><span style="left:0;translate:0">0</span><span style="left:35%">0.7</span><span style="left:60%">1.2</span><span style="left:100%;translate:-100%">2</span></div>`,`<strong class="${pz[0]}">${pz[1]}.</strong> ${pz[2]}`],
   ['Expected move',st?'± '+f(st,0):'–',st?`<div class="gr"><span>${f(S-st,0)}</span><i></i><span>${f(S+st,0)}</span></div>`:'',st?`Price of the ATM call plus put. The market is paying for a move of about ${f(st,0)} points by ${exd}. Bigger moves happen often; it is an average, not a limit.`:'Straddle price not in the feed.'],
   ['Max pain',f(cs.pain,0),`<div class="gr"><span>Spot ${f(S,0)}</span><i></i><span>${sg(mpd,0)} pts</span></div>`,`The strike where option buyers lose the most at expiry. Price sometimes drifts toward it near expiry, but it is not reliable.`],
+  vixM(),
   ["Today's new positions",sumP>=sumC?'<span class="wd up">Puts lead</span>':'<span class="wd dn">Calls lead</span>',`<div class="fl"><i class="fs2" style="width:${Math.max(0,sumP)/tot*100}%"></i><i class="fr2" style="width:${Math.max(0,sumC)/tot*100}%"></i></div><div class="gl3"><span class="up">Puts ${sc(sumP)}</span><span class="dn">Calls ${sc(sumC)}</span></div>`,sumP>sumC?'New put writing is larger: writers are building support below the price.':'New call writing is larger: writers are building resistance above the price.']];
  $('opRead').innerHTML=`<p class="big">${mc&&mp?`Option writers expect ${esc(I.name)} to stay between <b>${f(mp.k,0)}</b> and <b>${f(mc.k,0)}</b> until ${exd}.`:''}${st?` Option prices allow a move of about <b>${f(st,0)} points</b> either way.`:''}</p>${bar}`;
  $('opMeters').innerHTML=mtr.map(m=>`<div class="mt"><span class="lb">${m[0]}</span><b class="fig">${m[1]}</b>${m[2]}<p>${m[3]}</p></div>`).join('');
@@ -467,6 +567,11 @@ function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(opt
  /* probability */
  const pr=[.1,.15,.25].map(t=>({t,c:nearest(ch,'c',S,T,t),p:nearest(ch,'p',S,T,t)})).filter(x=>x.c&&x.p);
  $('opProb').innerHTML=pr.length?`<div class="scroll"><table class="pt"><thead><tr><th>Chance of ending in the money</th><th>Call</th><th>Put</th><th>Premium for both${lot?', 1 lot':''}</th></tr></thead><tbody>${pr.map(x=>{const t=x.c.ltp+x.p.ltp;return`<tr><td>${x.t*100}%</td><td>${f(x.c.k,0)} at ₹${f(x.c.ltp)}</td><td>${f(x.p.k,0)} at ₹${f(x.p.ltp)}</td><td>₹${f(lot?t*lot:t,0)}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Prices are not in the feed for this index.</p>';
+ const iv0=num(atm.c_iv)&&num(atm.p_iv)?(atm.c_iv+atm.p_iv)/2:(atm.c_iv||atm.p_iv||12),byK=new Map(ch.map(r=>[r.k,r]));
+ const q=t=>({c:nearest(ch,'c',S,T,t),p:nearest(ch,'p',S,T,t)}),q15=q(.15),q25=q(.25);
+ const ctx={S,iv:iv0,T,st,step,atm:atm.k,row:k=>byK.get(k),lot:lot||1,lotTxt:lot?'Per lot of '+lot:'Per unit (lot size not in feed)',kc15:q15.c?.k??atm.k+4*step,kp15:q15.p?.k??atm.k-4*step,kc25:q25.c?.k??atm.k+2*step,kp25:q25.p?.k??atm.k-2*step};
+ ctx.pcr=pcr;ctx.mc=mc&&mc.k;ctx.mp=mp&&mp.k;const tilt=pcr>1.2?'bull':pcr<.7?'bear':'range';O.ctx=ctx;O.tilt=tilt;
+ strategies(I,c,ctx,tilt,D.vix);drawIntra(I);
  drawOI()}
 function greeks(){const v=i=>parseFloat($(i).value),g=bs(v('gS'),v('gK'),v('gT')/365,v('gR')/100,v('gV')/100);
  $('grT').innerHTML=g?'<thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead><tbody>'+[['Price','price',2],['Delta','delta',3],['Gamma','gamma',5],['Theta','theta',2],['Vega','vega',2],['Rho','rho',2]].map(x=>`<tr><td>${x[0]}</td><td>${f(g.c[x[1]],x[2])}</td><td>${f(g.p[x[1]],x[2])}</td></tr>`).join('')+'</tbody>':'<tr><td>Enter values above zero.</td></tr>'}
@@ -724,6 +829,9 @@ $('idx').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id,tru
 $('ovT').onclick=$('eqT').onclick=$('fuT').onclick=e=>{const r=e.target.closest('tr.go');r&&pick(r.dataset.id,true)};
 $('chipsL').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
 $('chipsO').onclick=e=>{const b=e.target.closest('button');if(b){optId=b.dataset.id;save();options()}};
+$('stGrp').onclick=e=>{const b=e.target.closest('button');if(b&&O&&O.ctx){stG=b.dataset.g;stK=null;strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};
+$('stPick').onclick=e=>{if(e.target.closest('#stBack')&&O&&O.ctx){stAuto=null;strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};
+$('stList').onclick=e=>{const b=e.target.closest('button');if(b&&O&&O.ctx){stK=b.dataset.k;strategies(O.I,O.c,O.ctx,O.tilt,D.vix)}};
 $('oiMode').onclick=e=>{const b=e.target.closest('button');if(b){opMode=b.dataset.m;for(const x of $('oiMode').children)x.setAttribute('aria-pressed',x===b);drawOI()}};
 $('chMode').onclick=e=>{const b=e.target.closest('button');if(b){chMode=b.dataset.m;for(const x of $('chMode').children)x.setAttribute('aria-pressed',x===b);options()}};
 $('q').oninput=scrTable;$('fq').oninput=futures;
@@ -741,7 +849,7 @@ $('mGo').onclick=()=>{const v=i=>parseFloat($(i).value),h=v('mH'),l=v('mL'),c=v(
 $('copyX').onclick=()=>{if(!L)return;const{I,c}=L,p=c.pv.Classic,t=`#${I.name.replace(/\s+/g,'')} levels\n\nSpot ${f(c.S)} (${c.pos})\nR2 ${f(p.R2)} | R1 ${f(p.R1)}\nPivot ${f(p.P)}\nS1 ${f(p.S1)} | S2 ${f(p.S2)}\nCPR ${f(c.cp.BC)} – ${f(c.cp.TC)} (${c.cp.type.toLowerCase()})`+(c.cs?`\nCall wall ${f(c.cs.mc?.k,0)} | Put wall ${f(c.cs.mp?.k,0)}\nPCR ${f(c.cs.pcr)} | Max pain ${f(c.cs.pain,0)}`:'')+'\n\nEducational only, not advice. #Mooncharts';
  try{navigator.clipboard.writeText(t).then(()=>toast('Post copied'),()=>toast('Copy was blocked by the browser'))}catch(e){toast('Copy was blocked by the browser')}};
 if(manual){$('mN').value=manual.name;$('mH').value=manual.prev.h;$('mL').value=manual.prev.l;$('mC').value=manual.prev.c;$('mS').value=manual.spot}
-addEventListener('hashchange',route);const ro=new ResizeObserver(()=>{drawMap();drawOI()});ro.observe($('map'));ro.observe($('oi'));
+addEventListener('hashchange',route);const ro=new ResizeObserver(()=>{drawMap();drawOI();if(O&&O.ctx){strategies(O.I,O.c,O.ctx,O.tilt,D.vix);drawIntra(O.I)}});ro.observe($('map'));ro.observe($('oi'));
 route();load();loadStocks();setInterval(load,60000);setInterval(loadStocks,180000);setInterval(status,30000);
 }
 </script>
