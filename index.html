@@ -6,13 +6,13 @@
 <title>Mooncharts · Indian market levels</title>
 <meta name="claude:search" content="Mooncharts is a market dashboard for Indian indices, futures, options and F&O stocks. It shows the option chain with open interest walls, PCR and max pain, futures build-up, stock screeners for breakouts and volume, support and resistance levels, and short lessons on options, futures, charts and risk. It reads a data.json feed and looks like a clean white and blue financial site.">
 <meta name="description" content="Option chain, futures build-up, stock screeners and key levels for Nifty, Bank Nifty, Sensex and every F&O stock, with plain-language lessons.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light;
 --bg:light-dark(#fff,#0b1020);--sf:light-dark(#f5f7fb,#121a2e);--ink:light-dark(#0b1324,#e8ecf4);--mut:light-dark(#5b6577,#9aa6bb);
 --line:light-dark(#e5e9f0,#222c44);--brand:light-dark(#1d4ed8,#3b6cf6);--tint:light-dark(#eef3ff,#131d3a);--link:light-dark(#1d4ed8,#8fb0ff);
 --up:light-dark(#0a7d48,#3fb97a);--dn:light-dark(#c9252d,#f0616d);--warn:light-dark(#8a5a00,#e0a93b);--oi:light-dark(#7c3aed,#b79bff);
---sh:0 1px 2px rgba(16,24,40,.05),0 12px 28px -16px rgba(16,24,40,.18);--disp:"IBM Plex Sans",system-ui,sans-serif}
+--sh:0 1px 2px rgba(16,24,40,.04);--mono:"IBM Plex Mono",ui-monospace,monospace;--disp:"IBM Plex Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -28,7 +28,7 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);color:var(--ink);bor
 header .w{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap;padding-block:8px}
 .logo{display:flex;align-items:center;gap:8px;font:800 20px var(--disp);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--mut);text-decoration:none;font-weight:500;font-size:15px;padding:9px 14px;border-radius:999px}
+nav a{color:var(--mut);text-decoration:none;font-weight:500;font-size:15px;padding:9px 14px;border-radius:6px}
 nav a[aria-current]{background:var(--tint);color:var(--brand);font-weight:600}
 .feed{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--mut);background:var(--sf);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
 .feed i{width:8px;height:8px;border-radius:50%;background:#f59e0b}.feed.live i{background:var(--up);box-shadow:0 0 0 3px color-mix(in srgb,var(--up) 25%,transparent)}
@@ -42,7 +42,7 @@ nav a[aria-current]{background:var(--tint);color:var(--brand);font-weight:600}
 .band .top{align-items:center}
 .note{order:3;flex-basis:100%;max-width:none!important;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mut);max-width:46ch}
 .idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
-.idx button{all:unset;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:2px;box-sizing:border-box;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.idx button{all:unset;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:2px;box-sizing:border-box;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
 @media(hover:hover){.idx button:hover{transform:translateY(-2px);border-color:var(--brand)}}
 .idx button[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),var(--sh)}
 .idx .n{font-size:13px;color:var(--mut);font-weight:600}.idx .p{font:800 24px var(--disp);letter-spacing:-.02em}
@@ -52,17 +52,17 @@ nav a[aria-current]{background:var(--tint);color:var(--brand);font-weight:600}
 main section.view{padding:28px 0 64px}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .hd p{margin:4px 0 0;color:var(--mut);max-width:70ch}
-.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg);box-shadow:var(--sh)}
+.card{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg);box-shadow:var(--sh)}
 .card h3{margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .card h3 small{font:400 13px "IBM Plex Sans",sans-serif;color:var(--mut);letter-spacing:0}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;margin-bottom:16px;box-shadow:var(--sh);background:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;margin-bottom:16px;box-shadow:var(--sh);background:var(--bg)}
 .stats div{padding:14px 16px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
 .stats b{display:block;font:800 22px var(--disp);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stats span{font-size:13px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chips button,.btn{font:600 14px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s}
+.chips button,.btn{font:500 14px "IBM Plex Sans",sans-serif;min-height:38px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s}
 @media(hover:hover){.chips button:hover,.btn:hover{border-color:var(--brand)}}
 .chips button[aria-pressed=true],.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -72,7 +72,7 @@ th:first-child,td:first-child{text-align:left}
 tr.pv td{background:var(--tint);font-weight:600}
 td.near{box-shadow:inset 0 0 0 2px var(--brand);border-radius:4px}
 tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--sf)}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--sf);color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:4px;background:var(--sf);color:var(--mut)}
 .fr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-bottom:8px}.fr .btn{min-height:44px}
 .fbar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}.fbar label{min-width:150px;flex:1}.fbar .btn{min-height:44px}
 .sb{all:unset;cursor:pointer;font:inherit;color:inherit}.sb:hover{color:var(--brand)}
@@ -95,16 +95,16 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 input,select{font:16px "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
 details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
-.learn details{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg);box-shadow:var(--sh)}
+.learn details{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg);box-shadow:var(--sh)}
 .learn summary{cursor:pointer;font:600 17px var(--disp)}
 .learn summary small{display:block;font:400 14px "IBM Plex Sans",sans-serif;color:var(--mut);margin-top:2px}
 .learn p,.learn li{font-size:15px;max-width:68ch}.learn code{background:var(--sf);padding:2px 6px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
 .learn .path{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.book{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg);box-shadow:var(--sh)}.book h3{margin-top:10px;font-size:18px}.book p{margin:0;font-size:15px}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.book{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg);box-shadow:var(--sh)}.book h3{margin-top:10px;font-size:18px}.book p{margin:0;font-size:15px}
 @media(max-width:1000px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr)}}
 .gl{columns:2;column-gap:32px;font-size:15px}.gl dt{font-weight:600}.gl dd{margin:0 0 10px;color:var(--mut);break-inside:avoid}
 .acad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.course{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg);box-shadow:var(--sh);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.course{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:26px;background:var(--bg);box-shadow:var(--sh);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
 @media(hover:hover){.course:hover{transform:translateY(-2px);border-color:var(--brand)}}
 .course .cn{font-size:13px;font-weight:600;color:var(--brand)}.course h3{font-size:24px;font-weight:800}.course p{margin:4px 0 6px;color:var(--mut)}
 .course ol{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.9}.course .pg{height:4px;background:var(--line);border-radius:2px;margin-top:auto}.course .pg i{display:block;height:4px;background:var(--brand);border-radius:2px}
@@ -127,7 +127,7 @@ details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
 #art .formula{font:600 17px "IBM Plex Sans",sans-serif;background:var(--sf);border-radius:10px;padding:14px 18px;text-align:center}
 #art figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:16px}#art figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 #art .tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0}#art table{font-size:15px}#art td{white-space:normal}#art td:first-child,#art th:first-child{white-space:nowrap}
-#art .tool{border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0;box-shadow:var(--sh)}
+#art .tool{border:1px solid var(--line);border-radius:10px;padding:18px;margin:20px 0;box-shadow:var(--sh)}
 #art .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}#art .pn .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
 .mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px;align-items:stretch}.mx>b{align-self:center;font-size:13px;color:var(--mut);text-align:center}
 .mx div{border-radius:10px;padding:12px 14px;color:var(--mut)}.mx strong{display:block;font-size:15px}.mx .u{background:light-dark(#dff3e7,#123524)}.mx .u strong,.mx .u2 strong{color:var(--up)}.mx .u2{border:1px dashed var(--up)}.mx .d{background:light-dark(#fbe3e3,#3d1518)}.mx .d strong,.mx .d2 strong{color:var(--dn)}.mx .d2{border:1px dashed var(--dn)}
@@ -142,7 +142,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 @media(max-width:1000px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(3){border-right:0}.stats div:nth-child(-n+3){border-bottom:1px solid var(--line)}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.w{padding-inline:16px}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;border-bottom:1px solid var(--line)}.stats div:nth-child(odd){border-right:1px solid var(--line)}.feed{margin-left:0}.gl{columns:1}nav a{padding:8px 9px}.card{padding:16px}}
 /* options page */
-#opRead{padding:24px}
+#opRead{padding:28px 28px 20px}
 #opRead .big{font-size:19px;line-height:1.5;margin:0;max-width:62ch}
 #opRead .sub{color:var(--mut);font-size:14.5px;margin:0}
 .rb{position:relative;height:110px;margin:22px 8px 6px}
@@ -165,6 +165,19 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 .oc tr.sp td span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px}
 .pt td,.pt th{text-align:right}.pt td:first-child,.pt th:first-child{text-align:left}
 @media(max-width:600px){#opRead .big{font-size:17px}.oc th,.oc td{padding:8px 6px}}
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;margin-top:16px;background:var(--bg)}
+.mt{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}.mt:last-child{border:0}
+.fig .wd{font:600 24px var(--disp);letter-spacing:-.01em}.mt .lb{font-size:13px;color:var(--mut);font-weight:500}.fig{font:600 26px var(--mono);letter-spacing:-.02em}
+.mt p{margin:0;font-size:14px;line-height:1.55;color:var(--mut)}.mt p strong{font-weight:600;color:var(--ink)}.mt p strong.up{color:var(--up)}.mt p strong.dn{color:var(--dn)}
+.gz{position:relative;display:flex;height:8px;border-radius:4px;overflow:visible;background:var(--line)}.gz i{display:block;height:8px;background:var(--line)}.gz i.zd{background:color-mix(in srgb,var(--dn) 35%,var(--bg));border-radius:4px 0 0 4px}.gz i.zu{background:color-mix(in srgb,var(--up) 35%,var(--bg));border-radius:0 4px 4px 0}
+.gz b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.gl3{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mut)}
+.gs{position:relative;height:14px;font:500 12px var(--mono);color:var(--mut)}.gs span{position:absolute;top:0;translate:-50%}
+.gr{display:flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--mut)}.gr i{flex:1;height:2px;background:var(--brand);opacity:.5}
+.fl{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}.fl i{display:block}.fs2{background:var(--up)}.fr2{background:var(--dn)}
+.oc td,.pt td,.rk b,.rs span{font-family:var(--mono);font-weight:500}.oc td.k{font-weight:600}
+@media(max-width:1000px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.mt:nth-child(2){border-right:0}.mt:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.meters{grid-template-columns:minmax(0,1fr)}.mt{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -211,6 +224,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
   <div class="hd"><div><h2 id="opH">Options</h2></div></div>
   <div class="chips" id="chipsO"></div>
   <div class="card" id="opRead"></div>
+  <div class="meters" id="opMeters"></div>
   <div class="card" style="margin-top:16px"><h3>Open interest <small><span class="kc"></span>Calls <span class="kp"></span>Puts</small></h3>
     <div class="chips seg" id="oiMode"><button data-m="oi" aria-pressed="true">Total</button><button data-m="chg" aria-pressed="false">Added today</button></div>
     <div id="oi"></div></div>
@@ -430,8 +444,16 @@ function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(opt
  let bar='';if(mc&&mp){const pts=[mp.k,mc.k,S].concat(st?[S-st,S+st]:[]),lo0=Math.min(...pts),hi0=Math.max(...pts),pad=(hi0-lo0)*.08,lo=lo0-pad,hi=hi0+pad,x=v=>(v-lo)/(hi-lo)*100;
   bar=`<div class="rb"><div class="rl" style="left:${x(mp.k)}%;width:${x(mc.k)-x(mp.k)}%"></div>${st?`<div class="rm" style="left:${x(S-st)}%;width:${x(S+st)-x(S-st)}%"></div>`:''}
   <div class="rk s" style="left:${x(mp.k)}%"><b>${f(mp.k,0)}</b>Support</div><div class="rk r" style="left:${x(mc.k)}%"><b>${f(mc.k,0)}</b>Resistance</div><div class="rs" style="left:${x(S)}%"><span>${f(S,0)}</span></div></div>`}
- $('opRead').innerHTML=`<p class="big">${mc&&mp?`Option writers expect ${esc(I.name)} to stay between <b>${f(mp.k,0)}</b> and <b>${f(mc.k,0)}</b> until ${exd}.`:''}${st?` Option prices allow a move of about <b>${f(st,0)} points</b> either way.`:''}</p>${bar}
- <p class="sub">${flow} Put-call ratio ${f(cs.pcr)}. Max pain ${f(cs.pain,0)}.${st?' Shaded band: the expected move.':''}</p>`;
+ const pcr=cs.pcr,pz=pcr>1.2?['up','Puts heavy','More puts are written than calls. Writers are betting the price will not fall much, so they see a floor. Read: bullish.']:pcr<.7?['dn','Calls heavy','More calls are written than puts. Writers are betting the price will not rise much, so they see a ceiling. Read: bearish.']:['','Balanced','Calls and puts are written in similar amounts. No side is in control. Read: neutral, often a range.'];
+ const px=v=>Math.min(100,Math.max(0,v/2*100));
+ const mpd=cs.pain-S,tot=Math.max(1,Math.abs(sumP)+Math.abs(sumC));
+ const mtr=[
+  ['Put-call ratio',f(pcr),`<div class="gz"><i style="width:35%" class="zd"></i><i style="width:25%"></i><i style="width:40%" class="zu"></i><b style="left:${px(pcr)}%"></b></div><div class="gs"><span style="left:0;translate:0">0</span><span style="left:35%">0.7</span><span style="left:60%">1.2</span><span style="left:100%;translate:-100%">2</span></div>`,`<strong class="${pz[0]}">${pz[1]}.</strong> ${pz[2]}`],
+  ['Expected move',st?'± '+f(st,0):'–',st?`<div class="gr"><span>${f(S-st,0)}</span><i></i><span>${f(S+st,0)}</span></div>`:'',st?`Price of the ATM call plus put. The market is paying for a move of about ${f(st,0)} points by ${exd}. Bigger moves happen often; it is an average, not a limit.`:'Straddle price not in the feed.'],
+  ['Max pain',f(cs.pain,0),`<div class="gr"><span>Spot ${f(S,0)}</span><i></i><span>${sg(mpd,0)} pts</span></div>`,`The strike where option buyers lose the most at expiry. Price sometimes drifts toward it near expiry, but it is not reliable.`],
+  ["Today's new positions",sumP>=sumC?'<span class="wd up">Puts lead</span>':'<span class="wd dn">Calls lead</span>',`<div class="fl"><i class="fs2" style="width:${Math.max(0,sumP)/tot*100}%"></i><i class="fr2" style="width:${Math.max(0,sumC)/tot*100}%"></i></div><div class="gl3"><span class="up">Puts ${sc(sumP)}</span><span class="dn">Calls ${sc(sumC)}</span></div>`,sumP>sumC?'New put writing is larger: writers are building support below the price.':'New call writing is larger: writers are building resistance above the price.']];
+ $('opRead').innerHTML=`<p class="big">${mc&&mp?`Option writers expect ${esc(I.name)} to stay between <b>${f(mp.k,0)}</b> and <b>${f(mc.k,0)}</b> until ${exd}.`:''}${st?` Option prices allow a move of about <b>${f(st,0)} points</b> either way.`:''}</p>${bar}`;
+ $('opMeters').innerHTML=mtr.map(m=>`<div class="mt"><span class="lb">${m[0]}</span><b class="fig">${m[1]}</b>${m[2]}<p>${m[3]}</p></div>`).join('');
  /* chain */
  const rows=chMode==='all'?ch:near,mxO=Math.max(1,...rows.map(r=>Math.max(r.c_oi||0,r.p_oi||0)));
  $('chSub').textContent='Expiry '+exd;
