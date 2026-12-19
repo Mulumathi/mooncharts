@@ -244,6 +244,125 @@ window.COURSES = [
 <p>Every indicator is a calculation on price and volume. None of them knows anything the chart does not. Pick two that you understand and ignore the rest.</p>
 <ul class="kp"><li>Indicators summarise the past. They confirm; they do not forecast.</li><li>More indicators do not mean more information.</li></ul>`}
  ]},
+{id:"cpr", title:"CPR and pivot levels", level:"Beginner", blurb:"How traders turn yesterday's high, low and close into today's map of levels. Every formula worked by hand, then checked against five years of Nifty and Bank Nifty data.",
+ ch:[
+ {t:"What a pivot level is", m:4, h:`
+<p>Before the market opens, most intraday traders draw a few horizontal lines on their chart. These lines come from one place: <b>yesterday's high, low and closing price</b>. Plug those three numbers into a simple formula and you get today's <b>pivot levels</b>.</p>
+<p>Three things make pivot levels popular.</p>
+<ul><li><b>They are known before the open.</b> Moving averages and indicators change with every candle. Pivot levels are fixed for the whole day, so you can plan around them at 9 a.m.</li><li><b>Everyone gets the same numbers.</b> The formula is public. A trader in Chennai and a fund desk in Mumbai see the same lines, so orders tend to gather around them.</li><li><b>They work on any chart.</b> The levels are the same on a 5-minute, 15-minute or 1-hour chart, because they come from the daily candle.</li></ul>
+<figure data-fig="c_map"></figure>
+<ol class="stg"><li><b>R1 and S1.</b> The first resistance above and the first support below.</li><li><b>The CPR.</b> The shaded band in the middle, built from three lines: top, pivot and bottom.</li><li><b>Price.</b> It moves between the lines. The lines show where to look, not what will happen.</li></ol>
+<p>The <b>central pivot range</b>, or CPR, is the band in the middle. Traders treat it as the day's balance point: above it buyers have been in control, below it sellers have. The idea was made popular by Frank Ochoa in his book <i>Secrets of a Pivot Boss</i>, and it is now one of the most watched tools among Indian index traders.</p>
+<div class="rule"><b>Before you start</b><p>A level is a place to pay attention. It is not a reason to buy or sell. This course shows how to calculate and read the levels, and then tests the popular claims about them on real NSE data, so you know which ones hold up.</p></div>
+<ul class="kp"><li>Pivot levels come from yesterday's high, low and close.</li><li>They are fixed for the day and the same on every intraday timeframe.</li><li>The CPR is the band in the middle; R and S levels sit above and below it.</li></ul>`},
+ {t:"Building the CPR by hand", m:5, h:`
+<p>You need three numbers from the previous trading day: the <b>high</b> (H), the <b>low</b> (L) and the <b>close</b> (C). From them you get three lines.</p>
+<div class="tblw"><table><thead><tr><th>Line</th><th>Formula</th></tr></thead><tbody>
+<tr><td><b>Pivot (P)</b></td><td>(H + L + C) ÷ 3<br><span class="mut sm">the average of the three prices</span></td></tr>
+<tr><td><b>Bottom central (BC)</b></td><td>(H + L) ÷ 2<br><span class="mut sm">the middle of yesterday's range</span></td></tr>
+<tr><td><b>Top central (TC)</b></td><td>(P − BC) + P<br><span class="mut sm">same distance from P as BC, on the other side</span></td></tr></tbody></table></div>
+<p>If the result gives TC below BC, swap the names. The higher line is always the top of the band. Most charting software does this for you.</p>
+<div class="ex"><b>Worked example: Nifty 50 for 17 December 2026</b><p>On 16 December Nifty made a high of 25,880.40, a low of 25,637.00 and closed at 25,666.70.</p><p>P = (25,880.40 + 25,637.00 + 25,666.70) ÷ 3 = <b>25,728.03</b><br>BC = (25,880.40 + 25,637.00) ÷ 2 = <b>25,758.70</b><br>TC = (25,728.03 − 25,758.70) + 25,728.03 = <b>25,697.37</b></p><p>TC came out below BC, so we swap: the CPR for 17 December runs from <b>25,697.37 to 25,758.70</b>, with the pivot at 25,728.03 in the middle. The band is 61.33 points wide.</p></div>
+<h4>Why the band is sometimes upside down</h4>
+<p>BC is the middle of yesterday's range. The pivot leans toward the close. If yesterday closed in the upper half of its range, P sits above BC. If it closed in the lower half, as on 16 December, P sits below BC and the formula gives an "inverted" band. Nothing is wrong; it only tells you where yesterday closed.</p>
+<h4>Width</h4>
+<p>Width is the gap between the top and bottom of the band, usually shown as a percentage of the pivot: 61.33 ÷ 25,728.03 × 100 = <b>0.24%</b>. The Levels page on this site calls a CPR <b>narrow</b> below 0.25%, <b>wide</b> above 0.5%, and normal in between. Chapter 5 looks at what width really tells you.</p>
+<h4>Try it</h4>
+<p>Enter any day's high, low and close. The calculator is filled with Nifty's numbers from 16 December.</p>
+<div id="cprTool" class="card" style="box-shadow:none"></div>
+<ul class="kp"><li>P = (H + L + C) ÷ 3, BC = (H + L) ÷ 2, TC = 2P − BC.</li><li>The higher of TC and BC is the top of the band.</li><li>Width = top minus bottom, as a percentage of P.</li></ul>`},
+ {t:"Support and resistance levels", m:4, h:`
+<p>The same pivot also gives levels further away from price: three resistance levels above (R1, R2, R3) and three support levels below (S1, S2, S3). These are called <b>standard</b> or <b>classic</b> pivots.</p>
+<div class="tblw"><table><thead><tr><th>Level</th><th>Formula</th><th>Nifty, 17 Dec 2026</th></tr></thead><tbody>
+<tr><td>R3</td><td>H + 2 × (P − L)</td><td>26,062.47</td></tr>
+<tr><td>R2</td><td>P + (H − L)</td><td>25,971.43</td></tr>
+<tr><td>R1</td><td>2 × P − L</td><td>25,819.07</td></tr>
+<tr class="pv"><td><b>Pivot</b></td><td>(H + L + C) ÷ 3</td><td><b>25,728.03</b></td></tr>
+<tr><td>S1</td><td>2 × P − H</td><td>25,575.67</td></tr>
+<tr><td>S2</td><td>P − (H − L)</td><td>25,484.63</td></tr>
+<tr><td>S3</td><td>L − 2 × (H − P)</td><td>25,332.27</td></tr></tbody></table></div>
+<p>Notice the pattern. R1 and S1 sit roughly half of yesterday's range away from the pivot. R2 and S2 sit a full range away. So the levels spread out after a big day and bunch up after a quiet one.</p>
+<h4>How often each level is reached</h4>
+<p>We counted, for every session from December 2021 to December 2026, whether the day's high reached each R level and the day's low reached each S level.</p>
+<div class="tblw"><table><thead><tr><th>Level reached during the day</th><th>Nifty 50</th><th>Bank Nifty</th></tr></thead><tbody>
+<tr><td>R1 or S1 (at least one)</td><td>86%</td><td>82%</td></tr>
+<tr><td>R1</td><td>50%</td><td>50%</td></tr>
+<tr><td>S1</td><td>45%</td><td>44%</td></tr>
+<tr><td>R2</td><td>23%</td><td>23%</td></tr>
+<tr><td>S2</td><td>23%</td><td>21%</td></tr>
+<tr><td>R3</td><td>9%</td><td>9%</td></tr>
+<tr><td>S3</td><td>11%</td><td>10%</td></tr></tbody></table></div>
+<p>This is useful for planning targets. R1 or S1 is reached on most days, so it is a realistic first target. R3 or S3 is reached about one day in ten, so a plan that needs R3 is a plan that usually fails.</p>
+<h4>Weekly and monthly pivots</h4>
+<p>Use the same formulas with last week's or last month's high, low and close, and you get weekly and monthly levels. They change less often, so swing traders use them. When a weekly pivot sits close to a daily level, many traders treat that area as more important, because two groups of traders are watching it.</p>
+<ul class="kp"><li>R1 = 2P − L and S1 = 2P − H; R2 and S2 are a full day's range from P.</li><li>R1 or S1 is touched on more than eight days in ten. R3 and S3 are rare.</li><li>Weekly and monthly pivots use the same formulas on longer candles.</li></ul>`},
+ {t:"Where the day opens", m:5, h:`
+<p>The first thing a CPR trader checks at 9:15 is where Nifty opens compared with the band.</p>
+<div class="tblw"><table><thead><tr><th>Open</th><th>The usual reading</th></tr></thead><tbody>
+<tr><td>Above the CPR</td><td>Buyers in control. Look for buying on dips toward the band.</td></tr>
+<tr><td>Below the CPR</td><td>Sellers in control. Look for selling on rallies toward the band.</td></tr>
+<tr><td>Inside the CPR</td><td>Undecided. Wait for price to leave the band.</td></tr></tbody></table></div>
+<h4>What five years of data says</h4>
+<p>We checked every Nifty and Bank Nifty session from 21 December 2021 to 17 December 2026: 1,239 days each.</p>
+<div class="tblw"><table><thead><tr><th>Nifty 50</th><th>Opened above</th><th>Opened below</th><th>Opened inside</th></tr></thead><tbody>
+<tr><td>Share of days</td><td>52%</td><td>35%</td><td>13%</td></tr>
+<tr><td>Closed above the CPR</td><td>69%</td><td>20%</td><td>42%</td></tr>
+<tr><td>Closed below the CPR</td><td>24%</td><td>69%</td><td>42%</td></tr>
+<tr><td>Came back to touch the band</td><td>60%</td><td>64%</td><td>100%</td></tr>
+<tr><td>Closed higher than it opened</td><td>47%</td><td>50%</td><td>49%</td></tr></tbody></table></div>
+<p>Read the table in two parts.</p>
+<ol class="stg"><li><b>Where you open is usually where you close.</b> A day that opened above the CPR closed above it 69% of the time. That part of the textbook holds.</li><li><b>But it is not a free trade.</b> Days that opened above the band closed higher than their opening price only 47% of the time, about the same as any other day (48%). Most of the "bullish" move had already happened before the open, in the gap.</li><li><b>The band pulls price back.</b> Six days in ten, price returned to touch the CPR even after opening away from it. That is why traders wait for a pullback to the band rather than buying the open.</li></ol>
+<p>Bank Nifty showed the same picture: 69% of above-the-band opens closed above it, yet only 45% closed higher than they opened.</p>
+<div class="rule"><b>The lesson</b><p>The CPR describes who has been in control. It does not predict the next move from the open. What you do when price comes back to the band, and how it behaves there, decides the trade.</p></div>
+<ul class="kp"><li>An open above the CPR usually leads to a close above it.</li><li>That does not mean buying the open pays: the move is mostly in the gap.</li><li>Price comes back to the band on most days. The test of the band is where the information is.</li></ul>`},
+ {t:"Narrow and wide CPR", m:3, h:`
+<p>The most repeated CPR rule is about width.</p>
+<figure data-fig="c_width"></figure>
+<ol class="stg"><li><b>Narrow CPR.</b> Expect a bigger day.</li><li><b>Wide CPR.</b> Expect a smaller day.</li></ol>
+<h4>What the data says</h4>
+<div class="tblw"><table><thead><tr><th>Today's range ÷ yesterday's</th><th>Nifty</th><th>Bank Nifty</th><th>BTC</th><th>ETH</th></tr></thead><tbody>
+<tr><td>After a narrow CPR</td><td>1.23×</td><td>1.21×</td><td>1.39×</td><td>1.31×</td></tr>
+<tr><td>After a wide CPR</td><td>0.71×</td><td>0.68×</td><td>0.68×</td><td>0.69×</td></tr></tbody></table></div>
+<p><b>True:</b> after a narrow CPR, the day is usually bigger than yesterday. After a wide CPR, it is usually smaller.</p>
+<p><b>Not true:</b> a narrow CPR does not mean a trending day. Trend days were no more common than on any other day.</p>
+<h4>Why</h4>
+<p>The width is mostly yesterday's range in disguise. A quiet day leaves a narrow CPR, and quiet days are usually followed by bigger ones. A big day leaves a wide CPR, and is usually followed by a calmer one.</p>
+<ul class="kp"><li>Narrow CPR: plan for a bigger day than yesterday.</li><li>It does not tell you the direction, or whether the day will trend.</li></ul>`},
+ 
+{t:"Two-day relationship and virgin CPR", m:5, h:`
+<p>Two more ideas compare today's band with earlier ones.</p>
+<h4>Higher value and lower value</h4>
+<figure data-fig="c_twoday"></figure>
+<p>When today's entire CPR sits above yesterday's, it is called <b>higher value</b>: the balance point has moved up. When today's entire band sits below yesterday's, it is <b>lower value</b>. Overlapping bands mean no clear shift.</p>
+<div class="tblw"><table><thead><tr><th>Day closed higher than the day before</th><th>Nifty 50</th><th>Bank Nifty</th></tr></thead><tbody>
+<tr><td>After a higher-value CPR</td><td>57%</td><td>53%</td></tr>
+<tr><td>After a lower-value CPR</td><td>50%</td><td>55%</td></tr>
+<tr><td>All days</td><td>53%</td><td>53%</td></tr></tbody></table></div>
+<p>On Nifty there is a small tilt in the expected direction. On Bank Nifty there is none. Treat the two-day relationship as a gentle tilt, never as a signal on its own.</p>
+<h4>Virgin CPR</h4>
+<p>A <b>virgin CPR</b> is a band that price never touched during its day. Many traders keep it on the chart afterwards, expecting price to come back to it later.</p>
+<figure data-real="r_virgin"></figure>
+<ol class="stg"><li><b>Gap down.</b> Nifty opened at 25,596, below the CPR for the day.</li><li><b>Down to S2.</b> It fell to 25,456, just under S2.</li><li><b>Back up, but not far enough.</b> It recovered to 25,680 late in the day and still stayed under the band, which started at 25,697. That day's CPR is virgin.</li></ol>
+<p>How often does price come back? On Nifty about one day in three leaves its CPR untouched. Of those bands:</p>
+<div class="tblw"><table><thead><tr><th>Virgin CPR touched again within</th><th>Nifty 50</th><th>Bank Nifty</th></tr></thead><tbody>
+<tr><td>1 session</td><td>23%</td><td>26%</td></tr>
+<tr><td>3 sessions</td><td>43%</td><td>42%</td></tr>
+<tr><td>5 sessions</td><td>51%</td><td>49%</td></tr>
+<tr><td>10 sessions</td><td>60%</td><td>61%</td></tr></tbody></table></div>
+<p>About half are revisited within a week. That makes a virgin CPR a reasonable level to watch, but not a magnet you can rely on. Four in ten were still untouched two weeks later.</p>
+<ul class="kp"><li>Higher value: today's band fully above yesterday's. Lower value: fully below.</li><li>The two-day tilt is small on Nifty and absent on Bank Nifty.</li><li>A virgin CPR is revisited within five sessions about half the time.</li></ul>`},
+ {t:"Putting it on your chart", m:5, h:`
+<p>Here is how to use the levels without expecting more from them than they give.</p>
+<h4>Before 9:15</h4>
+<ol><li>Mark yesterday's high and low.</li><li>Mark today's CPR, R1 and S1. Add R2 and S2 if yesterday was quiet and they sit close.</li><li>Mark any virgin CPR from the last week and the weekly pivot.</li><li>Note the width and India VIX, so you know how big a move is normal today.</li><li>Write one sentence: what would make you buy, what would make you sell, and what would make you do nothing.</li></ol>
+<h4>An example plan at the CPR</h4>
+<figure data-fig="c_plan"></figure>
+<ol class="stg"><li><b>Opens above the CPR.</b> Buyers have the upper hand. Do not chase the open.</li><li><b>Pulls back into the band.</b> This is the test chapter 4 talked about.</li><li><b>Closes back above the top.</b> Buyers defended the band. Entry on that close.</li><li><b>Target R1.</b> Reached on about half of all days. The stop goes below the bottom of the band.</li></ol>
+<div class="ex"><b>Example in points</b><p>CPR 25,700 to 25,760, R1 25,820. Nifty opens at 25,790, dips to 25,745 and a 15-minute candle closes back at 25,770. Entry 25,770, stop 25,690 (below the band): risk 80 points. Target R1 at 25,820: 50 points. That is only 0.6R, so this trade is skipped. If R2 at 25,970 were the target it would be 2.5R, but R2 is reached on fewer than one day in four.</p></div>
+<p>The example shows the most common problem with CPR trades on Nifty: the band is often close to R1 and S1, so the reward is small next to the stop. Check the arithmetic before every trade, and size the position from the stop as shown in the Risk course.</p>
+<div class="rule"><b>Use it with other tools</b><p>The levels tell you where. Market structure and price action, covered in the Market structure course, tell you whether buyers or sellers actually won at that level. We tested the book’s CPR setups on five years of data. See “Busted: the famous CPR book” in the Tested and Busted course.</p></div>
+<ul class="kp"><li>Mark the levels before the open and write the plan down.</li><li>Wait for price to test a level and show its hand before acting.</li><li>Skip trades where the next level is too close to pay for the stop.</li></ul>`}
+ ]},
 {id:"structure", title:"Market structure", level:"Beginner", blurb:"How to read any chart as a sequence of highs and lows: trends, ranges, breaks of structure, changes of character and the continuation setup, each drawn step by step.",
  ch:[
  {t:"Swings: the building blocks", m:3, h:`
@@ -558,6 +677,22 @@ window.COURSES = [
 <div class="ex"><b>The numbers</b><p>Same rules, 2R target. On 5-minute charts Nifty lost 45.7R over 259 trades, eight times worse than on 15-minute. BTC lost 537R over 988 trades.</p></div>
 <div class="rule"><b>Busted</b><p>More trades on a smaller timeframe means more costs, not more profit.</p></div>
 <ul class="kp"><li>The smaller the stop, the bigger the share eaten by costs.</li><li>Brokers earn on every trade. Scalping makes them rich first.</li></ul>`},
+ {t:"Busted: the famous CPR book", m:4, h:`
+<span class="busted">TESTED AND BUSTED</span>
+<p><b>The book:</b> <i>Secrets of a Pivot Boss</i> by Frank Ochoa, the source of most CPR courses. We tested its ideas on five years of Nifty, Bank Nifty, BTC and ETH, with costs included.</p>
+<h4>Result: the trading setups</h4>
+<p>Average profit or loss for every ₹100 risked, after costs, 2022 to 2026:</p>
+<div class="tblw"><table class="score"><tr><th>Setup, followed exactly</th><th>Nifty</th><th>Bank Nifty</th><th>BTC</th><th>ETH</th></tr><tr><td>Breakaway gap</td><td class="pos" style="white-space:nowrap">+22</td><td class="neg" style="white-space:nowrap">−21</td><td>–</td><td>–</td></tr><tr><td>Gap fill to CPR (magnet)</td><td class="neg" style="white-space:nowrap">−18</td><td class="neg" style="white-space:nowrap">−50</td><td>–</td><td>–</td></tr><tr><td>Golden pivot zone</td><td class="neg" style="white-space:nowrap">−7</td><td class="neg" style="white-space:nowrap">−13</td><td class="neg" style="white-space:nowrap">−12</td><td class="" style="white-space:nowrap">0</td></tr><tr><td>Camarilla reversal (H3/L3)</td><td class="neg" style="white-space:nowrap">−10</td><td class="neg" style="white-space:nowrap">−6</td><td class="neg" style="white-space:nowrap">−10</td><td class="neg" style="white-space:nowrap">−10</td></tr><tr><td>Camarilla breakout (H4/L4)</td><td class="neg" style="white-space:nowrap">−13</td><td class="neg" style="white-space:nowrap">−11</td><td class="neg" style="white-space:nowrap">−8</td><td class="neg" style="white-space:nowrap">−4</td></tr></table></div>
+<p>Breakaway on Nifty made money in 2022–24, then lost in 2025–26. Gap trades are tested on Nifty and Bank Nifty only, because crypto has no opening gap.</p>
+<h4>Result: the popular claims</h4>
+<ul><li><b>"Price bounces at CPR, R1 and S1."</b> No more often than at random lines: about half the time.</li>
+<li><b>"Narrow CPR means a trending day."</b> No. Trend days were as common as on any other day.</li>
+<li><b>"Higher value CPR means a bullish day."</b> No. Up days were as common as on any other day.</li>
+<li><b>"Reversal candles at a level mean a turn."</b> No. Right about half the time.</li></ul>
+<h4>What is true</h4>
+<ul><li><b>A narrow CPR means a bigger day than yesterday</b>, about 1.2 to 1.4 times. A wide CPR means a smaller one, about 0.7 times.</li><li><b>R1 or S1 is reached on most days</b> (72% to 86%). R3 or S3 on fewer than 1 day in 5. Useful for targets.</li></ul>
+<div class="rule"><b>Busted</b><p>Use the CPR as a map of levels and a guide to day size. Its setups did not make money as buy and sell rules on any of the four markets.</p></div>
+<ul class="kp"><li>Tested: Nifty and Bank Nifty from Feb 2022, BTC and ETH from Jan 2022, to Dec 2026. Rules fixed before the test.</li><li>Costs: 0.04% per trade on NSE futures, 0.12% on Binance.</li></ul>`},
  {t:"What survives", m:5, h:`
 <p>After all these tests, some things are still true and still useful. They just are not buy and sell signals.</p>
 <h4>1. Keep your stop away from obvious levels</h4>
@@ -615,3 +750,5 @@ window.COURSES = [
 <ul class="kp"><li>Start with one lot or less until fifty recorded trades show a positive expectancy.</li><li>Protecting capital is the job. Profit is what is left when that is done well.</li></ul>`}
  ]}
 ];
+/* Real NSE candles used in figures: [time, open, high, low, close]. */
+window.REAL = {"r_virgin":{"name":"Nifty 50","tf":"m15","k":[["2026-12-16T09:15",25791.15,25880.4,25790.75,25812.2],["2026-12-16T09:30",25812.55,25826.9,25736.65,25738.7],["2026-12-16T09:45",25740.2,25756.95,25695.65,25752.85],["2026-12-16T10:00",25752.95,25785.75,25745.25,25748.9],["2026-12-16T10:15",25748.5,25812.2,25746.3,25791.65],["2026-12-16T10:30",25792.05,25819.4,25765.1,25814.3],["2026-12-16T10:45",25815.0,25821.15,25770.45,25773.9],["2026-12-16T11:00",25773.8,25792.1,25766.9,25772.6],["2026-12-16T11:15",25772.7,25794.1,25771.4,25791.15],["2026-12-16T11:30",25792.05,25797.0,25746.4,25781.75],["2026-12-16T11:45",25781.55,25783.7,25735.5,25757.7],["2026-12-16T12:00",25758.1,25769.9,25710.5,25712.95],["2026-12-16T12:15",25713.25,25728.95,25685.35,25690.85],["2026-12-16T12:30",25691.5,25705.3,25662.75,25703.65],["2026-12-16T12:45",25704.15,25706.75,25680.1,25694.2],["2026-12-16T13:00",25694.1,25726.45,25687.55,25723.35],["2026-12-16T13:15",25723.8,25738.15,25714.85,25725.2],["2026-12-16T13:30",25725.7,25726.6,25693.75,25708.5],["2026-12-16T13:45",25708.45,25720.5,25690.7,25691.1],["2026-12-16T14:00",25691.4,25692.75,25652.65,25663.95],["2026-12-16T14:15",25663.7,25695.65,25649.55,25692.05],["2026-12-16T14:30",25691.8,25706.45,25662.1,25663.5],["2026-12-16T14:45",25663.15,25686.75,25657.55,25677.15],["2026-12-16T15:00",25677.0,25691.8,25656.35,25656.35],["2026-12-16T15:15",25656.65,25668.0,25637.0,25652.2],["2026-12-17T09:15",25596.2,25596.2,25503.2,25550.2],["2026-12-17T09:30",25550.25,25555.95,25470.05,25502.85],["2026-12-17T09:45",25503.3,25516.05,25455.9,25473.6],["2026-12-17T10:00",25473.55,25538.2,25461.7,25511.75],["2026-12-17T10:15",25511.85,25566.85,25508.0,25560.4],["2026-12-17T10:30",25560.3,25595.4,25539.15,25593.15],["2026-12-17T10:45",25593.0,25618.5,25573.2,25578.45],["2026-12-17T11:00",25578.4,25587.85,25561.65,25566.15],["2026-12-17T11:15",25566.15,25580.95,25546.9,25558.7],["2026-12-17T11:30",25558.75,25583.25,25551.0,25573.75],["2026-12-17T11:45",25573.85,25627.45,25567.05,25616.4],["2026-12-17T12:00",25616.4,25655.65,25610.75,25630.65],["2026-12-17T12:15",25630.0,25647.7,25618.25,25635.25],["2026-12-17T12:30",25635.3,25644.8,25616.9,25641.65],["2026-12-17T12:45",25641.85,25665.45,25629.3,25643.9],["2026-12-17T13:00",25643.95,25646.75,25591.25,25618.2],["2026-12-17T13:15",25617.55,25627.85,25605.4,25619.15],["2026-12-17T13:30",25619.15,25626.75,25588.95,25623.5],["2026-12-17T13:45",25623.4,25640.5,25598.25,25601.1],["2026-12-17T14:00",25601.15,25659.55,25600.55,25658.3],["2026-12-17T14:15",25658.3,25669.4,25637.55,25664.0],["2026-12-17T14:30",25663.8,25664.0,25636.95,25647.3],["2026-12-17T14:45",25647.25,25653.35,25614.55,25615.6],["2026-12-17T15:00",25615.6,25652.15,25611.8,25641.4],["2026-12-17T15:15",25641.6,25679.65,25623.5,25662.55]],"lines":[[25758.7,25,49,"CPR top","brand"],[25697.37,25,49,"CPR bottom","brand",1],[25575.67,25,49,"S1","mut"],[25484.63,25,49,"S2","mut",1]],"marks":[[25,25624.2,1],[27,25427.9,2],[49,25707.65,3]],"cap":"Nifty 50, 16 and 17 December 2026. The CPR for 17 December (blue lines) was never touched that day."}};
