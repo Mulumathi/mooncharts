@@ -59,6 +59,114 @@ const CASES = [{
   solved: 'Profit rose because Ashoka sold assets. The core business is shrinking, margins are falling and FY27 guidance is cut to flat to +5%. Debt is lower, but the engine is smaller.',
   watch: ['Q3 FY27: does core profit recover without one-time items?', 'Order book ₹15,964 Cr: does it turn into sales growth?', 'More asset sales: more gains, smaller business'],
   sources: 'FY26 audited and Q2 FY27 results (company filings); price, book value, equity, cash flow, debtor days and promoter holding from Screener.in. Core profit is approximate: exceptional gains are taken before tax.'
+}, {
+  id: 'sharda', no: 2, name: 'Sharda Cropchem', sym: 'SHARDACROP', sector: 'Agrochemicals',
+  price: '₹644', mcap: '₹5,811 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Debt-free. ROE <span class="cg">23%</span>. P/E only <span class="cg">9</span>.', 'What is the catch?'],
+  teaser: 'Debt-free, ROE 23%, P/E only 9. What is the catch?',
+  stats: [['+124%', 'FY26 profit', ''], ['−50%', 'from 52-week high', 'neg'], ['₹0', 'debt', '']],
+  clues: [
+    { src: 'Margins', q: 'Where did the profit jump come from?', wide: true,
+      viz: { type: 'bars', b: [['10%', 'FY24', 30], ['14%', 'FY25', 42], ['20%', 'FY26', 60, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales = ₹1,059 ÷ ₹5,268 (FY26)',
+      so: 'Margins doubled from the FY24 low. Profit rose from ₹304 Cr to ₹681 Cr.',
+      find: 'P&L · Operating profit, Revenue from operations' },
+    { src: 'Growth quality', q: 'Is it selling more, or charging more?',
+      viz: { type: 'bars', b: [['−5.1%', 'Volume', 16, 1], ['+18.3%', 'Price, FX, mix', 66], ['+13%', 'Revenue', 48]] },
+      f: 'Revenue growth = Volume change + Price/FX/mix change (Q2 FY27)',
+      so: 'Charging more. Volume fell; price, currency and product mix did the work.',
+      find: 'Investor presentation / concall · Q2 FY27' },
+    { src: 'Cash flow', q: 'How much profit becomes free cash?', big: '23%', bigNote: 'of profit',
+      viz: { type: 'split', a: 23, la: 'Free cash flow ₹158 Cr', lb: 'Not free cash ₹523 Cr' },
+      f: 'Free cash flow ÷ Net profit = ₹158 ÷ ₹681 (FY26)',
+      so: 'Operating cash is fine (₹656 Cr), but most of it goes back into capex.',
+      find: 'Cash flow statement · Operating and investing lines' },
+    { src: 'Balance sheet', q: 'Is it safe?', big: '₹846 Cr', bigNote: 'cash & liquid investments, no debt', ring: '166d',
+      f: 'Debtor days = Receivables ÷ Sales × 365',
+      so: 'No debt and plenty of cash. But customers take about 166 days to pay.',
+      find: 'Balance sheet · Trade receivables, Cash · Q2 FY27 release' },
+    { src: 'Price', q: 'Cheap on profit. Cheap on cash?',
+      viz: { type: 'bars', b: [['9.0×', 'P/E', 18], ['36.8×', 'Price ÷ FCF', 72, 1]] },
+      f: 'Price ÷ FCF = Market cap ÷ Free cash flow = ₹5,811 ÷ ₹158',
+      so: 'On profit it looks cheap. On free cash it is not.',
+      find: 'Market cap · Cash flow statement' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+21.9%', 'FY26 sales ÷ FY25 sales − 1 = ₹5,268 ÷ ₹4,320 − 1', 'Guidance for FY27: 10–15%.', 'good'],
+      ['Registrations', '3,044', 'Approved product registrations (946 pending)', 'Each one lets it sell a product in a country.', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '23.2%', 'Net profit ÷ Equity', '3-year average is 13.2%, pulled down by weak FY24.', 'good'],
+      ['ROCE', '30.2%', 'EBIT ÷ Capital employed', 'High return on the money used.', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹158 Cr', 'Cash from operations − Capex (FY26)', 'Low against ₹681 Cr profit.', 'watch'],
+      ['FCF yield', '2.7%', 'FCF ÷ Market cap = ₹158 ÷ ₹5,811', 'Low: cash return to the owner is small today.', 'watch'] ] },
+    { g: 'Valuation', t: [
+      ['Price to book', '1.8×', 'Price ÷ Book value per share = ₹644 ÷ ₹360', '', 'good'],
+      ['EV / EBITDA', '4.6×', '(Market cap − Cash) ÷ TTM EBITDA = ₹4,965 ÷ ₹1,078', '', 'good'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '74.8%', 'Promoter shares ÷ Total shares', 'Unchanged since Dec 2023.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹158 Cr', r: '12%', g: '+9.0%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹5,811 = ₹158 × (1 + g) ÷ (12% − g)',
+    so: 'At today\'s price, the market assumes free cash flow grows about 9% a year, forever. Profit looks cheap; cash is priced for growth.',
+    note: 'Simple model: FY26 FCF, 12% required return. Change the inputs and the answer changes.' },
+  solved: 'The business is healthy: margins are back to 20%, there is no debt and ₹846 Cr in cash. The catch is cash and volume. Only ₹23 of every ₹100 profit becomes free cash, and the latest growth came from higher prices, not more volume.',
+  watch: ['Volume: does it turn positive again?', 'Free cash flow: does capex come down?', 'Debtor days near 166: do they fall?'],
+  sources: 'FY26 annual figures and price from Screener.in (18 Dec 2026); Q2 FY27 results, volume split, cash and registrations from company release and concall (30 Oct 2026).'
+}, {
+  id: 'newgen', no: 3, name: 'Newgen Software', sym: 'NEWGEN', sector: 'IT – Software products',
+  price: '₹392', mcap: '₹5,592 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Sales grew <span class="cg">17%</span> a year for 3 years.', 'The stock fell <span class="cg">53%</span> in one. Why?'],
+  teaser: 'Sales grew 17% a year for 3 years. The stock fell 53% in one. Why?',
+  stats: [['+17%', 'sales, 3-yr CAGR', ''], ['+5.4%', 'Q2 FY27 sales', 'neg'], ['−53%', 'stock, 1 year', 'neg']],
+  clues: [
+    { src: 'Growth', q: 'Is growth slowing?', wide: true,
+      viz: { type: 'bars', b: [['17%', '3-yr CAGR', 68], ['5.9%', 'FY26', 24, 1], ['5.4%', 'Q2 FY27', 22, 1]] },
+      f: 'Sales growth = (This year ÷ Last year) − 1 = ₹1,574 ÷ ₹1,487 − 1 (FY26)',
+      so: 'Yes. Growth dropped from 17% a year to about 5–6%. India licence deals were delayed in Q2.',
+      find: 'P&L · Revenue from operations · Q2 FY27 concall' },
+    { src: 'Revenue quality', q: 'How much revenue repeats every year?', big: '62%', bigNote: 'annuity share, FY26',
+      viz: { type: 'split', a: 62, la: 'Annuity (SaaS, support) 62%', lb: 'One-time licences & services 38%' },
+      f: 'Annuity share = Recurring revenue ÷ Total revenue',
+      so: 'Most revenue repeats, so the base is stable even when new deals slip.',
+      find: 'Investor presentation · Revenue mix' },
+    { src: 'Margins', q: 'Did profitability crack?',
+      viz: { type: 'bars', b: [['22%', 'FY23', 55], ['23%', 'FY24', 58], ['25%', 'FY25', 63], ['26%', 'FY26', 66, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales = ₹406 ÷ ₹1,574',
+      so: 'No. Margins kept rising. FY26 profit dipped 4% due to a one-time Labour Code charge.',
+      find: 'P&L · Operating profit · Exceptional items' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '74%', bigNote: 'FCF ÷ profit', ring: '164d',
+      f: 'Free cash flow ÷ Net profit = ₹223 ÷ ₹301 (FY26)',
+      so: 'Mostly yes. Watch receivables: debtor days rose from 145 to 164.',
+      find: 'Cash flow statement · Balance sheet · Trade receivables' },
+    { src: 'Price', q: 'What is the market paying now?', big: '17.5×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹392 ÷ ₹22.39',
+      so: 'The price was reset for slower growth, not for a broken business.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+5.9%', 'FY26 sales ÷ FY25 sales − 1', 'Was 17% a year over 3 years.', 'watch'],
+      ['Annuity growth', '+14%', 'Q1 FY27 annuity revenue ÷ Q1 FY26 − 1 (₹254 Cr)', 'Recurring revenue still growing double digits.', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '19.6%', 'Net profit ÷ Equity', 'Healthy.', 'good'],
+      ['ROCE', '25.0%', 'EBIT ÷ Capital employed', 'High return on the money used.', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹223 Cr', 'Cash from operations − Capex (FY26)', '74% of profit.', 'good'],
+      ['FCF yield', '4.0%', 'FCF ÷ Market cap = ₹223 ÷ ₹5,592', '', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '17.5×', 'Price ÷ TTM EPS = ₹392 ÷ ₹22.39', '', 'good'],
+      ['Price to book', '3.0×', 'Price ÷ Book value per share = ₹392 ÷ ₹130', '', 'good'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '53.5%', 'Promoter shares ÷ Total shares', 'Down from 55.1% in Dec 2023.', 'watch'],
+      ['FII holding', '13.8%', 'Foreign institutions ÷ Total shares', 'Down from a 20.3% peak (Dec 2024).', 'watch'] ] }
+  ],
+  rdcf: { fcf: '₹223 Cr', r: '12%', g: '+7.7%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹5,592 = ₹223 × (1 + g) ÷ (12% − g)',
+    so: 'At today\'s price, the market assumes free cash flow grows about 8% a year, forever. Recent sales growth is 5–6%.',
+    note: 'Simple model: FY26 FCF, 12% required return. Change the inputs and the answer changes.' },
+  solved: 'The business did not break: margins rose to 26%, 62% of revenue repeats every year and profit turns into cash. What changed is speed. Growth fell from 17% a year to about 5–6%, and the price was reset for that.',
+  watch: ['India licence deals: do delayed orders close?', 'Annuity growth: does it stay in double digits?', 'Debtor days near 164: do they fall?'],
+  sources: 'Annual figures, price, holdings and working capital from Screener.in (18 Dec 2026); Q1 and Q2 FY27 results and concall (23 Oct 2026); FY26 annuity share and Labour Code charge from company results.'
 }];
 window.CASEFILES = CASES;
 
