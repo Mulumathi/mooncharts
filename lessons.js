@@ -490,6 +490,88 @@ window.COURSES = [
 <div class="rule"><b>Rule 5</b><p>A setup you have not counted is a story. Count fifty of them before you believe it.</p></div>
 <ul class="kp"><li>Use the model to plan trades, not to predict with certainty.</li><li>Your own records are the only evidence that matters for your trading.</li></ul>`}
  ]},
+{id:"busted", title:"Tested and Busted", level:"Must read", blurb:"Popular setups from YouTube and Instagram, tested on five years of Nifty, Bank Nifty, BTC and ETH. Read this before you pay for any trading course.",
+ ch:[
+ {t:"Why we tested", m:4, h:`
+<span class="busted">TESTED AND BUSTED</span>
+<p>Every day, someone posts a chart with a perfect setup: a sweep, a break of structure, a gap, and a rocket to the target. It looks like a system. So we took the most popular ones, wrote the rules down exactly, and ran them on five years of real data.</p>
+<figure data-fig="tb_score"></figure>
+<h4>How the test worked</h4>
+<ul><li><b>Markets:</b> Nifty 50 and Bank Nifty (NSE), BTC and ETH (Binance USDT futures).</li><li><b>Period:</b> January 2022 to December 2026, every 15-minute and 5-minute candle.</li><li><b>Rules fixed first:</b> written down before the data was opened, so nothing was tuned to look good.</li><li><b>Costs included:</b> 2 points per Nifty trade, 6 per Bank Nifty trade, 0.10% per crypto trade.</li><li><b>Honest fills:</b> if stop and target are hit in the same candle, it counts as a loss.</li></ul>
+<h4>What R means</h4>
+<p>Results are in <b>R</b>, the amount you risk on one trade. Risk ₹1,000 and lose: −1R. Make ₹2,000: +2R. A result of −100R with ₹1,000 risk per trade means you lost ₹1,00,000.</p>
+<div class="rule"><b>The point</b><p>We are not saying these ideas are useless. We are saying they do not make money as automatic buy and sell rules. Each chapter shows why, and what you can still use.</p></div>
+<ul class="kp"><li>18 of 20 tests lost money after costs.</li><li>The two that did not made about 0.01R per trade, and each lost on its sister market.</li></ul>`},
+ {t:"Busted: the sweep + BOS + gap entry", m:6, h:`
+<p><b>The claim:</b> wait for price to sweep a high or low, break structure the other way, and leave a gap. Enter when price comes back to the gap. This is the most posted "smart money" entry.</p>
+<figure data-real="tb_m1miss"></figure>
+<h4>The result</h4>
+<figure data-fig="tb_c_M1base"></figure>
+<p>After costs it lost money on all four markets. On BTC and ETH it lost heavily: −228.6R and −104.0R. Even before costs, it made almost nothing.</p>
+<h4>Why it fails</h4>
+<figure data-fig="tb_funnel"></figure>
+<ol class="stg"><li><b>The best setups never fill.</b> When the turn is strong, price runs to the target without coming back. You see a winner. Your order never filled.</li><li><b>The ones that fill are weaker.</b> If price came back to your gap, the turn was often not strong.</li><li><b>Targets are too far.</b> On Nifty, only 1 of 53 filled trades reached its target the same day.</li><li><b>Posted charts are picked afterwards.</b> Nobody posts the trade that stopped out.</li></ol>
+<div class="rule"><b>Busted</b><p>Followed mechanically, it lost on Nifty, Bank Nifty, BTC and ETH over five years. Changing the target or the timeframe made it worse, not better.</p></div>
+<ul class="kp"><li>A chart where price went to the target without you is not a win.</li><li>Ask anyone selling this setup how many of their posted trades actually filled.</li></ul>`},
+ {t:"Busted: the previous-day high/low trap", m:6, h:`
+<p><b>The claim:</b> when price breaks yesterday's high or low and quickly comes back inside, the break was a trap. Trade back toward the other side of yesterday's range.</p>
+<figure data-real="tb_m2short"></figure>
+<figure data-real="tb_m2fail"></figure>
+<p>Both charts follow the same rules. Only one gets posted.</p>
+<h4>The result</h4>
+<figure data-fig="tb_c_M2base"></figure>
+<h4>Why it fails: costs</h4>
+<figure data-fig="tb_costs"></figure>
+<p>This is the one idea with a real effect. Before costs, it made money on every market. But the profit per trade is so small that brokerage, taxes and slippage take all of it, and more. Two points on a Nifty trade sounds like nothing. Over 557 trades it decided the result.</p>
+<h4>Why it fails: luck of the year</h4>
+<figure data-fig="tb_years"></figure>
+<p>Someone who tested it only in 2024 would think they found gold. The next year took it all back.</p>
+<div class="rule"><b>Busted</b><p>Before costs: positive everywhere. After costs: negative on Nifty, BTC and ETH, and close to zero on Bank Nifty.</p></div>
+<ul class="kp"><li>A small edge before costs is not an edge you can trade.</li><li>Any result from one year, or three months, is not evidence.</li></ul>`},
+ {t:"Busted: \"price must fill the gap\"", m:4, h:`
+<p><b>The claim:</b> a fair value gap is a magnet. Price comes back to fill it, so you can trade toward the gap or from it.</p>
+<figure data-fig="l_fvg"></figure>
+<h4>The test</h4>
+<p>We found every daily fair value gap in five years, and checked how often price came back into it within 20 days. Then we did the same for random zones of the same size, placed just under an ordinary up day.</p>
+<figure data-fig="tb_fvg"></figure>
+<p>Real gaps were revisited about 80% of the time. So were random zones. On BTC and ETH the random zones were revisited slightly <i>more</i> often.</p>
+<h4>Why it fails</h4>
+<p>Prices wander up and down. Any area close to the current price gets visited again sooner or later. The gap is not pulling price back; price is simply moving around, and the gap happens to be nearby.</p>
+<div class="rule"><b>Busted</b><p>A fair value gap is revisited no more often than any random zone of the same size.</p></div>
+<ul class="kp"><li>"80% of gaps get filled" sounds impressive until you see 80% of random zones also get filled.</li><li>Always ask: compared to what?</li></ul>`},
+ {t:"Busted: BOS and CHoCH as signals", m:4, h:`
+<p><b>The claim:</b> a break of structure confirms the trend, so buy it. A change of character means the trend has turned, so reverse.</p>
+<figure data-fig="s_choch"></figure>
+<h4>The test</h4>
+<p>On daily candles, we marked every swept low, every break of structure and every change of character, then measured the move over the next 5 to 10 days. We compared it with the move after any ordinary day.</p>
+<figure data-fig="tb_daily"></figure>
+<p>On BTC and ETH, buying after a break of structure did slightly <i>worse</i> than buying on a random day. On Nifty it did slightly better, but the difference is small enough to be luck.</p>
+<h4>Why it fails</h4>
+<ul><li><b>Everyone sees it.</b> A break of a clean high is on every chart. Anything that obvious is already in the price.</li><li><b>Labels come late.</b> A swing is only confirmed after a few more candles, so the signal arrives after much of the move.</li><li><b>Hindsight.</b> On a past chart you know which break mattered. Live, every break looks the same.</li></ul>
+<div class="rule"><b>Busted</b><p>BOS and CHoCH describe what happened. They do not tell you what happens next.</p></div>
+<ul class="kp"><li>Use structure to describe the chart, not to predict it.</li><li>No signal in this test beat a random day by more than luck.</li></ul>`},
+ {t:"Busted: 5-minute scalping", m:3, h:`
+<p><b>The claim:</b> the same setups on a 5-minute chart give more trades and tighter stops, so more profit.</p>
+<figure data-fig="tb_tf"></figure>
+<h4>Why it fails</h4>
+<p>A tighter stop sounds safer, but costs stay the same size. A 2-point cost on a 40-point stop is 5% of your risk. On a 10-point stop it is 20%. You pay that on every trade, win or lose.</p>
+<div class="ex"><b>The numbers</b><p>Same rules, 2R target. On 5-minute charts Nifty lost 45.7R over 259 trades, eight times worse than on 15-minute. BTC lost 537R over 988 trades.</p></div>
+<div class="rule"><b>Busted</b><p>More trades on a smaller timeframe means more costs, not more profit.</p></div>
+<ul class="kp"><li>The smaller the stop, the bigger the share eaten by costs.</li><li>Brokers earn on every trade. Scalping makes them rich first.</li></ul>`},
+ {t:"What survives", m:5, h:`
+<p>After all these tests, some things are still true and still useful. They just are not buy and sell signals.</p>
+<h4>1. Keep your stop away from obvious levels</h4>
+<p>Price does run through obvious highs and lows. After Nifty swept and reclaimed a daily low, it traded below that low again within five days 62% of the time. If your stop sits just under yesterday's low, it is sitting where everyone else's is.</p>
+<h4>2. Do not chase a move beyond yesterday's range at the open</h4>
+<p>Nifty opened above the previous day's high on 27% of days and below the low on 16%. Some run, some reverse, and the tests found no reliable way to tell which in advance.</p>
+<h4>3. Count costs before anything else</h4>
+<p>The only idea with a real effect lost it all to costs. Work out your cost per trade as a share of your stop before you start.</p>
+<h4>4. Five questions to ask any setup seller</h4>
+<ol><li>How many trades, over how many years?</li><li>Are costs included?</li><li>Does it count the trades that never filled?</li><li>Were the rules fixed before the test, or adjusted after?</li><li>Does it work on a second market it was not designed on?</li></ol>
+<p>If the answer to any of these is "no" or "I don't know", treat the setup as unproven.</p>
+<div class="rule"><b>Our promise</b><p>Every number in this course comes from a test you can check: the code is published on our GitHub. When we test something new, it goes here, whether it passes or fails.</p></div>
+<ul class="kp"><li>Learn structure and liquidity to read charts and place stops.</li><li>Do not pay for a "system" built on them without five years of tested results.</li></ul>`}
+ ]},
 {id:"risk", title:"Risk and discipline", level:"Essential", blurb:"The part that decides whether you are still trading in a year. Position size, stops, expectancy and leverage, with a calculator.",
  ch:[
  {t:"Position size", m:4, h:`

@@ -122,6 +122,8 @@ details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
 #art .stg{list-style:none;counter-reset:s;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}#art .stg li{counter-increment:s;position:relative;padding-left:38px;margin:0;font-size:16px}#art .stg li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px Inter,sans-serif;display:grid;place-items:center}
 #art figure svg text{font-size:12.5px}
 @media(max-width:600px){#art .stg{grid-template-columns:minmax(0,1fr)}}
+#art table.score td{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}#art table.score td:first-child{text-align:left;font-weight:500}#art table.score td small{display:block;font-weight:400;font-size:11.5px;color:var(--mut)}#art table.score td.neg{color:var(--dn);background:color-mix(in srgb,var(--dn) 7%,transparent)}#art table.score td.pos{color:var(--up);background:color-mix(in srgb,var(--up) 9%,transparent)}
+#art .busted{display:inline-block;border:3px solid var(--dn);color:var(--dn);font:800 15px var(--disp);letter-spacing:.12em;padding:4px 12px;border-radius:6px;transform:rotate(-4deg);margin:4px 0 14px}
 #art .formula{font:600 17px Inter,sans-serif;background:var(--sf);border-radius:10px;padding:14px 18px;text-align:center}
 #art figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:16px}#art figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 #art .tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0}#art table{font-size:15px}#art td{white-space:normal}#art td:first-child,#art th:first-child{white-space:nowrap}
@@ -285,6 +287,7 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 <div id="toast" role="status"></div>
 
 <script src="lessons.js"></script>
+<script src="tested.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -568,6 +571,44 @@ function realFig(el,x){const W=Math.max(300,Math.min(760,el.clientWidth||(el.par
  for(const m of x.marks||[]){const yy=Y(m[1]);g+=`<circle cx="${X(m[0])}" cy="${yy}" r="10" style="fill:var(--ink)"/><text x="${X(m[0])}" y="${yy+4}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:11px">${m[2]}</text>`}
  g+=`<text x="${l+2}" y="${t+12}" style="font-weight:700">${x.name}</text><text x="${l+2}" y="${t+28}" style="fill:var(--mut)">${x.tf==='1d'?'Daily':'15-minute'} candles · NSE</text>`;
  return svg(W,H,g,x.name+' chart: '+x.cap)+`<figcaption>${x.cap}</figcaption>`}
+const TBN={'M1-base':'Sweep + BOS + gap entry','M1-2R':'Same, 2R target','M1-5m':'Same, on 5-minute charts','M2-base':'Previous-day high/low trap','M2-deep':'Same, deeper close back inside'};
+const fR=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en-IN',{maximumFractionDigits:1})+'R';
+const fP=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
+function tbWrap(W,H,g,label,cap){return svg(W,H,g,label).replace('<svg ','<svg height="'+H+'" ')+`<figcaption>${cap}</figcaption>`}
+function tbScore(){const T=window.TB;if(!T)return'';const ms=['M1-base','M1-2R','M1-5m','M2-base','M2-deep'];
+ return `<div class="tblw"><table class="score"><tr><th>Rule, followed exactly</th>${T.markets.map(m=>`<th>${m}</th>`).join('')}</tr>${ms.map(k=>`<tr><td>${TBN[k]}</td>${T.models[k].map(o=>`<td class="${o.net>0?'pos':'neg'}">${fR(o.net)}<small>${o.trades} trades</small></td>`).join('')}</tr>`).join('')}</table></div><figcaption>Result after costs, 15-minute charts unless stated, January 2022 to December 2026. Red: lost money. Green: made money. 18 of 20 cells are red, and the two green cells are about 0.01R per trade.</figcaption>`}
+function tbCurves(el,k){const T=window.TB;if(!T)return'';const rows=T.models[k],W=Math.max(300,el.clientWidth||640),one=W<560,cols=one?1:2,pw=W/cols,ph=150,H=Math.ceil(rows.length/cols)*(ph+22);let g='';
+ const mon=[];for(let y=2022;y<=2026;y++)for(let m=1;m<=12;m++)mon.push(y+'-'+String(m).padStart(2,'0'));
+ rows.forEach((o,i)=>{const x0=(i%cols)*pw+8,y0=Math.floor(i/cols)*(ph+22)+20,w=pw-70,vals=o.c.flatMap(c=>[c[1],c[2]]).concat([0]),lo=Math.min(...vals),hi=Math.max(...vals),sp=(hi-lo)||1;
+  const X=ym=>x0+mon.indexOf(ym)/(mon.length-1)*w,Y=v=>y0+8+(hi-v)/sp*(ph-24),line=j=>o.c.map(c=>X(c[0]).toFixed(1)+','+Y(c[j]).toFixed(1)).join(' '),last=o.c[o.c.length-1];
+  g+=`<text x="${x0}" y="${y0-4}" style="font-weight:700">${o.m}</text><line x1="${x0}" x2="${x0+w}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--line)" stroke-width="1.5"/>`;
+  ['2023','2024','2025','2026'].forEach(yr=>{const xx=X(yr+'-01');g+=`<line x1="${xx}" x2="${xx}" y1="${y0+8}" y2="${y0+ph-16}" style="stroke:var(--line)" stroke-dasharray="2 3"/><text x="${xx}" y="${y0+ph-2}" text-anchor="middle" style="fill:var(--mut);font-size:11px">${yr}</text>`});
+  g+=`<polyline points="${line(2)}" fill="none" style="stroke:var(--mut)" stroke-width="1.5" stroke-dasharray="4 3"/><polyline points="${line(1)}" fill="none" style="stroke:var(--${last[1]>=0?'up':'dn'})" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g+=`<text x="${x0+w+6}" y="${Y(last[1])+4}" style="fill:var(--${last[1]>=0?'up':'dn'});font-weight:700">${fR(last[1])}</text><text x="${x0+w+6}" y="${Y(last[2])+(Math.abs(Y(last[2])-Y(last[1]))<14?(last[2]>last[1]?-10:16):4)}" style="fill:var(--mut);font-size:11px">${fR(last[2])}</text>`});
+ return tbWrap(W,H,g,TBN[k]+' cumulative result',`${TBN[k]}: running total in R, five years. Solid line: after costs. Dashed line: before costs.`)}
+function tbBars(el,groups,series,cap,label,fmt){const W=Math.max(300,el.clientWidth||640),H=W<480?260:290,l=8,r=8,t=48,b=50,all=groups.flatMap(g=>g.v).concat([0]),lo=Math.min(...all),hi=Math.max(...all),sp=(hi-lo)||1,Y=v=>t+(hi-v)/sp*(H-t-b),gw=(W-l-r)/groups.length,bw=Math.min(34,gw/(series.length+1.2));let g='';
+ g+=`<line x1="${l}" x2="${W-r}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--ink)" stroke-width="1"/>`;
+ groups.forEach((gr,i)=>{const cx=l+gw*(i+.5);gr.v.forEach((v,j)=>{const x=cx+(j-(series.length-1)/2)*(bw+3)-bw/2,c=series[j].c||(v>=0?'up':'dn');g+=`<rect x="${x}" y="${Math.min(Y(v),Y(0))}" width="${bw}" height="${Math.max(1,Math.abs(Y(v)-Y(0)))}" rx="2" style="fill:var(--${c});opacity:${series[j].o||1}"/>${fmt===0?'':`<text x="${x+bw/2}" y="${v>=0?Y(v)-5:Y(v)+13}" text-anchor="middle" style="font-size:11px;fill:var(--ink)">${(fmt||fR)(v)}</text>`}`});
+  g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" style="font-weight:600">${gr.m}</text>`});
+ let lx=l;series.forEach(s=>{g+=`<rect x="${lx}" y="6" width="12" height="12" rx="2" style="fill:var(--${s.c||'up'});opacity:${s.o||1}"/><text x="${lx+17}" y="16" style="fill:var(--mut);font-size:12px">${s.n}</text>`;lx+=s.n.length*7+40});
+ return tbWrap(W,H,g,label,cap)}
+FIG.tb_score=()=>tbScore();
+for(const k of ['M1-base','M2-base','M1-5m'])FIG['tb_c_'+k.replace('-','')]=el=>tbCurves(el,k);
+FIG.tb_costs=el=>{const T=window.TB;return tbBars(el,T.models['M2-base'].map(o=>({m:o.m,v:[o.gross,o.net]})),[{n:'Before costs',c:'brand',o:.45},{n:'After costs',c:'dn'}],'Previous-day high/low trap, five years. Every market makes money before costs and loses it after.','Before and after costs')};
+FIG.tb_tf=el=>{const T=window.TB;return tbBars(el,T.markets.map((m,i)=>({m,v:[T.models['M1-2R'][i].net,T.models['M1-5m'][i].net]})),[{n:'15-minute',c:'dn',o:.45},{n:'5-minute',c:'dn'}],'Same rules, same 2R target, after costs. Moving to 5-minute candles multiplies the losses.','15-minute against 5-minute')};
+FIG.tb_years=el=>{const T=window.TB,ys=['2022','2023','2024','2025','2026'];return tbBars(el,ys.map(y=>({m:y,v:T.models['M2-base'].map(o=>o.yrs[y]||0)})),T.markets.map((m,i)=>({n:m,c:['brand','oi','up','dn'][i],o:.85})),'Previous-day high/low trap, result after costs by year. Good years are followed by bad ones; no market is positive every year.','Results by year',0)};
+FIG.tb_funnel=el=>{const T=window.TB,o=T.models['M1-base'],W=Math.max(300,el.clientWidth||640),one=W<560,cols=one?2:4,pw=W/cols,rows=Math.ceil(o.length/cols),ph=176,H=rows*ph;let g='';
+ o.forEach((x,i)=>{const x0=(i%cols)*pw+6,y0=Math.floor(i/cols)*ph+4,w=pw-16,steps=[['Setups seen',x.setups,'ink'],['Missed: target hit first',x.res.missed||0,'mut'],['Order filled',x.trades,'brand'],['Reached target',x.res.target||0,'up']],mx=x.setups;
+  g+=`<text x="${x0}" y="${y0+14}" style="font-weight:700">${x.m}</text>`;
+  steps.forEach((s,j)=>{const yy=y0+26+j*36,bw=Math.max(3,w*s[1]/mx);g+=`<rect x="${x0}" y="${yy}" width="${bw}" height="14" rx="3" style="fill:var(--${s[2]});opacity:${s[2]==='ink'?.18:.8}"/><text x="${x0}" y="${yy+28}" style="fill:var(--mut);font-size:11.5px">${s[0]}: <tspan style="fill:var(--ink);font-weight:700">${s[1].toLocaleString('en-IN')}</tspan></text>`})});
+ return tbWrap(W,H,g,'Sweep entry funnel','Sweep + BOS + gap entry, 15-minute, five years. Most setups never become trades, and the "missed" ones are the clean charts that get posted.')};
+FIG.tb_daily=el=>{const T=window.TB,d=T.daily,W=Math.max(300,el.clientWidth||640),rowsH=44,t=36,H=t+d.length*rowsH*2+20,l=W<480?86:120,r=24,vals=d.flatMap(x=>[x.base5,x.pdl5,x.base10,x.bos10]).concat([0]),lo=Math.min(...vals)-.2,hi=Math.max(...vals)+.2,X=v=>l+(v-lo)/(hi-lo)*(W-l-r);let g='';
+ g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${t-6}" y2="${H-14}" style="stroke:var(--ink)"/><circle cx="${l}" cy="12" r="6" style="fill:var(--mut)"/><text x="${l+11}" y="16" style="fill:var(--mut);font-size:12px">Any day</text><circle cx="${l+80}" cy="12" r="6" style="fill:var(--brand)"/><text x="${l+91}" y="16" style="fill:var(--mut);font-size:12px">After the signal</text>`;
+ const sec=[['Swept low, next 5 days','base5','pdl5'],['Break of structure up, next 10 days','base10','bos10']];
+ sec.forEach((s,si)=>{const y0=t+si*d.length*rowsH;g+=`<text x="8" y="${y0+8}" style="font-weight:700">${s[0]}</text>`;
+  d.forEach((x,i)=>{const y=y0+24+i*rowsH*(W<480?.9:.82),a=x[s[1]],b=x[s[2]];g+=`<text x="8" y="${y+4}" style="fill:var(--mut)">${x.m}</text><line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-width="3"/><circle cx="${X(a)}" cy="${y}" r="6" style="fill:var(--mut)"/><circle cx="${X(b)}" cy="${y}" r="6" style="fill:var(--brand)"/>${(()=>{const rx=Math.max(X(a),X(b))+10,tx=fP(b)+' vs '+fP(a),fit=rx+tx.length*6.2<W;if(W<480)return`<text x="8" y="${y+16}" style="font-size:10.5px;fill:var(--mut)">${tx}</text>`;return`<text x="${fit?rx:Math.min(X(a),X(b))-10}" y="${y+4}" text-anchor="${fit?'start':'end'}" style="font-size:11px;fill:var(--ink)">${tx}</text>`})()}`})});
+ return tbWrap(W,H,g,'Daily signals against any day','Average move after the signal (blue) against the average move after any day (grey), daily candles, five years. The gaps are small and none is large enough to rule out luck.')};
+FIG.tb_fvg=el=>{const T=window.TB,F=T.fvgBase;return tbBars(el,T.markets.map(m=>({m,v:[F[m].fvg[0],F[m].placebo[0]]})),[{n:'Real fair value gap',c:'brand'},{n:'Random zone, same size',c:'mut',o:.55}],'Share of zones that price traded back into within 20 days, daily candles. A random zone of the same size, just below an ordinary up day, gets revisited just as often.','Fair value gaps against random zones',v=>Math.round(v)+'%')};
 function payTool(el){let cur='bull';const draw=()=>{const s=STR[cur],r=payoffSvg(s.legs,s.lo,s.hi),lot=65;
   el.innerHTML=`<div class="chips" style="margin-bottom:12px">${Object.entries(STR).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${v.n}</button>`).join('')}</div>${r.html}
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;box-shadow:none"><div><span>Max profit</span><b class="up">${s.mp||'₹'+f(r.mx,0)}</b><span>${s.mp?'grows with the move':'₹'+f(r.mx*lot,0)+' per lot of 65'}</span></div><div><span>Max loss</span><b class="dn">₹${f(-r.mn,0)}</b><span>₹${f(-r.mn*lot,0)} per lot of 65</span></div><div style="border:0"><span>Break-even</span><b>${r.be.map(x=>f(x,0)).join(' · ')}</b><span>${s.legs.map(g=>(g.q>0?'Buy ':'Sell ')+f(g.k,0)+(g.c?' CE':' PE')).join(', ')}</span></div></div>`};
