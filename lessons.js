@@ -707,6 +707,73 @@ window.COURSES = [
 <div class="rule"><b>Our promise</b><p>Every number in this course comes from a test you can check: the code is published on our GitHub. When we test something new, it goes here, whether it passes or fails.</p></div>
 <ul class="kp"><li>Learn structure and liquidity to read charts and place stops.</li><li>Do not pay for a "system" built on them without five years of tested results.</li></ul>`}
  ]},
+{id:"unlearn", title:"Unlearn the market", level:"Must read", blurb:"RSI, Supertrend, breakouts, moving averages, MACD and Bollinger Bands, tested on five years of Nifty, Bank Nifty, BTC and ETH. What to unlearn, and the one rule to keep.",
+ ch:[
+ {t:"Why unlearn", m:3, h:`
+<span class="busted">UNLEARN THE MARKET</span>
+<p>We learned it all: CPR, RSI, Supertrend, volume profile, market structure, liquidity sweeps. We still lost money.</p>
+<p>So we tested the most popular tools on five years of real data: Nifty, Bank Nifty, BTC and ETH. This course shows what we found.</p>
+<h4>How we tested</h4>
+<ul><li><b>Swing trades</b> on daily candles, March 2022 to December 2026.</li><li><b>The textbook rule</b>, written down before the test. Signal at the close, trade at the next open.</li><li><b>Costs included:</b> 0.04% per trade on NSE futures, 0.12% plus funding on Binance.</li><li><b>Two comparisons:</b> buying on random days for the same holding time, and simply buying and holding.</li></ul>
+<div class="rule"><b>The point</b><p>If a tool cannot beat random buying, it is not giving you an edge. It is giving you confidence.</p></div>
+<ul class="kp"><li>No tool in this course worked on all four markets.</li><li>The one thing that decided survival was the size of each bet. That is the last chapter.</li></ul>`},
+ {t:"RSI: buy oversold, sell overbought", m:3, h:`
+<span class="busted">UNLEARN THIS</span>
+<p><b>What people believe:</b> RSI below 30 means the price has fallen too much and will bounce. Above 70, it will fall.</p>
+<p><b>The rule we tested:</b> Buy when RSI(14) rises back above 30. Sell when it drops back below 70.</p>
+<div class="tblw"><table class="score"><tr><th>Market</th><th>Signals</th><th>Random</th><th>Hold</th></tr><tr><td>Nifty<small>4 trades</small></td><td class="pos" style="white-space:nowrap">+14%</td><td class="pos" style="white-space:nowrap">+13%</td><td class="pos" style="white-space:nowrap">+52%</td></tr><tr><td>Bank Nifty<small>7 trades</small></td><td class="pos" style="white-space:nowrap">+54%</td><td class="pos" style="white-space:nowrap">+16%</td><td class="pos" style="white-space:nowrap">+79%</td></tr><tr><td>BTC<small>8 trades</small></td><td class="pos" style="white-space:nowrap">+44%</td><td class="pos" style="white-space:nowrap">+12%</td><td class="pos" style="white-space:nowrap">+1%</td></tr><tr><td>ETH<small>7 trades</small></td><td class="neg" style="white-space:nowrap">−37%</td><td class="neg" style="white-space:nowrap">−16%</td><td class="neg" style="white-space:nowrap">−52%</td></tr></table></div><p class="mut sm">Five years, after costs. Signals: buying only when the rule says buy. Random: buying on random days and holding for the same number of days. Hold: buying once and keeping it.</p>
+<p><b>The fact:</b> It traded only 4 to 8 times in five years, too rarely to tell skill from luck. It did well on Bank Nifty and lost 37% on ETH.</p>
+<p><b>Why:</b> Oversold can stay oversold. RSI tells you what already happened, not what comes next.</p>
+<div class="rule"><b>Unlearn</b><p>On Nifty and Bank Nifty, just buying and holding beat this rule.</p></div>`},
+ {t:"Supertrend: buy when it turns green", m:3, h:`
+<span class="busted">UNLEARN THIS</span>
+<p><b>What people believe:</b> Green Supertrend means an uptrend has started. Buy and ride it.</p>
+<p><b>The rule we tested:</b> Buy when Supertrend (10, 3) turns green. Sell when it turns red.</p>
+<div class="tblw"><table class="score"><tr><th>Market</th><th>Signals</th><th>Random</th><th>Hold</th></tr><tr><td>Nifty<small>21 trades</small></td><td class="pos" style="white-space:nowrap">+4%</td><td class="pos" style="white-space:nowrap">+19%</td><td class="pos" style="white-space:nowrap">+52%</td></tr><tr><td>Bank Nifty<small>20 trades</small></td><td class="neg" style="white-space:nowrap">−4%</td><td class="pos" style="white-space:nowrap">+31%</td><td class="pos" style="white-space:nowrap">+79%</td></tr><tr><td>BTC<small>22 trades</small></td><td class="pos" style="white-space:nowrap">+0%</td><td class="neg" style="white-space:nowrap">−15%</td><td class="pos" style="white-space:nowrap">+1%</td></tr><tr><td>ETH<small>20 trades</small></td><td class="pos" style="white-space:nowrap">+12%</td><td class="neg" style="white-space:nowrap">−42%</td><td class="neg" style="white-space:nowrap">−52%</td></tr></table></div><p class="mut sm">Five years, after costs. Signals: buying only when the rule says buy. Random: buying on random days and holding for the same number of days. Hold: buying once and keeping it.</p>
+<p><b>The fact:</b> On Nifty and Bank Nifty it did worse than buying on random days. It won only 30% to 45% of trades. On BTC it made almost nothing in five years.</p>
+<p><b>Why:</b> A trend signal arrives after the move has started, and pays for every false start.</p>
+<div class="rule"><b>Unlearn</b><p>On Nifty and Bank Nifty, just buying and holding beat this rule.</p></div>`},
+ {t:"Buy the high, sell the low", m:3, h:`
+<span class="busted">UNLEARN THIS</span>
+<p><b>What people believe:</b> When price breaks its 20-day high, a new trend begins. Buy the breakout.</p>
+<p><b>The rule we tested:</b> Buy when the close beats the highest high of the last 20 days. Sell when it breaks the 20-day low.</p>
+<div class="tblw"><table class="score"><tr><th>Market</th><th>Signals</th><th>Random</th><th>Hold</th></tr><tr><td>Nifty<small>15 trades</small></td><td class="pos" style="white-space:nowrap">+7%</td><td class="pos" style="white-space:nowrap">+20%</td><td class="pos" style="white-space:nowrap">+52%</td></tr><tr><td>Bank Nifty<small>14 trades</small></td><td class="pos" style="white-space:nowrap">+6%</td><td class="pos" style="white-space:nowrap">+34%</td><td class="pos" style="white-space:nowrap">+79%</td></tr><tr><td>BTC<small>21 trades</small></td><td class="neg" style="white-space:nowrap">−3%</td><td class="pos" style="white-space:nowrap">+1%</td><td class="pos" style="white-space:nowrap">+1%</td></tr><tr><td>ETH<small>17 trades</small></td><td class="neg" style="white-space:nowrap">−5%</td><td class="neg" style="white-space:nowrap">−33%</td><td class="neg" style="white-space:nowrap">−52%</td></tr></table></div><p class="mut sm">Five years, after costs. Signals: buying only when the rule says buy. Random: buying on random days and holding for the same number of days. Hold: buying once and keeping it.</p>
+<p><b>The fact:</b> It did worse than random buying on Nifty, Bank Nifty and BTC. About half the breakouts failed.</p>
+<p><b>Why:</b> Everyone sees the same high. The breakout is crowded before it starts.</p>
+<div class="rule"><b>Unlearn</b><p>On Nifty and Bank Nifty, just buying and holding beat this rule.</p></div>`},
+ {t:"Moving average crossover", m:3, h:`
+<span class="busted">UNLEARN THIS</span>
+<p><b>What people believe:</b> When the 20-day average crosses above the 50-day, buy. When it crosses below, sell.</p>
+<p><b>The rule we tested:</b> Buy when the 20-day EMA crosses above the 50-day EMA. Sell when it crosses below.</p>
+<div class="tblw"><table class="score"><tr><th>Market</th><th>Signals</th><th>Random</th><th>Hold</th></tr><tr><td>Nifty<small>8 trades</small></td><td class="pos" style="white-space:nowrap">+34%</td><td class="pos" style="white-space:nowrap">+25%</td><td class="pos" style="white-space:nowrap">+52%</td></tr><tr><td>Bank Nifty<small>13 trades</small></td><td class="pos" style="white-space:nowrap">+10%</td><td class="pos" style="white-space:nowrap">+33%</td><td class="pos" style="white-space:nowrap">+79%</td></tr><tr><td>BTC<small>15 trades</small></td><td class="pos" style="white-space:nowrap">+39%</td><td class="pos" style="white-space:nowrap">+10%</td><td class="pos" style="white-space:nowrap">+1%</td></tr><tr><td>ETH<small>16 trades</small></td><td class="pos" style="white-space:nowrap">+15%</td><td class="neg" style="white-space:nowrap">−33%</td><td class="neg" style="white-space:nowrap">−52%</td></tr></table></div><p class="mut sm">Five years, after costs. Signals: buying only when the rule says buy. Random: buying on random days and holding for the same number of days. Hold: buying once and keeping it.</p>
+<p><b>The fact:</b> It beat random buying on Nifty, BTC and ETH, but lost to it on Bank Nifty. Only 8 to 16 trades in five years.</p>
+<p><b>Why:</b> A crossover is two lagging lines agreeing late. It can help you stay out of a crash, but it is not a buy signal you can trust.</p>
+<div class="rule"><b>Unlearn</b><p>On Nifty and Bank Nifty, just buying and holding beat this rule.</p></div>`},
+ {t:"MACD crossover", m:3, h:`
+<span class="busted">UNLEARN THIS</span>
+<p><b>What people believe:</b> MACD crossing above its signal line means momentum has turned up. Buy.</p>
+<p><b>The rule we tested:</b> Buy when MACD (12, 26, 9) crosses above the signal line. Sell when it crosses below.</p>
+<div class="tblw"><table class="score"><tr><th>Market</th><th>Signals</th><th>Random</th><th>Hold</th></tr><tr><td>Nifty<small>45 trades</small></td><td class="pos" style="white-space:nowrap">+26%</td><td class="pos" style="white-space:nowrap">+20%</td><td class="pos" style="white-space:nowrap">+52%</td></tr><tr><td>Bank Nifty<small>45 trades</small></td><td class="pos" style="white-space:nowrap">+28%</td><td class="pos" style="white-space:nowrap">+27%</td><td class="pos" style="white-space:nowrap">+79%</td></tr><tr><td>BTC<small>66 trades</small></td><td class="pos" style="white-space:nowrap">+7%</td><td class="neg" style="white-space:nowrap">−27%</td><td class="pos" style="white-space:nowrap">+1%</td></tr><tr><td>ETH<small>64 trades</small></td><td class="neg" style="white-space:nowrap">−38%</td><td class="neg" style="white-space:nowrap">−55%</td><td class="neg" style="white-space:nowrap">−52%</td></tr></table></div><p class="mut sm">Five years, after costs. Signals: buying only when the rule says buy. Random: buying on random days and holding for the same number of days. Hold: buying once and keeping it.</p>
+<p><b>The fact:</b> On Nifty and Bank Nifty it did about the same as random buying. It won only about 1 trade in 3.</p>
+<p><b>Why:</b> MACD is built from moving averages, so it lags in the same way, with more signals and more costs.</p>
+<div class="rule"><b>Unlearn</b><p>On Nifty and Bank Nifty, just buying and holding beat this rule.</p></div>`},
+ {t:"Bollinger Bands: buy the lower band", m:3, h:`
+<span class="busted">UNLEARN THIS</span>
+<p><b>What people believe:</b> A close below the lower band is too far from normal. Buy, and sell back at the middle.</p>
+<p><b>The rule we tested:</b> Buy when the close is below the lower band (20, 2). Sell when it gets back to the middle band.</p>
+<div class="tblw"><table class="score"><tr><th>Market</th><th>Signals</th><th>Random</th><th>Hold</th></tr><tr><td>Nifty<small>21 trades</small></td><td class="pos" style="white-space:nowrap">+31%</td><td class="pos" style="white-space:nowrap">+8%</td><td class="pos" style="white-space:nowrap">+52%</td></tr><tr><td>Bank Nifty<small>22 trades</small></td><td class="pos" style="white-space:nowrap">+38%</td><td class="pos" style="white-space:nowrap">+13%</td><td class="pos" style="white-space:nowrap">+79%</td></tr><tr><td>BTC<small>29 trades</small></td><td class="pos" style="white-space:nowrap">+4%</td><td class="neg" style="white-space:nowrap">−10%</td><td class="pos" style="white-space:nowrap">+1%</td></tr><tr><td>ETH<small>29 trades</small></td><td class="neg" style="white-space:nowrap">−44%</td><td class="neg" style="white-space:nowrap">−34%</td><td class="neg" style="white-space:nowrap">−52%</td></tr></table></div><p class="mut sm">Five years, after costs. Signals: buying only when the rule says buy. Random: buying on random days and holding for the same number of days. Hold: buying once and keeping it.</p>
+<p><b>The fact:</b> This was the best result on Nifty and Bank Nifty: 73% to 81% of trades won. The same rule lost 44% on ETH, where falls kept going.</p>
+<p><b>Why:</b> It works while the market keeps bouncing back. When a market trends down, the lower band keeps buying the fall.</p>
+<div class="rule"><b>Unlearn</b><p>On Nifty and Bank Nifty, just buying and holding beat this rule.</p></div>`},
+ {t:"The only rule that held: bet small", m:3, h:`
+<span class="busted">KEEP THIS</span>
+<p>Every tool above won some years and lost others. What decided whether a trader survived was not the tool. It was how much they risked on each trade.</p>
+<p>We simulated 10,000 traders. Each one wins 40% of trades and makes 1.5 times the loss on a win. That is no real edge, which is what most of the tools above gave. The only difference between them is the bet size.</p>
+<div class="tblw"><table class="score"><tr><th>Risk</th><th>Lost half</th><th>After 200 trades</th></tr><tr><td>1%</td><td class="">0%</td><td class="neg" style="white-space:nowrap">−1%</td></tr><tr><td>2%</td><td class="neg">6%</td><td class="neg" style="white-space:nowrap">−6%</td></tr><tr><td>5%</td><td class="neg">55%</td><td class="neg" style="white-space:nowrap">−31%</td></tr><tr><td>10%</td><td class="neg">87%</td><td class="neg" style="white-space:nowrap">−77%</td></tr><tr><td>20%</td><td class="neg">99%</td><td class="neg" style="white-space:nowrap">−100%</td></tr></table></div>
+<p><b>The fact:</b> at 1% risk, nobody lost half the account. At 10% risk, 87% did. Same trader, same skill.</p>
+<div class="rule"><b>Keep</b><p>Risk 1% of your account or less on any trade. It will not make you rich fast. It keeps you in the game long enough to learn.</p></div>
+<ul class="kp"><li>No indicator replaces position size.</li><li>Use the Risk course calculator to turn 1% into a quantity.</li></ul>`}
+ ]},
 {id:"risk", title:"Risk and discipline", level:"Essential", blurb:"The part that decides whether you are still trading in a year. Position size, stops, expectancy and leverage, with a calculator.",
  ch:[
  {t:"Position size", m:4, h:`
