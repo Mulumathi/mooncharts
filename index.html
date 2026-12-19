@@ -6,21 +6,21 @@
 <title>Mooncharts · Indian market levels</title>
 <meta name="claude:search" content="Mooncharts is a market dashboard for Indian indices, futures, options and F&O stocks. It shows the option chain with open interest walls, PCR and max pain, futures build-up, stock screeners for breakouts and volume, support and resistance levels, and short lessons on options, futures, charts and risk. It reads a data.json feed and looks like a clean white and blue financial site.">
 <meta name="description" content="Option chain, futures build-up, stock screeners and key levels for Nifty, Bank Nifty, Sensex and every F&O stock, with plain-language lessons.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;
 --bg:light-dark(#fff,#0b1020);--sf:light-dark(#f5f7fb,#121a2e);--ink:light-dark(#0b1324,#e8ecf4);--mut:light-dark(#5b6577,#9aa6bb);
 --line:light-dark(#e5e9f0,#222c44);--brand:light-dark(#1d4ed8,#3b6cf6);--tint:light-dark(#eef3ff,#131d3a);--link:light-dark(#1d4ed8,#8fb0ff);
 --up:light-dark(#0a7d48,#3fb97a);--dn:light-dark(#c9252d,#f0616d);--warn:light-dark(#8a5a00,#e0a93b);--oi:light-dark(#7c3aed,#b79bff);
---sh:0 1px 2px rgba(16,24,40,.05),0 12px 28px -16px rgba(16,24,40,.18);--disp:"Manrope","Inter",system-ui,sans-serif}
+--sh:0 1px 2px rgba(16,24,40,.05),0 12px 28px -16px rgba(16,24,40,.18);--disp:"IBM Plex Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 a{color:var(--link)}:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .scroll{overflow-x:auto}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .w{max-width:1240px;margin:0 auto;padding-inline:24px}
-h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.1;margin:0;font-weight:800}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em;line-height:1.15;margin:0;font-weight:600}
 h2{font-size:28px}h3{font-size:17px;font-weight:700}
 .up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.sm{font-size:13px}
 /* header */
@@ -54,7 +54,7 @@ main section.view{padding:28px 0 64px}
 .hd p{margin:4px 0 0;color:var(--mut);max-width:70ch}
 .card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg);box-shadow:var(--sh)}
 .card h3{margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
-.card h3 small{font:400 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+.card h3 small{font:400 13px "IBM Plex Sans",sans-serif;color:var(--mut);letter-spacing:0}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;margin-bottom:16px;box-shadow:var(--sh);background:var(--bg)}
@@ -62,7 +62,7 @@ main section.view{padding:28px 0 64px}
 .stats b{display:block;font:800 22px var(--disp);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stats span{font-size:13px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chips button,.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s}
+.chips button,.btn{font:600 14px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s}
 @media(hover:hover){.chips button:hover,.btn:hover{border-color:var(--brand)}}
 .chips button[aria-pressed=true],.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -83,7 +83,7 @@ tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--sf)}
 .lad div{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:10px;padding:5px 8px;font-size:14px;border-radius:4px}
 .lad .d{text-align:right;color:var(--mut)}.lad .spot{background:var(--brand);color:#fff;font-weight:600}.lad .spot .d{color:#fff}
 .lad .nm{color:var(--mut)}.lad .spot .nm{color:#fff}
-svg{display:block;width:100%}svg text{font:12px Inter,sans-serif;fill:var(--mut)}
+svg{display:block;width:100%}svg text{font:12px "IBM Plex Sans",sans-serif;fill:var(--mut)}
 .lr{stroke:var(--dn)}.ls{stroke:var(--up)}.lp{stroke:var(--mut)}.lo{stroke:var(--oi);stroke-dasharray:8 4;stroke-width:2}
 .fr{fill:var(--dn)}.fs{fill:var(--up)}.fo{fill:var(--oi)}.fi{fill:var(--ink)}.fb{fill:var(--brand)}
 .mv div{display:grid;grid-template-columns:112px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
@@ -92,12 +92,12 @@ svg{display:block;width:100%}svg text{font:12px Inter,sans-serif;fill:var(--mut)
 .rng i{position:absolute;top:-3px;width:4px;height:12px;background:var(--brand);border-radius:2px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
-input,select{font:16px Inter,sans-serif;font-variant-numeric:tabular-nums;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input,select{font:16px "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
 details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
 .learn details{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg);box-shadow:var(--sh)}
 .learn summary{cursor:pointer;font:600 17px var(--disp)}
-.learn summary small{display:block;font:400 14px Inter,sans-serif;color:var(--mut);margin-top:2px}
+.learn summary small{display:block;font:400 14px "IBM Plex Sans",sans-serif;color:var(--mut);margin-top:2px}
 .learn p,.learn li{font-size:15px;max-width:68ch}.learn code{background:var(--sf);padding:2px 6px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
 .learn .path{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.book{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg);box-shadow:var(--sh)}.book h3{margin-top:10px;font-size:18px}.book p{margin:0;font-size:15px}
@@ -116,15 +116,15 @@ details.card summary{cursor:pointer;font:600 17px var(--disp);min-height:28px}
 #art{max-width:720px;font-size:17px;line-height:1.72}#art .crumb{font-size:14px;color:var(--mut);margin:0 0 8px}#art h2{font-size:clamp(30px,3.4vw,40px);margin-bottom:20px}
 #art h4{font:700 20px var(--disp);letter-spacing:-.01em;margin:32px 0 8px}#art p{margin:0 0 16px}#art ul{padding-left:22px;margin:0 0 16px}#art li{margin-bottom:6px}
 #art .ex{background:var(--tint);border-radius:12px;padding:16px 20px;margin:20px 0}#art .ex b{font-size:13px;color:var(--brand);letter-spacing:.02em}#art .ex p{margin:4px 0 0}
-#art .kp{list-style:none;padding:18px 22px;margin:28px 0 0;border:1px solid var(--line);border-radius:12px;font-size:16px}#art .kp::before{content:"Points to remember";display:block;font:700 14px Inter,sans-serif;color:var(--mut);margin-bottom:8px}
+#art .kp{list-style:none;padding:18px 22px;margin:28px 0 0;border:1px solid var(--line);border-radius:12px;font-size:16px}#art .kp::before{content:"Points to remember";display:block;font:700 14px "IBM Plex Sans",sans-serif;color:var(--mut);margin-bottom:8px}
 #art .kp li{padding-left:22px;position:relative}#art .kp li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
 #art .rule{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0;margin:24px 0;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline}#art .rule b{font:800 15px var(--disp);color:var(--dn);white-space:nowrap}#art .rule p{margin:0;font-style:italic}
-#art .stg{list-style:none;counter-reset:s;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}#art .stg li{counter-increment:s;position:relative;padding-left:38px;margin:0;font-size:16px}#art .stg li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px Inter,sans-serif;display:grid;place-items:center}
+#art .stg{list-style:none;counter-reset:s;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}#art .stg li{counter-increment:s;position:relative;padding-left:38px;margin:0;font-size:16px}#art .stg li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px "IBM Plex Sans",sans-serif;display:grid;place-items:center}
 #art figure svg text{font-size:12.5px}
 @media(max-width:600px){#art .stg{grid-template-columns:minmax(0,1fr)}}
 #art table.score td{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}#art table.score td:first-child{text-align:left;font-weight:500}#art table.score td small{display:block;font-weight:400;font-size:11.5px;color:var(--mut)}#art table.score td.neg{color:var(--dn);background:color-mix(in srgb,var(--dn) 7%,transparent)}#art table.score td.pos{color:var(--up);background:color-mix(in srgb,var(--up) 9%,transparent)}
 #art .busted{display:inline-block;border:3px solid var(--dn);color:var(--dn);font:800 15px var(--disp);letter-spacing:.12em;padding:4px 12px;border-radius:6px;transform:rotate(-4deg);margin:4px 0 14px}
-#art .formula{font:600 17px Inter,sans-serif;background:var(--sf);border-radius:10px;padding:14px 18px;text-align:center}
+#art .formula{font:600 17px "IBM Plex Sans",sans-serif;background:var(--sf);border-radius:10px;padding:14px 18px;text-align:center}
 #art figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:16px}#art figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 #art .tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0}#art table{font-size:15px}#art td{white-space:normal}#art td:first-child,#art th:first-child{white-space:nowrap}
 #art .tool{border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0;box-shadow:var(--sh)}
@@ -142,33 +142,29 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 @media(max-width:1000px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(3){border-right:0}.stats div:nth-child(-n+3){border-bottom:1px solid var(--line)}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.w{padding-inline:16px}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;border-bottom:1px solid var(--line)}.stats div:nth-child(odd){border-right:1px solid var(--line)}.feed{margin-left:0}.gl{columns:1}nav a{padding:8px 9px}.card{padding:16px}}
 /* options page */
-.oread{margin-bottom:16px;padding:20px 22px}
-.oread .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.oread .vd{font:800 26px var(--disp);letter-spacing:-.02em}.oread .vd.up{color:var(--up)}.oread .vd.dn{color:var(--dn)}.oread .vd.nt{color:var(--brand)}
-.oread .lead{margin:6px 0 14px;font-size:16px;max-width:80ch}
-.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-.sig>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px;padding:10px 12px;border-radius:10px;background:var(--sf)}
-.sig i{font-style:normal;font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;margin-top:1px;white-space:nowrap}
-.sig .p i{background:light-dark(#dff3e7,#123524);color:var(--up)}.sig .n i{background:light-dark(#fbe3e3,#3d1518);color:var(--dn)}.sig .z i{background:var(--line);color:var(--mut)}
-.sig b{display:block;font-weight:600}.sig span{color:var(--mut)}
-.oread .fine{margin:12px 0 0;font-size:12.5px;color:var(--mut)}
+#opRead{padding:24px}
+#opRead .big{font-size:19px;line-height:1.5;margin:0;max-width:62ch}
+#opRead .sub{color:var(--mut);font-size:14.5px;margin:0}
+.rb{position:relative;height:110px;margin:22px 8px 6px}
+.rb::before{content:"";position:absolute;left:0;right:0;top:44px;height:2px;background:var(--line)}
+.rl{position:absolute;top:43px;height:4px;background:var(--ink);opacity:.18}
+.rm{position:absolute;top:34px;height:22px;background:color-mix(in srgb,var(--brand) 14%,transparent);border-radius:3px}
+.rk{position:absolute;top:58px;translate:-50% 0;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.3}.rk b{display:block;font-size:15px}
+.rk::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:14px}.rk.s b{color:var(--up)}.rk.r b{color:var(--dn)}.rk.s::before{background:var(--up)}.rk.r::before{background:var(--dn)}
+.rs{position:absolute;top:0;translate:-50% 0;display:flex;flex-direction:column;align-items:center}.rs span{font:600 13px "IBM Plex Sans",sans-serif;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px}
+.rs::after{content:"";width:2px;height:30px;background:var(--ink)}
 .seg{margin-bottom:10px}.seg button{min-height:34px;font-size:13px;padding:0 14px}
-.kc,.kp{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 6px;vertical-align:-1px;background:var(--dn)}.kp{background:var(--up)}
-.oc table{font-size:13.5px}.oc th,.oc td{padding:8px 10px;text-align:center}
-.oc th.gc{background:light-dark(#fdeeee,#2a1416);color:var(--dn)}.oc th.gp{background:light-dark(#e8f6ee,#10261b);color:var(--up)}
-.oc td{--b0:transparent}.oc td.itm{--b0:light-dark(#fff7df,#262013)}
-.oc td{background:var(--b0)}
-.oc td.ob{font-weight:600}
-.oc td.ob.c{background:linear-gradient(to left,color-mix(in srgb,var(--dn) 20%,transparent) var(--w),transparent 0),var(--b0)}
-.oc td.ob.p{background:linear-gradient(to right,color-mix(in srgb,var(--up) 22%,transparent) var(--w),transparent 0),var(--b0)}
-.oc td.k{background:var(--sf);font-weight:700;border-inline:1px solid var(--line)}.oc td.k small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
-.oc tr.atm td.k{background:var(--brand);color:#fff}.oc tr.atm td.k small{color:#dbe6ff}
-.oc tr.sp td{padding:0;border:0;height:24px;background:none}
-.oc tr.sp td div{height:2px;background:var(--brand);position:relative}
-.oc tr.sp td span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--brand);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
-.oc .wl{display:inline-block;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:4px;margin-left:4px;vertical-align:1px}.oc .wl.r{background:var(--dn);color:#fff}.oc .wl.s{background:var(--up);color:#fff}
-.pt{width:100%}.pt td,.pt th{text-align:right}.pt td:first-child,.pt th:first-child{text-align:left}
-@media(max-width:700px){.sig{grid-template-columns:minmax(0,1fr)}.oread .vd{font-size:22px}}
+.kc,.kp{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px;background:var(--dn)}.kp{background:var(--up)}
+.oc table{font-size:14px}.oc th,.oc td{padding:9px 12px;text-align:center}
+.oc td{--b0:transparent;background:var(--b0)}.oc td.itm{--b0:light-dark(#fbf8ef,#1c1a14)}
+.oc td.ob small{display:block;font-size:11.5px}
+.oc td.ob.c{background:linear-gradient(to left,color-mix(in srgb,var(--dn) 16%,transparent) var(--w),transparent 0),var(--b0)}
+.oc td.ob.p{background:linear-gradient(to right,color-mix(in srgb,var(--up) 18%,transparent) var(--w),transparent 0),var(--b0)}
+.oc td.k{font-weight:700;border-inline:1px solid var(--line)}.oc td.kr{color:var(--dn)}.oc td.ks{color:var(--up)}
+.oc tr.sp td{padding:0;border:0;height:24px;background:none}.oc tr.sp td div{height:1px;background:var(--ink);position:relative}
+.oc tr.sp td span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px}
+.pt td,.pt th{text-align:right}.pt td:first-child,.pt th:first-child{text-align:left}
+@media(max-width:600px){#opRead .big{font-size:17px}.oc th,.oc td{padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -212,34 +208,17 @@ footer b{color:var(--ink);font:800 18px var(--disp)}footer p{max-width:90ch;marg
 </section>
 
 <section class="view" id="v-options" hidden>
-  <div class="hd"><div><h2 id="opH">Options</h2><p>One page to read the option chain: where writers stand, the move the market is pricing, and the strikes at each probability.</p></div></div>
+  <div class="hd"><div><h2 id="opH">Options</h2></div></div>
   <div class="chips" id="chipsO"></div>
-  <div class="card oread" id="opRead"></div>
-  <div class="stats" id="opStats"></div>
-  <div class="card"><h3>Open interest by strike <small><span class="kc"></span>Calls <span class="kp"></span>Puts · <span style="color:var(--oi)">◆</span> max pain</small></h3>
-    <div class="chips seg" id="oiMode"><button data-m="oi" aria-pressed="true">Open interest</button><button data-m="chg" aria-pressed="false">Change today</button></div>
+  <div class="card" id="opRead"></div>
+  <div class="card" style="margin-top:16px"><h3>Open interest <small><span class="kc"></span>Calls <span class="kp"></span>Puts</small></h3>
+    <div class="chips seg" id="oiMode"><button data-m="oi" aria-pressed="true">Total</button><button data-m="chg" aria-pressed="false">Added today</button></div>
     <div id="oi"></div></div>
   <div class="card" style="margin-top:16px"><h3>Option chain <small id="chSub"></small></h3>
-    <div class="chips seg" id="chMode"><button data-m="near" aria-pressed="true">ATM ± 10</button><button data-m="all" aria-pressed="false">All strikes</button></div>
-    <div class="scroll oc" style="max-height:640px"><table id="chT"></table></div>
-    <p class="mut sm" style="margin:10px 0 0">Shaded cells are in the money. Bars show open interest. Change is today's new positions.</p></div>
-  <div class="g2">
-    <div class="card"><h3>Strikes by probability <small>delta ≈ chance of finishing in the money</small></h3><div id="opProb"></div></div>
-    <div class="card"><h3>Biggest OI changes today <small>fresh positions</small></h3><div class="mv" id="oichg"></div></div>
-  </div>
-  <details class="card" style="margin-top:16px"><summary>Greeks calculator</summary>
-      <div class="fields" style="margin-top:14px">
-        <label>Spot<input id="gS" type="number" step="0.05"></label>
-        <label>Strike<input id="gK" type="number"></label>
-        <label>Days to expiry<input id="gT" type="number" step="0.25" min="0.05"></label>
-        <label>IV %<input id="gV" type="number" step="0.1"></label>
-        <label>Rate %<input id="gR" type="number" step="0.05" value="6.5"></label>
-      </div>
-      <table id="grT" style="margin-top:12px"></table>
-      <p class="mut sm">Black-Scholes, European. Theta per calendar day. Vega and rho per 1 percentage point.</p>
-  </details>
+    <div class="chips seg" id="chMode"><button data-m="near" aria-pressed="true">Near the money</button><button data-m="all" aria-pressed="false">All strikes</button></div>
+    <div class="scroll oc" style="max-height:640px"><table id="chT"></table></div></div>
+  <div class="card" style="margin-top:16px"><h3>Strikes by probability</h3><div id="opProb"></div></div>
 </section>
-
 <section class="view" id="v-futures" hidden>
   <div class="hd"><div><h2>Futures</h2><p>Price and open interest read together. Rising OI means new positions; falling OI means positions closing.</p></div></div>
   <div class="chips" id="chipsF"></div>
@@ -438,56 +417,39 @@ const sc=v=>num(v)?(v>0?'+':v<0?'−':'')+cmp(Math.abs(v)):'–';
 function nearest(rows,side,S,T,tgt){let best=null;for(const r of rows){const call=side==='c';if(call?r.k<=S:r.k>=S)continue;const iv=r[side+'_iv'],ltp=r[side+'_ltp'];if(!num(iv)||!(iv>0)||!num(ltp))continue;
  const g=bs(S,r.k,T,.065,iv/100);if(!g)continue;const d=Math.abs(call?g.c.delta:g.p.delta);if(!best||Math.abs(d-tgt)<Math.abs(best.d-tgt))best={k:r.k,d,ltp}}return best}
 function options(){chips('chipsO',optId,D.indices.map(x=>x.id));const I=inst(optId),c=calc(I);O=c&&{I,c};
- if(!c||!c.cs){$('opRead').innerHTML='<p class="mut">No option chain in the feed for this index yet.</p>';$('opStats').innerHTML='';$('oi').innerHTML='';$('chT').innerHTML='';$('opProb').innerHTML='';$('oichg').innerHTML='';return}
+ if(!c||!c.cs){$('opRead').innerHTML='<p class="mut">No option chain for this index yet.</p>';$('oi').innerHTML='';$('chT').innerHTML='';$('opProb').innerHTML='';return}
  const cs=c.cs,S=c.S,step=I.step||1,ch=[...I.chain].sort((a,b)=>a.k-b.k),atm=ch.reduce((a,r)=>Math.abs(r.k-S)<Math.abs(a.k-S)?r:a);
- const iv=num(atm.c_iv)&&num(atm.p_iv)?(atm.c_iv+atm.p_iv)/2:num(atm.c_iv)?atm.c_iv:num(atm.p_iv)?atm.p_iv:null;
  const near=ch.filter(r=>Math.abs(r.k-atm.k)<=10*step);O.near=near;O.atm=atm;O.S=S;O.step=step;
  const dte=num(I.dte)?Math.max(I.dte,.05):null,T=(dte||4)/365,lot=I.fut&&num(I.fut.lot)?I.fut.lot:null;
- const exd=I.expiry?new Date(I.expiry+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):null;
+ const exd=I.expiry?new Date(I.expiry+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'expiry';
  const st=num(atm.c_ltp)&&num(atm.p_ltp)?atm.c_ltp+atm.p_ltp:null,mc=cs.mc,mp=cs.mp;
  $('opH').textContent=I.name+' options';
- /* ---- signals ---- */
- const sumC=near.reduce((s,r)=>s+(r.c_chg||0),0),sumP=near.reduce((s,r)=>s+(r.p_chg||0),0),sig=[];
- const hasChg=near.some(r=>num(r.c_chg)||num(r.p_chg));
- if(hasChg){const s=sumP>0&&sumP>1.3*Math.max(sumC,0)?1:sumC>0&&sumC>1.3*Math.max(sumP,0)?-1:0;
-  sig.push({s,t:"Today's OI flow",d:`Puts ${sc(sumP)}, calls ${sc(sumC)} near the money. `+(s>0?'Writers are adding more support below than resistance above.':s<0?'Writers are adding more resistance above than support below.':'Neither side is clearly stronger.')})}
- if(num(cs.pcr)){const s=cs.pcr>1.2?1:cs.pcr<.7?-1:0;sig.push({s,t:'Put-call ratio '+f(cs.pcr),d:s>0?'More puts written than calls. Writers expect the floor to hold.':s<0?'More calls written than puts. Writers expect the ceiling to hold.':'Between 0.7 and 1.2, so no strong lean.'})}
- if(mc&&mp){const dS=S-mp.k,dR=mc.k-S,s=dS<dR*.6?1:dR<dS*.6?-1:0;
-  sig.push({s,t:'Spot between the walls',d:`${f(dS,0)} pts above support ${f(mp.k,0)}, ${f(dR,0)} pts below resistance ${f(mc.k,0)}. `+(s>0?'Closer to support.':s<0?'Closer to resistance.':'Roughly in the middle.')})}
- const b=bu(I.fut);if(b)sig.push({s:b==='Long build-up'||b==='Short covering'?1:-1,t:'Futures: '+b,d:`Price ${sg(I.fut.chg_pct)}%, futures OI ${sg(I.fut.oi_chg_pct)}%.`});
- const score=sig.reduce((a,x)=>a+x.s,0),pos=sig.filter(x=>x.s>0).length,neg=sig.filter(x=>x.s<0).length;
- const vd=score>=2?['up','Bullish tilt']:score<=-2?['dn','Bearish tilt']:['nt','No clear tilt · range'];
- let lead='';
- if(mc&&mp)lead+=`Writers' range for this expiry is <b>${f(mp.k,0)} – ${f(mc.k,0)}</b>. `;
- if(st){lead+=`The at-the-money straddle costs <b>₹${f(st)}</b>, so the market is pricing about <b>±${f(st,0)} pts</b> (${f(st/S*100,1)}%)${exd?' by '+exd:''}: <b>${f(S-st,0)} – ${f(S+st,0)}</b>. `;
-  if(mc&&mp)lead+=mp.k<=S-st*.9&&mc.k>=S+st*.9?'Both walls sit at or beyond that move, so writers are comfortable.':'A wall sits inside that move, so it can be tested before expiry.'}
- const tag=s=>s>0?'<i>Bullish</i>':s<0?'<i>Bearish</i>':'<i>Neutral</i>';
- $('opRead').innerHTML=`<div class="top"><div><span class="mut sm">${esc(I.name)} · expiry ${exd||'–'}${dte?' · '+f(dte,1)+' days left':''}</span><div class="vd ${vd[0]}">${vd[1]}</div></div><span class="tag">${pos} bullish · ${neg} bearish · ${sig.length-pos-neg} neutral</span></div>
- <p class="lead">${lead}</p><div class="sig">${sig.map(x=>`<div class="${x.s>0?'p':x.s<0?'n':'z'}">${tag(x.s)}<div><b>${esc(x.t)}</b><span>${x.d}</span></div></div>`).join('')}</div>
- <p class="fine">This reads positioning only. OI walls and PCR have not passed the tests in Unlearn, so treat them as context, not an entry signal.</p>`;
- /* ---- stats ---- */
- $('opStats').innerHTML=[['Spot',f(S),`<span class="${cl(c.chg)}">${ar(c.chg)}${sg(c.chg)} (${sg(c.chgp)}%)</span>`],['Expected move',st?'±'+f(st,0):'–',st?f(S-st,0)+' – '+f(S+st,0):'straddle not in feed'],['Support · put wall',f(mp?.k,0),mp?cmp(mp.p_oi)+' OI · '+sg(mp.k-S,0):''],['Resistance · call wall',f(mc?.k,0),mc?cmp(mc.c_oi)+' OI · '+sg(mc.k-S,0):''],['Max pain',f(cs.pain,0),sg(cs.pain-S,0)+' from spot'],['ATM IV',iv?f(iv,1)+'%':'–','strike '+f(atm.k,0)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
- /* ---- chain ---- */
+ const sumC=near.reduce((s,r)=>s+(r.c_chg||0),0),sumP=near.reduce((s,r)=>s+(r.p_chg||0),0);
+ const flow=sumP>0&&sumP>1.3*Math.max(sumC,0)?'More puts than calls were written today, so support is building.':sumC>0&&sumC>1.3*Math.max(sumP,0)?'More calls than puts were written today, so resistance is building.':'Calls and puts were written in about equal amounts today.';
+ /* range bar */
+ let bar='';if(mc&&mp){const pts=[mp.k,mc.k,S].concat(st?[S-st,S+st]:[]),lo0=Math.min(...pts),hi0=Math.max(...pts),pad=(hi0-lo0)*.08,lo=lo0-pad,hi=hi0+pad,x=v=>(v-lo)/(hi-lo)*100;
+  bar=`<div class="rb"><div class="rl" style="left:${x(mp.k)}%;width:${x(mc.k)-x(mp.k)}%"></div>${st?`<div class="rm" style="left:${x(S-st)}%;width:${x(S+st)-x(S-st)}%"></div>`:''}
+  <div class="rk s" style="left:${x(mp.k)}%"><b>${f(mp.k,0)}</b>Support</div><div class="rk r" style="left:${x(mc.k)}%"><b>${f(mc.k,0)}</b>Resistance</div><div class="rs" style="left:${x(S)}%"><span>${f(S,0)}</span></div></div>`}
+ $('opRead').innerHTML=`<p class="big">${mc&&mp?`Option writers expect ${esc(I.name)} to stay between <b>${f(mp.k,0)}</b> and <b>${f(mc.k,0)}</b> until ${exd}.`:''}${st?` Option prices allow a move of about <b>${f(st,0)} points</b> either way.`:''}</p>${bar}
+ <p class="sub">${flow} Put-call ratio ${f(cs.pcr)}. Max pain ${f(cs.pain,0)}.${st?' Shaded band: the expected move.':''}</p>`;
+ /* chain */
  const rows=chMode==='all'?ch:near,mxO=Math.max(1,...rows.map(r=>Math.max(r.c_oi||0,r.p_oi||0)));
- $('chSub').textContent=rows.length+' strikes · spot '+f(S);
- let body='',spotDone=false;const sp=`<tr class="sp"><td colspan="7"><div><span>Spot ${f(S)}</span></div></td></tr>`;
- for(const r of rows){if(!spotDone&&r.k>S){body+=sp;spotDone=true}
-  const ci=r.k<S?' itm':'',pi=r.k>S?' itm':'',civ=num(r.c_iv)&&num(r.p_iv)?(r.c_iv+r.p_iv)/2:num(r.c_iv)?r.c_iv:r.p_iv;
-  body+=`<tr${r.k===atm.k?' class="atm"':''}><td class="${cl(r.c_chg)}${ci}">${sc(r.c_chg)}</td><td class="ob c${ci}" style="--w:${(r.c_oi||0)/mxO*100}%">${cmp(r.c_oi)}</td><td class="${ci}">${f(r.c_ltp)}</td><td class="k">${f(r.k,0)}${mc&&r.k===mc.k?'<span class="wl r">R</span>':''}${mp&&r.k===mp.k?'<span class="wl s">S</span>':''}${r.k===cs.pain?' <span style="color:var(--oi)">◆</span>':''}<small>${num(civ)?'IV '+f(civ,1):''}</small></td><td class="${pi}">${f(r.p_ltp)}</td><td class="ob p${pi}" style="--w:${(r.p_oi||0)/mxO*100}%">${cmp(r.p_oi)}</td><td class="${cl(r.p_chg)}${pi}">${sc(r.p_chg)}</td></tr>`}
- if(!spotDone)body+=sp;
- $('chT').innerHTML=`<thead><tr><th class="gc" colspan="3">CALLS</th><th></th><th class="gp" colspan="3">PUTS</th></tr><tr><th>OI chg</th><th>OI</th><th>LTP</th><th>Strike</th><th>LTP</th><th>OI</th><th>OI chg</th></tr></thead><tbody>${body}</tbody>`;
- /* ---- probability strikes ---- */
- const pr=[.1,.15,.25].map(t=>({t,c:nearest(ch,'c',S,T,t),p:nearest(ch,'p',S,T,t)})).filter(x=>x.c||x.p);
- $('opProb').innerHTML=pr.length?`<div class="scroll"><table class="pt"><thead><tr><th>Chance ITM</th><th>Call strike</th><th>Put strike</th><th>Both premiums${lot?' · per lot':''}</th></tr></thead><tbody>${pr.map(x=>{const tot=x.c&&x.p?x.c.ltp+x.p.ltp:null;return`<tr><td><b>≈${x.t*100}%</b></td><td class="dn">${x.c?f(x.c.k,0)+' · ₹'+f(x.c.ltp):'–'}</td><td class="up">${x.p?f(x.p.k,0)+' · ₹'+f(x.p.ltp):'–'}</td><td>${tot?'₹'+f(tot)+(lot?' · ₹'+f(tot*lot,0):''):'–'}</td></tr>`}).join('')}</tbody></table></div><p class="mut sm" style="margin:10px 0 0">Delta from each strike's own IV with ${dte?f(dte,1):'4'} days left${lot?', lot '+lot:''}. A 15% strike still finishes in the money about one expiry in seven.</p>`:'<p class="mut">IV and premiums are not in the feed for this index.</p>';
- if(O.filled!==optId+D.updated){$('gS').value=S;$('gK').value=atm.k;$('gT').value=dte||4;$('gV').value=iv?iv.toFixed(1):12;O.filled=optId+D.updated}
- const cg=[];for(const r of ch){num(r.c_chg)&&cg.push({n:f(r.k,0)+' CE',v:r.c_chg,call:1});num(r.p_chg)&&cg.push({n:f(r.k,0)+' PE',v:r.p_chg})}
- const top=cg.filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8),tm=Math.max(1,...top.map(x=>x.v));
- $('oichg').innerHTML=top.length?top.map(x=>`<div class="${x.call?'dn':'up'}"><b>${x.n}</b><span><i style="width:${x.v/tm*100}%"></i></span><span style="text-align:right">+${cmp(x.v)}</span></div>`).join('')+'<p class="mut sm">Red: calls written (resistance building). Green: puts written (support building).</p>':'<p class="mut">No OI change in the feed.</p>';
- greeks();drawOI()}
+ $('chSub').textContent='Expiry '+exd;
+ let body='',done=false;const sp=`<tr class="sp"><td colspan="5"><div><span>${f(S)}</span></div></td></tr>`;
+ const oc=(v,ch)=>`${cmp(v)}<small class="${cl(ch)}">${num(ch)?sc(ch):''}</small>`;
+ for(const r of rows){if(!done&&r.k>S){body+=sp;done=true}const ci=r.k<S?' itm':'',pi=r.k>S?' itm':'';
+  body+=`<tr><td class="ob c${ci}" style="--w:${(r.c_oi||0)/mxO*100}%">${oc(r.c_oi,r.c_chg)}</td><td class="${ci}">${f(r.c_ltp)}</td><td class="k${mc&&r.k===mc.k?' kr':''}${mp&&r.k===mp.k?' ks':''}">${f(r.k,0)}</td><td class="${pi}">${f(r.p_ltp)}</td><td class="ob p${pi}" style="--w:${(r.p_oi||0)/mxO*100}%">${oc(r.p_oi,r.p_chg)}</td></tr>`}
+ if(!done)body+=sp;
+ $('chT').innerHTML=`<thead><tr><th>Call OI</th><th>Call price</th><th>Strike</th><th>Put price</th><th>Put OI</th></tr></thead><tbody>${body}</tbody>`;
+ {const w=$('chT').parentElement,r=$('chT').querySelector('tr.sp');if(r&&w.scrollHeight>w.clientHeight)w.scrollTop=r.offsetTop-w.clientHeight/2}
+ /* probability */
+ const pr=[.1,.15,.25].map(t=>({t,c:nearest(ch,'c',S,T,t),p:nearest(ch,'p',S,T,t)})).filter(x=>x.c&&x.p);
+ $('opProb').innerHTML=pr.length?`<div class="scroll"><table class="pt"><thead><tr><th>Chance of ending in the money</th><th>Call</th><th>Put</th><th>Premium for both${lot?', 1 lot':''}</th></tr></thead><tbody>${pr.map(x=>{const t=x.c.ltp+x.p.ltp;return`<tr><td>${x.t*100}%</td><td>${f(x.c.k,0)} at ₹${f(x.c.ltp)}</td><td>${f(x.p.k,0)} at ₹${f(x.p.ltp)}</td><td>₹${f(lot?t*lot:t,0)}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Prices are not in the feed for this index.</p>';
+ drawOI()}
 function greeks(){const v=i=>parseFloat($(i).value),g=bs(v('gS'),v('gK'),v('gT')/365,v('gR')/100,v('gV')/100);
  $('grT').innerHTML=g?'<thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead><tbody>'+[['Price','price',2],['Delta','delta',3],['Gamma','gamma',5],['Theta','theta',2],['Vega','vega',2],['Rho','rho',2]].map(x=>`<tr><td>${x[0]}</td><td>${f(g.c[x[1]],x[2])}</td><td>${f(g.p[x[1]],x[2])}</td></tr>`).join('')+'</tbody>':'<tr><td>Enter values above zero.</td></tr>'}
 function drawOI(){if(!O||!O.near)return;const el=$('oi'),W=el.clientWidth;if(!W)return;
- const rows=O.near,cs=O.c.cs,S=O.S,chg=opMode==='chg',sm=W<560,H=sm?250:320,l=sm?40:52,r=10,t=24,b=30,n=rows.length,cw=(W-l-r)/n,bw=Math.max(2,Math.min(14,cw*.36));
+ const rows=O.near,cs=O.c.cs,S=O.S,chg=opMode==='chg',sm=W<560,H=sm?250:320,l=sm?50:56,r=sm?20:12,t=24,b=30,n=rows.length,cw=(W-l-r)/n,bw=Math.max(2,Math.min(14,cw*.36));
  const cv=x=>chg?(x.c_chg||0):(x.c_oi||0),pv=x=>chg?(x.p_chg||0):(x.p_oi||0),vals=rows.flatMap(x=>[cv(x),pv(x)]);
  const hi=Math.max(1,...vals),lo=Math.min(0,...vals),y=v=>t+(hi-v)/(hi-lo||1)*(H-t-b),y0=y(0),X=i=>l+i*cw+cw/2;
  let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${chg?'Change in':'Total'} call and put open interest by strike">`;
@@ -496,8 +458,8 @@ function drawOI(){if(!O||!O.near)return;const el=$('oi'),W=el.clientWidth;if(!W)
  const ev=Math.max(1,Math.ceil((sm?44:40)/cw));
  rows.forEach((x,i)=>{const cx=X(i),c1=cv(x),p1=pv(x),a=x.k===O.atm.k;
   g+=`<rect x="${cx-bw-1}" y="${Math.min(y(c1),y0)}" width="${bw}" height="${Math.max(1,Math.abs(y(c1)-y0))}" rx="1.5" class="fr" opacity="${cs.mc&&x.k===cs.mc.k?1:.6}"/><rect x="${cx+1}" y="${Math.min(y(p1),y0)}" width="${bw}" height="${Math.max(1,Math.abs(y(p1)-y0))}" rx="1.5" class="fs" opacity="${cs.mp&&x.k===cs.mp.k?1:.6}"/>`;
-  if(x.k===cs.pain)g+=`<text x="${cx}" y="${H-b+12}" text-anchor="middle" style="fill:var(--oi)">◆</text>`;
-  if(i%ev===0||a)g+=`<text x="${cx}" y="${H-4}" text-anchor="middle" style="${a?'fill:var(--ink);font-weight:700':''}">${f(x.k,0)}</text>`});
+  
+  if(i%ev===0)g+=`<text x="${cx}" y="${H-4}" text-anchor="middle" style="${a?'fill:var(--ink);font-weight:700':''}">${f(x.k,0)}</text>`});
  const j=rows.findIndex((x,i)=>i<n-1&&x.k<=S&&rows[i+1].k>S);
  if(j>=0){const xs=X(j)+(S-rows[j].k)/(rows[j+1].k-rows[j].k)*cw;g+=`<line x1="${xs}" x2="${xs}" y1="${t-6}" y2="${H-b}" stroke="var(--brand)" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="${xs-48}" y="2" width="96" height="18" rx="9" class="fb"/><text x="${xs}" y="15" text-anchor="middle" style="fill:#fff;font-weight:600">Spot ${f(S,0)}</text>`}
  el.innerHTML=g+'</svg>'}
@@ -751,7 +713,7 @@ $('uniS').onchange=e=>{uniF=e.target.value;scrTable()};$('secS').onchange=e=>{se
 $('eqT').addEventListener('click',e=>{const b=e.target.closest('button.sb');if(b){e.stopPropagation();if(sortK===b.dataset.s)sortD=-sortD;else{sortK=b.dataset.s;sortD=-1}scrTable()}},true);
 $('chipsF').onclick=e=>{const b=e.target.closest('button');if(b){fbu=b.dataset.id;futures()}};
 
-for(const i of['gS','gK','gT','gV','gR'])$(i).oninput=greeks;
+for(const i of['gS','gK','gT','gV','gR'])if($(i))$(i).oninput=greeks;
 $('mGo').onclick=()=>{const v=i=>parseFloat($(i).value),h=v('mH'),l=v('mL'),c=v('mC');if(!(h>=l&&l>0&&c>0)){toast('Enter high, low and close (high at least low)');return}
  manual={id:'manual',name:$('mN').value.trim().toUpperCase()||'My numbers',spot:v('mS')>0?v('mS'):c,prev:{h,l,c},prev_close:c};pick('manual');scrollTo({top:$('chipsL').offsetTop-80})};
 $('copyX').onclick=()=>{if(!L)return;const{I,c}=L,p=c.pv.Classic,t=`#${I.name.replace(/\s+/g,'')} levels\n\nSpot ${f(c.S)} (${c.pos})\nR2 ${f(p.R2)} | R1 ${f(p.R1)}\nPivot ${f(p.P)}\nS1 ${f(p.S1)} | S2 ${f(p.S2)}\nCPR ${f(c.cp.BC)} – ${f(c.cp.TC)} (${c.cp.type.toLowerCase()})`+(c.cs?`\nCall wall ${f(c.cs.mc?.k,0)} | Put wall ${f(c.cs.mp?.k,0)}\nPCR ${f(c.cs.pcr)} | Max pain ${f(c.cs.pain,0)}`:'')+'\n\nEducational only, not advice. #Mooncharts';
