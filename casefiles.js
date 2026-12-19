@@ -221,6 +221,317 @@ const CASES = [{
   solved: 'The business turnaround is real: margins went from 4% to 28%, free cash beats profit, debt is almost nil (₹24 Cr) and 3.5 years of orders are in hand. The open question is the price, not the business: at 75× earnings, years of growth are already paid for, and management guides margins back to the mid-20s for FY27.',
   watch: ['Margins: do they hold near guidance (mid-20s) or above?', 'Orders: lumpy quarters (Q1 −30%, Q2 +52%)', 'Promoter: any further stake sale by GE'],
   sources: 'Standalone annual figures, price and holdings from Screener.in (18 Dec 2026); business description from the company website (gevernova.com India page); Q2 FY27 results and concall (Oct–Nov 2026); FY26 concall (May 2026); OFS filings on NSE (Sep and Nov 2024).'
+}, {
+  id: 'mcx', health: 'good', no: 5, name: 'Multi Commodity Exchange (MCX)', sym: 'MCX', sector: 'Exchange',
+  price: '₹4,140', mcap: '₹1,05,579 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Revenue <span class="cg">doubled</span> in one year.', 'Profit grew <span class="cg">2.4×</span>. How does an exchange grow this fast?'],
+  teaser: 'Revenue doubled in one year, profit grew 2.4×. How does an exchange grow this fast?',
+  stats: [['+107%', 'FY26 revenue', ''], ['76%', 'Q2 FY27 EBITDA margin', ''], ['59×', 'P/E', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does MCX actually sell?', wide: true, big: '₹12.0 lakh Cr', bigNote: 'options traded per day, Q2 FY27',
+      f: 'Revenue = Transaction fees on futures and options traded (gold, silver, crude oil, natural gas, base metals)',
+      so: 'MCX runs India\'s main commodity derivatives exchange and its own clearing house. It earns a small fee on every trade, so revenue rises with trading volume. Options notional turnover per day rose 225% year on year in Q2 FY27.',
+      find: 'MCX press release · Q2 FY27 investor presentation' },
+    { src: 'Operating leverage', q: 'Why did profit grow faster than revenue?',
+      viz: { type: 'bars', b: [['+107%', 'Revenue', 70, 1], ['+47%', 'Costs', 32]] },
+      f: 'Costs = Revenue − Operating profit → FY25 ₹448 Cr, FY26 ₹660 Cr',
+      so: 'Revenue doubled but costs rose only 47%. Running an exchange costs about the same whether volume is high or low, so extra volume falls almost straight to profit.',
+      find: 'P&L · Revenue, Operating profit' },
+    { src: 'Margins', q: 'How much of each ₹100 is kept?',
+      viz: { type: 'bars', b: [['28%', 'FY23', 20], ['60%', 'FY25', 43], ['71%', 'FY26', 51], ['76%', 'Q2 FY27', 55, 1]] },
+      f: 'EBITDA margin = Operating profit ÷ Revenue = ₹611 ÷ ₹800 (Q2 FY27)',
+      so: 'Very high, and still rising. FY24 was an exception at 9%.',
+      find: 'P&L · Q2 FY27 results' },
+    { src: 'Cash flow', q: 'Can we trust the cash flow number?', big: '₹2,962 Cr', bigNote: 'FY26 FCF on paper',
+      f: 'Free cash flow = Cash from operations − Capex = ₹3,035 − ₹73',
+      so: 'Read with care. As a clearing house, MCX holds members\' money; other liabilities rose to ₹4,648 Cr. So FCF (more than 2× profit) overstates owner cash. Use profit for valuation here.',
+      find: 'Cash flow statement · Balance sheet · Other liabilities' },
+    { src: 'Price', q: 'What is the market paying?', big: '58.7×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹4,140 ÷ ₹70.55',
+      so: 'A high price for an earnings stream that depends on trading volume, which rises and falls with commodity volatility.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Revenue growth', '+107%', 'FY26 ÷ FY25 − 1 = ₹2,302 ÷ ₹1,113 − 1', 'Q2 FY27: +114%.', 'good'],
+      ['Profit growth', '2.4×', 'FY26 profit ÷ FY25 profit = ₹1,332 ÷ ₹560', '', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '56.3%', 'Net profit ÷ Equity', 'Exceptionally high.', 'good'],
+      ['ROCE', '71.4%', 'EBIT ÷ Capital employed', '', 'good'] ] },
+    { g: 'Balance sheet', t: [
+      ['Borrowings', '₹5 Cr', 'Debt on balance sheet (Mar 2026)', 'Practically debt-free.', 'good'],
+      ['Debtor days', '10', 'Receivables ÷ Revenue × 365', 'Fees are collected fast.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '58.7×', 'Price ÷ TTM EPS = ₹4,140 ÷ ₹70.55', '', 'weak'],
+      ['Price to book', '30×', 'Price ÷ Book value per share = ₹4,140 ÷ ₹138', '', 'weak'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter', 'None', 'No promoter group', 'Professionally run; institutions hold most shares.', 'good'],
+      ['DII holding', '55.2%', 'Domestic institutions ÷ Total shares', 'FIIs hold another 27.1%.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹1,799 Cr', r: '12%', g: '+10.1%', f: 'Market cap = Profit × (1 + g) ÷ (r − g)  →  ₹1,05,579 = ₹1,799 × (1 + g) ÷ (12% − g)',
+    so: 'Using TTM profit (not FCF, see Clue 04), the market assumes earnings grow about 10% a year, forever.',
+    note: 'Simple model: TTM net profit used as owner earnings, 12% required return. Very sensitive when growth is near the required return.' },
+  solved: 'A near-monopoly toll booth on India\'s commodity trading: fees rise with volume while costs barely move, so margins reached 76%. The business is excellent. The risk is that volumes depend on volatility, and the price already assumes strong growth.',
+  watch: ['Options volumes: do they hold if gold and crude calm down?', 'SEBI rules on commodity F&O', 'Costs: do they stay flat as volumes grow?'],
+  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); Q2 FY27 results, press release and investor presentation (Nov 2026).'
+}, {
+  id: 'jeenasikho', health: 'mixed', no: 6, name: 'Jeena Sikho Lifecare', sym: 'JSLL', sector: 'Healthcare services (Ayurveda)',
+  price: '₹322', mcap: '₹4,007 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Sales up <span class="cg">24%</span>. Profit down <span class="cg">38%</span>.', 'The stock fell 60% from its high. What broke?'],
+  teaser: 'Sales up 24%, profit down 38%. The stock fell 60% from its high. What broke?',
+  stats: [['+24%', 'Q2 FY27 sales', ''], ['−38%', 'Q2 FY27 profit', 'neg'], ['−60%', 'from 52-week high', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '62', bigNote: 'hospitals, plus 60 clinics and day-care centres',
+      f: 'Revenue = Treatment at Ayurveda and naturopathy hospitals and clinics (Shuddhi, HiiMS) + Ayurvedic products',
+      so: 'It runs about 2,424 beds across 23 states, founded by Acharya Manish. Revenue comes from in-patient and day-care treatment plus product sales.',
+      find: 'Company annual report · Q2 FY27 concall' },
+    { src: 'Margins', q: 'Where did the profit go?',
+      viz: { type: 'bars', b: [['48%', 'Q2 FY26', 66], ['41%', 'Q1 FY27', 56], ['31%', 'Q2 FY27', 42, 1]] },
+      f: 'EBITDA margin = EBITDA ÷ Revenue (Q2 FY27)',
+      so: 'Into costs. Operating expenses rose 83% for product launches, brand promotion, hiring, new centres and technology.',
+      find: 'Q2 FY27 investor presentation · concall' },
+    { src: 'Growth quality', q: 'Did the new spending bring sales?', big: '+5%', bigNote: 'sales, Q2 vs Q1',
+      f: 'Quarter-on-quarter growth = Q2 sales ÷ Q1 sales − 1 = ₹235 ÷ ₹224 − 1',
+      so: 'Not yet. Management said its product-led acquisition experiment widened reach but lowered ticket size and did not bring matching sales immediately.',
+      find: 'Q2 FY27 concall' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '104%', bigNote: 'FCF ÷ profit, FY26',
+      f: 'Free cash flow ÷ Net profit = ₹231 ÷ ₹222',
+      so: 'Yes, in FY26 profit came in fully as cash. Debtor days are low (32).',
+      find: 'Cash flow statement · Balance sheet' },
+    { src: 'Price', q: 'What is the market paying now?', big: '18.7×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹322 ÷ ₹17.22',
+      so: 'Much lower than a year ago. The price now waits to see whether margins recover.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+70.8%', 'FY26 ÷ FY25 − 1 = ₹801 ÷ ₹469 − 1', 'H1 FY27: +26%.', 'good'],
+      ['Profit growth', '−38%', 'Q2 FY27 PAT ÷ Q2 FY26 PAT − 1 = ₹37 ÷ ₹59 − 1', '', 'weak'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '61.4%', 'Net profit ÷ Equity', 'Very high, but falling with margins.', 'good'],
+      ['ROCE', '64.4%', 'EBIT ÷ Capital employed', '', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹231 Cr', 'Cash from operations − Capex (FY26)', '', 'good'],
+      ['Borrowings', '₹127 Cr', 'Debt (Mar 2026)', 'Low against ₹468 Cr equity.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '18.7×', 'Price ÷ TTM EPS = ₹322 ÷ ₹17.22', '', 'good'],
+      ['Price to book', '7.7×', 'Price ÷ Book value per share = ₹322 ÷ ₹41.6', '', 'watch'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '63.7%', 'Promoter shares ÷ Total shares', 'Was 66.2% in Mar 2023.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹231 Cr', r: '12%', g: '+5.9%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹4,007 = ₹231 × (1 + g) ÷ (12% − g)',
+    so: 'At today\'s price, the market assumes free cash flow grows about 6% a year, forever — far below recent growth.',
+    note: 'Simple model: FY26 FCF, 12% required return. Change the inputs and the answer changes.' },
+  solved: 'The business still grows and still turns profit into cash. What broke is the margin: costs jumped 83% for an expansion push that has not paid back yet. Health is mixed until margins show they can recover.',
+  watch: ['EBITDA margin: back toward 35–40%, or lower?', 'Sales per patient after the product-led push', 'New hospitals: do they fill up?'],
+  sources: 'Standalone figures, price and holdings from Screener.in (18 Dec 2026); Q2 FY27 results, investor presentation and concall (Nov 2026); company annual report.'
+}, {
+  id: 'hbl', health: 'mixed', no: 7, name: 'HBL Engineering', sym: 'HBLENGINE', sector: 'Batteries, rail & defence electronics',
+  price: '₹724', mcap: '₹20,077 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Profit nearly <span class="cg">tripled</span> in FY26.', 'Then fell <span class="cg">50%</span> in Q2 FY27. Which is the real HBL?'],
+  teaser: 'Profit nearly tripled in FY26, then fell 50% in Q2 FY27. Which is the real HBL?',
+  stats: [['₹814 Cr', 'FY26 profit', ''], ['−50%', 'Q2 FY27 profit', 'neg'], ['34×', 'P/E', '']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually make?', wide: true, big: '~50%', bigNote: 'of FY26 sales from Kavach',
+      f: 'Business = Industrial batteries + Defence (aircraft/missile batteries, electronic fuzes) + Industrial electronics (Kavach train-collision system, rail signalling, EV drive trains)',
+      so: 'A Hyderabad engineering company. Kavach, Indian Railways\' automatic train protection system, made about half of FY26 sales. The company itself said Kavach should stay steady through FY28 and may dip later.',
+      find: 'Annual report FY26 · Chairman\'s message' },
+    { src: 'Concentration', q: 'Why did Q2 fall so hard?',
+      viz: { type: 'bars', b: [['₹1,223', 'Q2 FY26 sales', 70], ['₹872', 'Q2 FY27 sales', 50, 1]] },
+      f: 'Sales growth = ₹872 ÷ ₹1,223 − 1 = −29%',
+      so: 'Electronics (mainly Kavach) revenue fell about 54%. One big product swings the whole company.',
+      find: 'Q2 FY27 segment results' },
+    { src: 'Other businesses', q: 'Is anything else growing?',
+      viz: { type: 'bars', b: [['₹388', 'Batteries Q2 FY26', 48], ['₹418', 'Batteries Q2 FY27', 52, 1]] },
+      f: 'Segment revenue, Industrial Batteries (₹ Cr)',
+      so: 'Yes. Batteries grew steadily, and Defence & Aviation revenue rose sharply in Q2 from a small base.',
+      find: 'Q2 FY27 segment results' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '73%', bigNote: 'FCF ÷ profit, FY26', ring: '148d',
+      f: 'Free cash flow ÷ Net profit = ₹594 ÷ ₹814 (FY26)',
+      so: 'Mostly. Watch inventory: about 148 days of stock.',
+      find: 'Cash flow statement · Balance sheet · Inventories' },
+    { src: 'Price', q: 'What is the market paying?', big: '34.2×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹724 ÷ ₹21.14',
+      so: 'Priced for growth beyond Kavach — fuzes, defence and drive trains have to take over.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+67.9%', 'FY26 ÷ FY25 − 1 = ₹3,303 ÷ ₹1,967 − 1', 'TTM growth is only 9%.', 'watch'],
+      ['Profit (TTM)', '₹586 Cr', 'Last 4 quarters', 'Down from ₹814 Cr in FY26.', 'watch'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '45.3%', 'Net profit ÷ Equity', '', 'good'],
+      ['ROCE', '59.3%', 'EBIT ÷ Capital employed', '', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹594 Cr', 'Cash from operations − Capex (FY26)', '', 'good'],
+      ['Borrowings', '₹67 Cr', 'Debt (Mar 2026)', 'Almost nil.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '34.2×', 'Price ÷ TTM EPS = ₹724 ÷ ₹21.14', '', 'watch'],
+      ['Price to book', '8.1×', 'Price ÷ Book value per share = ₹724 ÷ ₹89.8', '', 'watch'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '59.1%', 'Promoter shares ÷ Total shares', 'Unchanged since Dec 2023.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹594 Cr', r: '12%', g: '+8.8%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹20,077 = ₹594 × (1 + g) ÷ (12% − g)',
+    so: 'At today\'s price, the market assumes free cash flow grows about 9% a year, forever.',
+    note: 'Simple model: FY26 FCF (a peak Kavach year), 12% required return.' },
+  solved: 'Both are real. FY26 was a peak Kavach year; Q2 FY27 shows what happens when Kavach slows. The base business (batteries, defence) is healthy and debt-free, but profit depends heavily on one railway product.',
+  watch: ['Kavach order flow and execution each quarter', 'Electronic fuzes: do bulk orders arrive?', 'Inventory days near 148'],
+  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); business and Kavach outlook from the company\'s FY25 and FY26 annual reports; Q2 FY27 results (7 Nov 2026).'
+}, {
+  id: 'kanohar', health: 'mixed', no: 8, name: 'Kanohar Electricals', sym: 'KANOHAR', sector: 'Transformers',
+  price: '₹913', mcap: '₹7,227 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Profit up <span class="cg">7×</span> in two years.', 'But only <span class="cg">₹20</span> of every ₹100 came in as cash. Why?'],
+  teaser: 'Profit up 7× in two years, but only ₹20 of every ₹100 came in as cash. Why?',
+  stats: [['+45%', 'FY26 sales', ''], ['28%', 'FY26 margin', ''], ['Sep 2026', 'IPO at ₹632', '']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually make?', wide: true, big: '19,200 MVA', bigNote: 'transformer capacity',
+      f: 'Business = Power, traction, Scott and distribution transformers + shunt reactors (83% of FY26 revenue) + substation EPC',
+      so: 'A Meerut company, founded in 1972, with two plants. It is one of the few RDSO-approved makers of railway traction transformers, an approval that takes years to win.',
+      find: 'IPO prospectus (RHP) · RDSO vendor lists' },
+    { src: 'Margins', q: 'Where did the profit come from?',
+      viz: { type: 'bars', b: [['11%', 'FY24', 22], ['21%', 'FY25', 42], ['28%', 'FY26', 56], ['35%', 'Q2 FY27', 70, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales = ₹181 ÷ ₹654 (FY26)',
+      so: 'Margins rose 3× as transformer demand boomed. Net profit went from ₹18 Cr (FY24) to ₹130 Cr (FY26).',
+      find: 'P&L' },
+    { src: 'Cash flow', q: 'Why is cash so low?', big: '20%', bigNote: 'cash from operations ÷ profit',
+      f: 'Cash conversion = Cash from operations ÷ Net profit = ₹26 ÷ ₹130 (FY26)',
+      so: 'Money is stuck in working capital: customers take 118 days to pay and stock sits 104 days. Much of the business comes from government tenders.',
+      find: 'Cash flow statement · Balance sheet · Receivables, Inventories' },
+    { src: 'After the IPO', q: 'Is ROE still that high?',
+      viz: { type: 'bars', b: [['35%', 'ROE before IPO', 56], ['24%', 'ROE after IPO', 39, 1]] },
+      f: 'ROE after IPO = TTM profit ÷ New equity = ₹181 ÷ ₹739',
+      so: 'IPO money doubled the equity. ROE falls until that cash earns a return — a common post-IPO effect.',
+      find: 'Balance sheet (Sep 2026) · P&L' },
+    { src: 'Price', q: 'What is the market paying?', big: '40×', bigNote: 'P/E on TTM profit',
+      f: 'P/E = Market cap ÷ TTM profit = ₹7,227 ÷ ₹181',
+      so: 'The stock is 44% above its IPO price. The market pays for growth; the cash still has to follow.',
+      find: 'P&L · last 4 quarters' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+45%', 'FY26 ÷ FY25 − 1 = ₹654 ÷ ₹451 − 1', 'Q2 FY27 sales more than doubled.', 'good'],
+      ['Order book cover', '2.8 yrs', 'Order book ÷ FY26 sales = ₹1,818 ÷ ₹654 (Mar 2026)', '', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE (post-IPO)', '24%', 'TTM profit ÷ Equity = ₹181 ÷ ₹739', 'Screener shows 42% on old equity.', 'good'],
+      ['Working capital days', '127', 'Receivables + Inventory − Payables (days)', 'High.', 'weak'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹23 Cr', 'Cash from operations − Capex (FY26)', 'Was −₹18 Cr in FY24.', 'weak'],
+      ['Borrowings', '₹28 Cr', 'Debt (Sep 2026)', 'Low after the IPO.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '40×', 'Market cap ÷ TTM profit = ₹7,227 ÷ ₹181', '', 'watch'],
+      ['Price to book', '9.8×', 'Price ÷ Book value per share = ₹913 ÷ ₹93.3', '', 'watch'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '74.7%', 'Promoter shares ÷ Total shares', 'DIIs hold 15.8%.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹23 Cr', r: '12%', g: '+11.6%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹7,227 = ₹23 × (1 + g) ÷ (12% − g)',
+    so: 'Free cash flow is so small that the price only makes sense if cash grows almost as fast as the required return. In short: the price depends on cash flow improving a lot.',
+    note: 'Simple model: FY26 FCF, 12% required return. With very small FCF the result is extremely sensitive.' },
+  solved: 'A real transformer boom: sales up, margins up 3×, a long order book and a hard-to-get railway approval. The weak spot is cash — working capital eats most of the profit. Health is mixed until profit turns into cash.',
+  watch: ['Cash from operations vs profit in FY27', 'Debtor days near 118', 'Use of IPO money for working capital'],
+  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); business, capacity, segment mix and order book from the IPO prospectus (Sep 2026); RDSO vendor documents.'
+}, {
+  id: 'shankesh', health: 'weak', no: 9, name: 'Shankesh Jewellers', sym: 'SHANKESH', sector: 'Gold jewellery (B2B)',
+  price: '₹70.7', mcap: '₹1,040 Cr', date: '18 Dec 2026',
+  puzzle: ['P/E under <span class="cg">10</span>. Profit up 10× in 3 years.', 'Cash from operations: <span class="cg">zero</span>. How?'],
+  teaser: 'P/E under 10, profit up 10× in 3 years. Cash from operations: zero. How?',
+  stats: [['₹107 Cr', 'FY26 profit', ''], ['₹0', 'FY26 operating cash', 'neg'], ['−24%', 'vs IPO price ₹93', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '86%', bigNote: 'of FY26 sales from 22-karat jewellery',
+      f: 'Business = Designs and supplies handcrafted 22K and 18K gold jewellery wholesale to retailers (made by third-party job workers)',
+      so: 'A Mumbai B2B wholesaler. It sells to chains such as Kalyan Jewellers, Joyalukkas and P N Gadgil, not to the public. Listed in August 2026.',
+      find: 'IPO prospectus (RHP)' },
+    { src: 'Margins', q: 'Where did the profit come from?',
+      viz: { type: 'bars', b: [['2.5%', 'FY23', 12], ['2.7%', 'FY24', 13], ['4.7%', 'FY25', 23], ['10%', 'FY26', 48, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales = ₹158 ÷ ₹1,631 (FY26)',
+      so: 'Margins quadrupled in three years — unusually high for a wholesaler. Q2 FY27 margin fell back to 7%.',
+      find: 'P&L · Q2 FY27 results' },
+    { src: 'Cash flow', q: 'Where did the cash go?', big: '−₹38 Cr', bigNote: 'free cash flow, FY24–FY26 total',
+      viz: { type: 'bars', b: [['₹0', 'FY24', 4], ['−₹26', 'FY25', 30, 1], ['−₹12', 'FY26', 16, 1]] },
+      f: 'Free cash flow = Cash from operations − Capex (FY24 to FY26)',
+      so: 'Into gold stock and unpaid bills. By Sep 2026, inventory was ₹319 Cr and receivables ₹260 Cr.',
+      find: 'Cash flow statement · Q2 FY27 balance sheet' },
+    { src: 'After the IPO', q: 'Is ROE really 69%?',
+      viz: { type: 'bars', b: [['51%', 'ROE before IPO', 56], ['20%', 'ROE after IPO', 22, 1]] },
+      f: 'ROE after IPO = FY26 profit ÷ New equity = ₹107 ÷ ₹532',
+      so: 'No. IPO money multiplied the equity, so ROE on today\'s equity is about 20%.',
+      find: 'Balance sheet (Sep 2026)' },
+    { src: 'Price', q: 'Cheap on profit, but…', big: '9.7×', bigNote: 'P/E on FY26 profit',
+      f: 'P/E = Market cap ÷ FY26 profit = ₹1,040 ÷ ₹107',
+      so: 'Cheap on profit, but the profit has not turned into cash in any of the last three years.',
+      find: 'P&L · Cash flow statement' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+16%', 'FY26 ÷ FY25 − 1 = ₹1,631 ÷ ₹1,404 − 1', 'Q2 FY27: +50%.', 'good'],
+      ['Q2 profit growth', '+13.8%', 'Q2 FY27 PAT ÷ Q2 FY26 PAT − 1', 'Much slower than sales.', 'watch'] ] },
+    { g: 'Quality', t: [
+      ['ROE (post-IPO)', '20%', 'FY26 profit ÷ Equity = ₹107 ÷ ₹532', 'Screener shows 69% on old equity.', 'good'],
+      ['Working capital days', '43', 'Was 20 in FY24', 'Rising each year.', 'weak'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '−₹12 Cr', 'Cash from operations − Capex (FY26)', 'Negative or zero for 3 years.', 'weak'],
+      ['Borrowings', '₹66 Cr', 'Debt (Sep 2026)', 'Down from ₹168 Cr (Mar 2026).', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '9.7×', 'Market cap ÷ FY26 profit', '', 'good'],
+      ['Price to book', '2.0×', 'Price ÷ Book value per share = ₹70.7 ÷ ₹36.1', '', 'good'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '69.5%', 'Promoter shares ÷ Total shares', 'Jain family.', 'good'] ] }
+  ],
+  solved: 'Profits on paper are rising fast, but the business has not produced free cash in three years: money keeps going into gold inventory and customer credit. A low P/E does not fix that. Business health is weak until cash flow turns positive.',
+  watch: ['Cash from operations: positive in FY27?', 'Inventory and receivables vs sales', 'Margin: 7% (Q2) or back to 10%?'],
+  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); business, customers and product mix from the IPO prospectus (Aug 2026); Q2 FY27 results and investor presentation (Nov 2026). Reverse DCF not shown: free cash flow is negative.'
+}, {
+  id: 'ardee', health: 'mixed', no: 10, name: 'Ardee Industries', sym: 'ARDEE', sector: 'Lead recycling',
+  price: '₹37.8', mcap: '₹1,193 Cr', date: '18 Dec 2026 close',
+  puzzle: ['ROE <span class="cg">81%</span> on Screener.', 'Margins falling, stock <span class="cg">29%</span> below IPO price. What is real?'],
+  teaser: 'ROE 81% on Screener, margins falling, stock 29% below IPO price. What is real?',
+  stats: [['+57%', 'FY26 sales', ''], ['8.6%', 'Q2 FY27 margin', 'neg'], ['−29%', 'vs IPO price ₹53', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '1,56,950 t', bigNote: 'yearly recycling capacity',
+      f: 'Business = Recycles used lead-acid batteries and scrap into pure lead (99.97%) and lead alloys',
+      so: 'One plant in Tirupati, near battery makers such as Amara Raja. Its "Ardee Lead 9997" brand is listed on the London Metal Exchange. Battery and metal industries buy about 85% of its output.',
+      find: 'Q1 FY27 investor presentation · company website' },
+    { src: 'Margins', q: 'Are margins holding?',
+      viz: { type: 'bars', b: [['6%', 'FY24', 18], ['13%', 'FY26', 39], ['19%', 'Q2 FY26', 57], ['8.6%', 'Q2 FY27', 26, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales',
+      so: 'No. After a peak of 19% a year ago, the margin is back below 9%. In recycling, margins depend on the gap between scrap cost and lead selling prices.',
+      find: 'P&L · Q2 FY27 results' },
+    { src: 'After the IPO', q: 'Is ROE really 81%?',
+      viz: { type: 'bars', b: [['58%', 'ROE before IPO', 60], ['16%', 'ROE after IPO', 17, 1]] },
+      f: 'ROE after IPO = TTM profit ÷ New equity = ₹75 ÷ ₹472',
+      so: 'No. Before the IPO equity was tiny. On today\'s equity, ROE is about 16%.',
+      find: 'Balance sheet (Sep 2026) · P&L' },
+    { src: 'Cash flow', q: 'Does profit turn into cash?', big: '₹18 Cr', bigNote: 'FY26 free cash flow',
+      viz: { type: 'bars', b: [['−₹46', 'FY24', 40, 1], ['−₹17', 'FY25', 16, 1], ['+₹18', 'FY26', 17]] },
+      f: 'Free cash flow = Cash from operations − Capex',
+      so: 'Only just turned positive in FY26, after two negative years.',
+      find: 'Cash flow statement' },
+    { src: 'Concentration', q: 'Who buys the lead?', big: '41%', bigNote: 'of revenue from the top customer',
+      f: 'Top customer share = Revenue from largest customer ÷ Total revenue',
+      so: 'One buyer takes about 41% of sales — a big dependency.',
+      find: 'IPO prospectus (RHP) · risk factors' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+57%', 'FY26 ÷ FY25 − 1 = ₹1,168 ÷ ₹743 − 1', 'H1 FY27: +34%.', 'good'],
+      ['Capacity use', '~65%', 'Output ÷ Installed capacity (Jun 2026)', 'Room to grow without new plants.', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE (post-IPO)', '16%', 'TTM profit ÷ Equity = ₹75 ÷ ₹472', 'Screener shows 81% on old equity.', 'watch'],
+      ['ROCE', '49.1%', 'EBIT ÷ Capital employed (pre-IPO)', 'Will fall on the larger capital base.', 'watch'] ] },
+    { g: 'Cash', t: [
+      ['Free cash flow', '₹18 Cr', 'Cash from operations − Capex (FY26)', 'First positive year of three.', 'watch'],
+      ['Borrowings', '₹36 Cr', 'Debt (Sep 2026)', 'Down from ₹184 Cr (Mar 2026).', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '15.9×', 'Market cap ÷ TTM profit = ₹1,193 ÷ ₹75', '', 'good'],
+      ['Price to book', '2.5×', 'Price ÷ Book value per share = ₹37.8 ÷ ₹15.0', '', 'good'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '67.6%', 'Promoter shares ÷ Total shares', '', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹18 Cr', r: '12%', g: '+10.3%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹1,193 = ₹18 × (1 + g) ÷ (12% − g)',
+    so: 'Free cash flow is small, so the price assumes cash grows about 10% a year, forever.',
+    note: 'Simple model: FY26 FCF (first positive year), 12% required return. Very sensitive with small FCF.' },
+  solved: 'A real recycling business with spare capacity and a clean balance sheet after the IPO. But the headline ROE is an IPO illusion (about 16% now), margins swing with metal prices and are falling, and one customer takes 41% of sales. Health is mixed.',
+  watch: ['Margin: does it recover above 10%?', 'Top-customer share', 'Free cash flow staying positive'],
+  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); business, capacity and LME listing from the company\'s Q1 FY27 investor presentation; customer concentration from the IPO prospectus (Aug 2026); Q2 FY27 results (12 Nov 2026).'
 }];
 window.CASEFILES = CASES;
 
