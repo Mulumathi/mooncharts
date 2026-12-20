@@ -1299,7 +1299,7 @@ function casePage(c) {
   <div class="bento">${c.clues.map(clue).join('')}${kit(c)}${rdcf(c)}
   <div class="sech"><h2>Verdict</h2></div><div class="solved h-${c.health || 'weak'}"><small>CASE SOLVED · BUSINESS HEALTH: ${HL[c.health] || ''}</small><p>${esc(c.solved)}</p></div>
   <div class="watch">${c.watch.map((w, i) => `<div class="cwt"><b>WATCH ${String(i + 1).padStart(2, '0')}</b>${esc(w)}</div>`).join('')}</div></div>
-  <div class="foot">Educational only · Not a buy or sell recommendation · Sources: ${esc(c.sources)}</div></div>`;
+  <div class="foot">Educational only · Not a buy or sell recommendation · Data as of ${esc(String(c.date).replace(/ close$/, ''))}</div></div>`;
 }
 function home() {
   return `<div class="cw"><span class="pill"><span class="dot"></span>The Business Inspector</span>
