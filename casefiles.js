@@ -58,7 +58,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return, no debt adjustment. Change the inputs and the answer changes.' },
   solved: 'Profit rose because Ashoka sold assets. The core business is shrinking, margins are falling and FY27 guidance is cut to flat to +5%. Debt is lower, but the engine is smaller.',
   watch: ['Q3 FY27: does core profit recover without one-time items?', 'Order book ₹15,964 Cr: does it turn into sales growth?', 'More asset sales: more gains, smaller business'],
-  sources: 'FY26 audited and Q2 FY27 results (company filings); price, book value, equity, cash flow, debtor days and promoter holding from Screener.in. Core profit is approximate: exceptional gains are taken before tax.'
+  sources: 'FY26 audited and Q2 FY27 results (company filings); price, book value, equity, cash flow, debtor days and promoter holding as of 18 Dec 2026. Core profit is approximate: exceptional gains are taken before tax.'
 }, {
   id: 'sharda', health: 'mixed', no: 2, name: 'Sharda Cropchem', sym: 'SHARDACROP', sector: 'Agrochemicals',
   price: '₹644', mcap: '₹5,811 Cr', date: '18 Dec 2026 close',
@@ -112,7 +112,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return. Change the inputs and the answer changes.' },
   solved: 'The business is healthy: margins are back to 20%, there is no debt and ₹846 Cr in cash. The catch is cash and volume. Only ₹23 of every ₹100 profit becomes free cash, and the latest growth came from higher prices, not more volume.',
   watch: ['Volume: does it turn positive again?', 'Free cash flow: does capex come down?', 'Debtor days near 166: do they fall?'],
-  sources: 'FY26 annual figures and price from Screener.in (18 Dec 2026); Q2 FY27 results, volume split, cash and registrations from company release and concall (30 Oct 2026).'
+  sources: 'FY26 annual figures and price as of 18 Dec 2026; Q2 FY27 results, volume split, cash and registrations from company release and concall (30 Oct 2026).'
 }, {
   id: 'newgen', health: 'good', no: 3, name: 'Newgen Software', sym: 'NEWGEN', sector: 'IT – Software products',
   price: '₹392', mcap: '₹5,592 Cr', date: '18 Dec 2026 close',
@@ -166,7 +166,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return. Change the inputs and the answer changes.' },
   solved: 'The business did not break: margins rose to 26%, 62% of revenue repeats every year and profit turns into cash. What changed is speed. Growth fell from 17% a year to about 5–6%, and the price was reset for that.',
   watch: ['India licence deals: do delayed orders close?', 'Annuity growth: does it stay in double digits?', 'Debtor days near 164: do they fall?'],
-  sources: 'Annual figures, price, holdings and working capital from Screener.in (18 Dec 2026); Q1 and Q2 FY27 results and concall (23 Oct 2026); FY26 annuity share and Labour Code charge from company results.'
+  sources: 'Annual figures, price, holdings and working capital as of 18 Dec 2026; Q1 and Q2 FY27 results and concall (23 Oct 2026); FY26 annuity share and Labour Code charge from company results.'
 }, {
   id: 'gvtd', health: 'good', no: 4, name: 'GE Vernova T&D India', sym: 'GVT&D', sector: 'Power T&D equipment',
   price: '₹4,237', mcap: '₹1,08,488 Cr', date: '18 Dec 2026 close',
@@ -220,7 +220,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return. When implied growth is this close to the required return, the result is very sensitive.' },
   solved: 'The business turnaround is real: margins went from 4% to 28%, free cash beats profit, debt is almost nil (₹24 Cr) and 3.5 years of orders are in hand. The open question is the price, not the business: at 75× earnings, years of growth are already paid for, and management guides margins back to the mid-20s for FY27.',
   watch: ['Margins: do they hold near guidance (mid-20s) or above?', 'Orders: lumpy quarters (Q1 −30%, Q2 +52%)', 'Promoter: any further stake sale by GE'],
-  sources: 'Standalone annual figures, price and holdings from Screener.in (18 Dec 2026); business description from the company website (gevernova.com India page); Q2 FY27 results and concall (Oct–Nov 2026); FY26 concall (May 2026); OFS filings on NSE (Sep and Nov 2024).'
+  sources: 'Standalone annual figures, price and holdings as of 18 Dec 2026; business description from the company website (gevernova.com India page); Q2 FY27 results and concall (Oct–Nov 2026); FY26 concall (May 2026); OFS filings on NSE (Sep and Nov 2024).'
 }, {
   id: 'mcx', health: 'good', no: 5, name: 'Multi Commodity Exchange (MCX)', sym: 'MCX', sector: 'Exchange',
   price: '₹4,140', mcap: '₹1,05,579 Cr', date: '18 Dec 2026 close',
@@ -273,7 +273,7 @@ const CASES = [{
     note: 'Simple model: TTM net profit used as owner earnings, 12% required return. Very sensitive when growth is near the required return.' },
   solved: 'A near-monopoly toll booth on India\'s commodity trading: fees rise with volume while costs barely move, so margins reached 76%. The business is excellent. The risk is that volumes depend on volatility, and the price already assumes strong growth.',
   watch: ['Options volumes: do they hold if gold and crude calm down?', 'SEBI rules on commodity F&O', 'Costs: do they stay flat as volumes grow?'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); Q2 FY27 results, press release and investor presentation (Nov 2026).'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; Q2 FY27 results, press release and investor presentation (Nov 2026).'
 }, {
   id: 'jeenasikho', health: 'mixed', no: 6, name: 'Jeena Sikho Lifecare', sym: 'JSLL', sector: 'Healthcare services (Ayurveda)',
   price: '₹322', mcap: '₹4,007 Cr', date: '18 Dec 2026 close',
@@ -324,7 +324,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return. Change the inputs and the answer changes.' },
   solved: 'The business still grows and still turns profit into cash. What broke is the margin: costs jumped 83% for an expansion push that has not paid back yet. Health is mixed until margins show they can recover.',
   watch: ['EBITDA margin: back toward 35–40%, or lower?', 'Sales per patient after the product-led push', 'New hospitals: do they fill up?'],
-  sources: 'Standalone figures, price and holdings from Screener.in (18 Dec 2026); Q2 FY27 results, investor presentation and concall (Nov 2026); company annual report.'
+  sources: 'Standalone figures, price and holdings as of 18 Dec 2026; Q2 FY27 results, investor presentation and concall (Nov 2026); company annual report.'
 }, {
   id: 'hbl', health: 'mixed', no: 7, name: 'HBL Engineering', sym: 'HBLENGINE', sector: 'Batteries, rail & defence electronics',
   price: '₹724', mcap: '₹20,077 Cr', date: '18 Dec 2026 close',
@@ -376,7 +376,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF (a peak Kavach year), 12% required return.' },
   solved: 'Both are real. FY26 was a peak Kavach year; Q2 FY27 shows what happens when Kavach slows. The base business (batteries, defence) is healthy and debt-free, but profit depends heavily on one railway product.',
   watch: ['Kavach order flow and execution each quarter', 'Electronic fuzes: do bulk orders arrive?', 'Inventory days near 148'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); business and Kavach outlook from the company\'s FY25 and FY26 annual reports; Q2 FY27 results (7 Nov 2026).'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; business and Kavach outlook from the company\'s FY25 and FY26 annual reports; Q2 FY27 results (7 Nov 2026).'
 }, {
   id: 'kanohar', health: 'mixed', no: 8, name: 'Kanohar Electricals', sym: 'KANOHAR', sector: 'Transformers',
   price: '₹913', mcap: '₹7,227 Cr', date: '18 Dec 2026 close',
@@ -412,7 +412,7 @@ const CASES = [{
       ['Sales growth', '+45%', 'FY26 ÷ FY25 − 1 = ₹654 ÷ ₹451 − 1', 'Q2 FY27 sales more than doubled.', 'good'],
       ['Order book cover', '2.8 yrs', 'Order book ÷ FY26 sales = ₹1,818 ÷ ₹654 (Mar 2026)', '', 'good'] ] },
     { g: 'Quality', t: [
-      ['ROE (post-IPO)', '24%', 'TTM profit ÷ Equity = ₹181 ÷ ₹739', 'Screener shows 42% on old equity.', 'good'],
+      ['ROE (post-IPO)', '24%', 'TTM profit ÷ Equity = ₹181 ÷ ₹739', 'Reported ROE is 42%, on old equity.', 'good'],
       ['Working capital days', '127', 'Receivables + Inventory − Payables (days)', 'High.', 'weak'] ] },
     { g: 'Cash', t: [
       ['Free cash flow', '₹23 Cr', 'Cash from operations − Capex (FY26)', 'Was −₹18 Cr in FY24.', 'weak'],
@@ -428,7 +428,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return. With very small FCF the result is extremely sensitive.' },
   solved: 'A real transformer boom: sales up, margins up 3×, a long order book and a hard-to-get railway approval. The weak spot is cash — working capital eats most of the profit. Health is mixed until profit turns into cash.',
   watch: ['Cash from operations vs profit in FY27', 'Debtor days near 118', 'Use of IPO money for working capital'],
-  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); business, capacity, segment mix and order book from the IPO prospectus (Sep 2026); RDSO vendor documents.'
+  sources: 'Figures, price and holdings as of 18 Dec 2026; business, capacity, segment mix and order book from the IPO prospectus (Sep 2026); RDSO vendor documents.'
 }, {
   id: 'shankesh', health: 'weak', no: 9, name: 'Shankesh Jewellers', sym: 'SHANKESH', sector: 'Gold jewellery (B2B)',
   price: '₹70.7', mcap: '₹1,040 Cr', date: '18 Dec 2026',
@@ -465,7 +465,7 @@ const CASES = [{
       ['Sales growth', '+16%', 'FY26 ÷ FY25 − 1 = ₹1,631 ÷ ₹1,404 − 1', 'Q2 FY27: +50%.', 'good'],
       ['Q2 profit growth', '+13.8%', 'Q2 FY27 PAT ÷ Q2 FY26 PAT − 1', 'Much slower than sales.', 'watch'] ] },
     { g: 'Quality', t: [
-      ['ROE (post-IPO)', '20%', 'FY26 profit ÷ Equity = ₹107 ÷ ₹532', 'Screener shows 69% on old equity.', 'good'],
+      ['ROE (post-IPO)', '20%', 'FY26 profit ÷ Equity = ₹107 ÷ ₹532', 'Reported ROE is 69%, on old equity.', 'good'],
       ['Working capital days', '43', 'Was 20 in FY24', 'Rising each year.', 'weak'] ] },
     { g: 'Cash', t: [
       ['Free cash flow', '−₹12 Cr', 'Cash from operations − Capex (FY26)', 'Negative or zero for 3 years.', 'weak'],
@@ -478,12 +478,12 @@ const CASES = [{
   ],
   solved: 'Profits on paper are rising fast, but the business has not produced free cash in three years: money keeps going into gold inventory and customer credit. A low P/E does not fix that. Business health is weak until cash flow turns positive.',
   watch: ['Cash from operations: positive in FY27?', 'Inventory and receivables vs sales', 'Margin: 7% (Q2) or back to 10%?'],
-  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); business, customers and product mix from the IPO prospectus (Aug 2026); Q2 FY27 results and investor presentation (Nov 2026). Reverse DCF not shown: free cash flow is negative.'
+  sources: 'Figures, price and holdings as of 18 Dec 2026; business, customers and product mix from the IPO prospectus (Aug 2026); Q2 FY27 results and investor presentation (Nov 2026). Reverse DCF not shown: free cash flow is negative.'
 }, {
   id: 'ardee', health: 'mixed', no: 10, name: 'Ardee Industries', sym: 'ARDEE', sector: 'Lead recycling',
   price: '₹37.8', mcap: '₹1,193 Cr', date: '18 Dec 2026 close',
-  puzzle: ['ROE <span class="cg">81%</span> on Screener.', 'Margins falling, stock <span class="cg">29%</span> below IPO price. What is real?'],
-  teaser: 'ROE 81% on Screener, margins falling, stock 29% below IPO price. What is real?',
+  puzzle: ['Reported ROE: <span class="cg">81%</span>.', 'Margins falling, stock <span class="cg">29%</span> below IPO price. What is real?'],
+  teaser: 'Reported ROE is 81%, margins falling, stock 29% below IPO price. What is real?',
   stats: [['+57%', 'FY26 sales', ''], ['8.6%', 'Q2 FY27 margin', 'neg'], ['−29%', 'vs IPO price ₹53', 'neg']],
   clues: [
     { src: 'What it does', q: 'What does it actually do?', wide: true, big: '1,56,950 t', bigNote: 'yearly recycling capacity',
@@ -515,7 +515,7 @@ const CASES = [{
       ['Sales growth', '+57%', 'FY26 ÷ FY25 − 1 = ₹1,168 ÷ ₹743 − 1', 'H1 FY27: +34%.', 'good'],
       ['Capacity use', '~65%', 'Output ÷ Installed capacity (Jun 2026)', 'Room to grow without new plants.', 'good'] ] },
     { g: 'Quality', t: [
-      ['ROE (post-IPO)', '16%', 'TTM profit ÷ Equity = ₹75 ÷ ₹472', 'Screener shows 81% on old equity.', 'watch'],
+      ['ROE (post-IPO)', '16%', 'TTM profit ÷ Equity = ₹75 ÷ ₹472', 'Reported ROE is 81%, on old equity.', 'watch'],
       ['ROCE', '49.1%', 'EBIT ÷ Capital employed (pre-IPO)', 'Will fall on the larger capital base.', 'watch'] ] },
     { g: 'Cash', t: [
       ['Free cash flow', '₹18 Cr', 'Cash from operations − Capex (FY26)', 'First positive year of three.', 'watch'],
@@ -531,7 +531,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF (first positive year), 12% required return. Very sensitive with small FCF.' },
   solved: 'A real recycling business with spare capacity and a clean balance sheet after the IPO. But the headline ROE is an IPO illusion (about 16% now), margins swing with metal prices and are falling, and one customer takes 41% of sales. Health is mixed.',
   watch: ['Margin: does it recover above 10%?', 'Top-customer share', 'Free cash flow staying positive'],
-  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); business, capacity and LME listing from the company\'s Q1 FY27 investor presentation; customer concentration from the IPO prospectus (Aug 2026); Q2 FY27 results (12 Nov 2026).'
+  sources: 'Figures, price and holdings as of 18 Dec 2026; business, capacity and LME listing from the company\'s Q1 FY27 investor presentation; customer concentration from the IPO prospectus (Aug 2026); Q2 FY27 results (12 Nov 2026).'
 }, {
   id: 'hindcopper', health: 'good', no: 11, name: 'Hindustan Copper', sym: 'HINDCOPPER', sector: 'Copper mining (PSU)',
   price: '₹384', mcap: '₹37,129 Cr', date: '18 Dec 2026 close',
@@ -582,7 +582,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF (a high-price year), 12% required return.' },
   solved: 'The business is in great shape right now: 60% margins, no debt, real cash and a monopoly on Indian copper mining. The fear is the copper price, which drove most of the jump. Health is healthy today, but these profits are cyclical.',
   watch: ['LME copper price', 'Ore output growth toward 12.2 MTPA', 'Capex spend vs free cash flow'],
-  sources: 'Standalone figures, price and holdings from Screener.in (18 Dec 2026); Q1 and Q2 FY27 results (Nov 2026); mining-lease position and expansion target from company statements.'
+  sources: 'Standalone figures, price and holdings as of 18 Dec 2026; Q1 and Q2 FY27 results (Nov 2026); mining-lease position and expansion target from company statements.'
 }, {
   id: 'gokulagro', health: 'mixed', no: 12, name: 'Gokul Agro Resources', sym: 'GOKULAGRO', sector: 'Edible oils',
   price: '₹190', mcap: '₹5,607 Cr', date: '18 Dec 2026',
@@ -633,7 +633,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return.' },
   solved: 'A high-volume, low-margin refiner. ROE is 30% because assets turn over almost 5 times a year, not because each sale is profitable. That makes it efficient but fragile: a small margin squeeze or higher interest hits profit hard. Health is mixed.',
   watch: ['Refining spread and EBITDA margin', 'Interest cost vs operating profit', 'New capacity by Oct 2027'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); business, brands, market share and guidance from company releases and the Q2 FY27 concall (Oct–Nov 2026). Leverage in the DuPont line is approximate (total assets ÷ equity).'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; business, brands, market share and guidance from company releases and the Q2 FY27 concall (Oct–Nov 2026). Leverage in the DuPont line is approximate (total assets ÷ equity).'
 }, {
   id: 'forcemotors', health: 'good', no: 13, name: 'Force Motors', sym: 'FORCEMOT', sector: 'Vans, utility vehicles & engines',
   price: '₹25,305', mcap: '₹33,343 Cr', date: '18 Dec 2026 close',
@@ -660,7 +660,7 @@ const CASES = [{
       find: 'Balance sheet · Finance costs' },
     { src: 'Price', q: 'What is the market paying?', big: '27.9×', bigNote: 'P/E',
       f: 'P/E = Price ÷ TTM EPS = ₹25,305 ÷ ₹906.99',
-      so: 'Screener shows 32×; on the last four quarters\' EPS it is 27.9×.',
+      so: 'The commonly quoted P/E is 32×; on the last four quarters\' EPS it is 27.9×.',
       find: 'P&L · EPS (last 4 quarters)' }
   ],
   kit: [
@@ -684,7 +684,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return.' },
   solved: 'Not a bad quarter: before tax, profit grew 24% on 41% higher revenue; the PAT fall came from last year\'s one-off tax benefit. The business is debt-free with strong returns. Note that a quarter of profit is other income.',
   watch: ['PBT growth (not PAT) next quarter', 'Electric Traveller launch Jan–Mar 2027', 'Capex under the ₹3,000 Cr plan'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); business, engine supply, exports and investment plan from the company\'s Q2 FY27 press release (28 Oct 2026); tax comparison from Q2 FY27 results.'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; business, engine supply, exports and investment plan from the company\'s Q2 FY27 press release (28 Oct 2026); tax comparison from Q2 FY27 results.'
 }, {
   id: 'manorama', health: 'mixed', no: 14, name: 'Manorama Industries', sym: 'MANORAMA', sector: 'Specialty fats (cocoa butter equivalents)',
   price: '₹1,724', mcap: '₹10,880 Cr', date: '18 Dec 2026 close',
@@ -720,7 +720,7 @@ const CASES = [{
       ['Sales growth', '+76%', 'FY26 ÷ FY25 − 1 = ₹1,358 ÷ ₹771 − 1', 'Q2 FY27: +42%.', 'good'],
       ['Profit growth', '2.1×', 'FY26 PAT ÷ FY25 PAT = ₹233 ÷ ₹112', '', 'good'] ] },
     { g: 'Quality', t: [
-      ['ROE (new equity)', '22%', 'TTM profit ÷ Equity = ₹297 ÷ ₹1,349 (Sep 2026)', 'Screener shows 40% on old equity.', 'good'],
+      ['ROE (new equity)', '22%', 'TTM profit ÷ Equity = ₹297 ÷ ₹1,349 (Sep 2026)', 'Reported ROE is 40%, on old equity.', 'good'],
       ['Working capital days', '100', 'Was 0 in Mar 2015', 'Inventory-heavy.', 'weak'] ] },
     { g: 'Cash', t: [
       ['Free cash flow', '₹206 Cr', 'Cash from operations − Capex (FY26)', 'First positive year of three.', 'watch'],
@@ -736,7 +736,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF (first strong year), 12% required return.' },
   solved: 'A fast-growing, high-margin niche business. The weak spot is working capital: about a year of stock, so cash came in only in FY26, and the expansion needs fresh equity and debt. Health is mixed until cash flow stays positive.',
   watch: ['Inventory days vs sales growth', 'Free cash flow in FY27', 'New plants on time for FY29'],
-  sources: 'Standalone figures, price and holdings from Screener.in (18 Dec 2026); business and capex plan from company releases and earnings calls (Jan and Nov 2026).'
+  sources: 'Standalone figures, price and holdings as of 18 Dec 2026; business and capex plan from company releases and earnings calls (Jan and Nov 2026).'
 }, {
   id: 'sedemac', health: 'mixed', no: 15, name: 'Sedemac Mechatronics', sym: 'SEDEMAC', sector: 'Auto electronics (ECUs)',
   price: '₹3,638', mcap: '₹16,091 Cr', date: '18 Dec 2026 close',
@@ -788,7 +788,7 @@ const CASES = [{
     note: 'Simple model: TTM net profit (FCF is negative), 12% required return. Extremely sensitive.' },
   solved: 'A genuinely fast-growing, high-quality product business. But it does not yet produce free cash, debt jumped in six months, and at 125× earnings the price already assumes years of fast growth. Health is mixed.',
   watch: ['Free cash flow turning positive', 'Borrowings after the ₹352 Cr jump', 'ECU volume growth vs 44%'],
-  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); business, IPO structure and ECU volumes from the IPO prospectus (Mar 2026) and company Q2 FY27 releases (Nov 2026).'
+  sources: 'Figures, price and holdings as of 18 Dec 2026; business, IPO structure and ECU volumes from the IPO prospectus (Mar 2026) and company Q2 FY27 releases (Nov 2026).'
 }, {
   id: 'sika', health: 'mixed', no: 16, name: 'Sika Interplant Systems', sym: 'SIKA', sector: 'Aerospace & defence engineering',
   price: '₹863', mcap: '₹1,830 Cr', date: '18 Dec 2026 close',
@@ -822,7 +822,7 @@ const CASES = [{
   kit: [
     { g: 'Growth', t: [
       ['Sales (TTM vs FY26)', '−14%', 'TTM sales ÷ FY26 sales − 1 = ₹181 ÷ ₹211 − 1', 'FY26 itself grew 43%.', 'weak'],
-      ['3-yr sales CAGR', '52%', 'From Screener', 'Strong before this dip.', 'good'] ] },
+      ['3-yr sales CAGR', '52%', '3-year compounded growth', 'Strong before this dip.', 'good'] ] },
     { g: 'Quality', t: [
       ['ROE', '25.5%', 'Net profit ÷ Equity', '', 'good'],
       ['ROCE', '34.6%', 'EBIT ÷ Capital employed', '', 'good'] ] },
@@ -840,7 +840,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return.' },
   solved: 'A clean, profitable, debt-free niche business — but sales are shrinking for now because customer orders were delayed, and the price still assumes growth. Health is mixed until sales turn back up.',
   watch: ['Quarterly sales back to growth', 'Any acquisition and its price', 'Order inflow from defence customers'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); business segments from company filings; Q1 and Q2 FY27 results and board outcome (Aug and Nov 2026).'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; business segments from company filings; Q1 and Q2 FY27 results and board outcome (Aug and Nov 2026).'
 }, {
   id: 'cemindia', health: 'mixed', no: 17, name: 'Cemindia Projects', sym: 'CEMPRO', sector: 'Construction (EPC)',
   price: '₹1,393', mcap: '₹25,686 Cr', date: '18 Dec 2026 close',
@@ -882,7 +882,7 @@ const CASES = [{
       ['Free cash flow', '₹274 Cr', 'Cash from operations − Capex (FY26)', '46% of profit.', 'watch'],
       ['Borrowings', '₹921 Cr', 'Debt (Sep 2026)', 'Before QIP money.', 'watch'] ] },
     { g: 'Valuation', t: [
-      ['P/E', '38.3×', 'Price ÷ TTM EPS = ₹1,393 ÷ ₹36.36', 'Screener shows 41.1×.', 'watch'],
+      ['P/E', '38.3×', 'Price ÷ TTM EPS = ₹1,393 ÷ ₹36.36', 'Commonly quoted: 41.1×.', 'watch'],
       ['Price to book', '9.2×', 'Price ÷ Book value per share = ₹1,393 ÷ ₹152', '', 'watch'] ] },
     { g: 'Ownership', t: [
       ['Promoter holding', '62.8%', 'Adani Group entity', 'Fell after the QIP.', 'watch'] ] }
@@ -892,7 +892,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF, 12% required return. Very sensitive.' },
   solved: 'Strong growth visibility: a record order book worth 3.3 years of revenue and fresh QIP money. The trade-off is cash and concentration: under half of profit becomes cash, margins slipped, and a big part of the pipeline depends on the Adani Group. Health is mixed.',
   watch: ['Cash conversion (FCF ÷ profit)', 'EBITDA margin vs 10%', 'Share of orders from the promoter group'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); history and ownership from company filings; order book, pipeline and QIP from the Q2 FY27 presentation and concall (Nov 2026).'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; history and ownership from company filings; order book, pipeline and QIP from the Q2 FY27 presentation and concall (Nov 2026).'
 }, {
   id: 'smlmahindra', health: 'mixed', no: 18, name: 'SML Mahindra', sym: 'SMLMAH', sector: 'Trucks & buses',
   price: '₹4,206', mcap: '₹7,825 Cr', date: '18 Dec 2026 close',
@@ -943,7 +943,7 @@ const CASES = [{
     note: 'Simple model: FY26 FCF of SML alone (before the deal), 12% required return.' },
   solved: 'A company in transition: new owner, a big merger coming, and margins squeezed in Q2. Sales are growing, but profit and cash are thin today, and the price is a bet on what the merged business becomes. Health is mixed.',
   watch: ['Margin recovery by Q4 FY27', 'Deal completion and funding of ₹525 Cr', 'Combined results after the merger'],
-  sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); ownership, deal terms and margin outlook from Mahindra and company press releases (Jul–Oct 2026); Q2 FY27 results.'
+  sources: 'Figures, price and holdings as of 18 Dec 2026; ownership, deal terms and margin outlook from Mahindra and company press releases (Jul–Oct 2026); Q2 FY27 results.'
 }, {
   id: 'saksoft', health: 'mixed', no: 19, name: 'Saksoft', sym: 'SAKSOFT', sector: 'IT services (digital transformation)',
   price: '₹147', mcap: '₹1,949 Cr', date: '18 Dec 2026 close',
@@ -995,7 +995,7 @@ const CASES = [{
     note: 'Simple model: TTM net profit used as owner earnings (investing cash flow mixes capex and other items), 12% required return.' },
   solved: 'A clean business: almost no debt, strong cash, 20% returns and a low price. The problem is growth. Sales stopped rising five quarters ago and margins are slipping while it moves to an AI-first model. Health is mixed until revenue grows again.',
   watch: ['Quarterly sales back above ₹258 Cr', 'EBITDA margin back toward 19%', 'Deal wins from the AI-first offer'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); revenue mix, margins and outlook from the Q2 FY27 results and earnings call (Nov 2026).'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; revenue mix, margins and outlook from the Q2 FY27 results and earnings call (Nov 2026).'
 }, {
   id: 'godfrey', health: 'mixed', no: 20, name: 'Godfrey Phillips India', sym: 'GODFRYPHLP', sector: 'Cigarettes & tobacco',
   price: '₹1,656', mcap: '₹25,831 Cr', date: '18 Dec 2026 close',
@@ -1047,7 +1047,7 @@ const CASES = [{
     note: 'Simple model: H1 FY27 profit × 2 used as owner earnings (cash conversion is weak), 12% required return.' },
   solved: 'A strong brand owner with a big investment cushion and a 3% yield, hit by a one-time tax reset. Profit has stepped down to a new, lower level, and only part of the profit turns into cash. Health is mixed: the balance sheet is strong, the earnings base is smaller.',
   watch: ['Monthly cigarette volumes vs the 2,190 mn peak', 'Further price hikes to pass on the tax', 'Cash from operations vs profit'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); excise duty, volumes and margins from the Q1 and Q2 FY27 results and investor presentation (Jul and Nov 2026).'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; excise duty, volumes and margins from the Q1 and Q2 FY27 results and investor presentation (Jul and Nov 2026).'
 }, {
   id: 'sambhv', health: 'mixed', no: 21, name: 'Sambhv Steel Tubes', sym: 'SAMBHV', sector: 'Steel pipes & tubes',
   price: '₹184', mcap: '₹5,419 Cr', date: '18 Dec 2026 close',
@@ -1099,7 +1099,7 @@ const CASES = [{
     note: 'Simple model: TTM net profit used as owner earnings (FCF is negative during capex), 12% required return.' },
   solved: 'A fast-growing, low-cost pipe maker: volumes up a quarter, profit doubling, healthy operating cash. But every rupee of cash and more is going into new plants, so debt is rising and free cash is negative. Health is mixed until the new capacity starts paying back.',
   watch: ['Kesda plant commissioning in Q4 FY27', 'EBITDA per tonne vs the ₹7,500–8,500 guidance', 'Borrowings vs ₹558 Cr'],
-  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); volumes, EBITDA per tonne and capacity plans from company volume updates, Q2 FY27 results and earnings call (Oct–Nov 2026); warrant issue from exchange filing.'
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; volumes, EBITDA per tonne and capacity plans from company volume updates, Q2 FY27 results and earnings call (Oct–Nov 2026); warrant issue from exchange filing.'
 }, {
   id: 'rentomojo', health: 'mixed', no: 22, name: 'Rentomojo', sym: 'RENTOMOJO', sector: 'Furniture & appliance rental',
   price: '₹615', mcap: '₹6,404 Cr', date: '18 Dec 2026 close',
@@ -1125,7 +1125,7 @@ const CASES = [{
       find: 'Cash flow statement · Borrowings' },
     { src: 'Price', q: 'What is the market paying?', big: '~122×', bigNote: 'P/E on run-rate',
       f: 'Price ÷ (H1 FY27 EPS × 2) = ₹615 ÷ ((₹0.78 + ₹1.75) × 2)',
-      so: 'Screener shows 82× because its trailing figure includes tax-boosted quarters. On the latest two quarters, the price is far higher. The market is paying for growth well into the future.',
+      so: 'The commonly quoted P/E is 82× because its trailing figure includes tax-boosted quarters. On the latest two quarters, the price is far higher. The market is paying for growth well into the future.',
       find: 'P&L · EPS (Q1 and Q2 FY27)' }
   ],
   kit: [
@@ -1133,7 +1133,7 @@ const CASES = [{
       ['Sales growth', '+45.5%', 'FY26 ÷ FY25 − 1 = ₹387 ÷ ₹266 − 1', 'Q2 FY27: about +53%.', 'good'],
       ['Occupancy', '83.3%', 'Items on rent ÷ Items owned (FY26)', '82.8% in FY25.', 'good'] ] },
     { g: 'Quality', t: [
-      ['ROE (new equity)', '~11%', 'H1 FY27 profit × 2 ÷ Equity = ₹52 ÷ ₹466', 'Screener shows 45%, from pre-IPO small equity and the tax credit.', 'watch'],
+      ['ROE (new equity)', '~11%', 'H1 FY27 profit × 2 ÷ Equity = ₹52 ÷ ₹466', 'Reported ROE is 45%, from pre-IPO small equity and the tax credit.', 'watch'],
       ['Repeat orders', '50.4%', 'Orders from repeat subscribers (FY26)', 'Up from 46.6%.', 'good'] ] },
     { g: 'Cash', t: [
       ['Cash after investing', '₹15 Cr', 'Cash from operations − Investing outflow (FY26)', '', 'watch'],
@@ -1150,7 +1150,7 @@ const CASES = [{
     note: 'Simple model: FY26 cash after investing, 12% required return. With very small FCF the result is extremely sensitive.' },
   solved: 'The market leader in home rental, growing sales over 40% a year with good occupancy. But reported profit was lifted by a one-time tax credit, depreciation takes a big bite, and almost no cash is left after buying new stock. Health is mixed: a real growth business at a very high price.',
   watch: ['Profit once normal tax applies', 'Occupancy and repeat rate', 'Pre-IPO lock-in expiry (around Mar 2027)'],
-  sources: 'Standalone figures, price and holdings from Screener.in (18 Dec 2026); business data, occupancy and repeat rate from the RHP (Sep 2026) and annual report FY26; IPO terms and listing from exchange filings and press reports (Sep 2026).'
+  sources: 'Standalone figures, price and holdings as of 18 Dec 2026; business data, occupancy and repeat rate from the RHP (Sep 2026) and annual report FY26; IPO terms and listing from exchange filings and press reports (Sep 2026).'
 }];
 window.CASEFILES = CASES;
 
