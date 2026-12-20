@@ -1151,6 +1151,212 @@ const CASES = [{
   solved: 'The market leader in home rental, growing sales over 40% a year with good occupancy. But reported profit was lifted by a one-time tax credit, depreciation takes a big bite, and almost no cash is left after buying new stock. Health is mixed: a real growth business at a very high price.',
   watch: ['Profit once normal tax applies', 'Occupancy and repeat rate', 'Pre-IPO lock-in expiry (around Mar 2027)'],
   sources: 'Standalone figures, price and holdings as of 18 Dec 2026; business data, occupancy and repeat rate from the RHP (Sep 2026) and annual report FY26; IPO terms and listing from exchange filings and press reports (Sep 2026).'
+}, {
+  id: 'skygold', health: 'mixed', no: 23, name: 'Sky Gold & Diamonds', sym: 'SKYGOLD', sector: 'Gold jewellery (B2B maker)',
+  price: '₹889', mcap: '₹15,555 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Profit up <span class="cg">93%</span> in a year.', 'Yet cash from operations has been <span class="cg">negative</span> three years running. How?'],
+  teaser: 'Profit up 93% in a year, yet cash from operations has been negative three years running. How?',
+  stats: [['+61%', 'Q2 FY27 sales vs last year', ''], ['8%', 'operating margin', ''], ['−₹45 Cr', 'FY26 cash from operations', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '18%', bigNote: 'of business from exports, H1 FY27',
+      f: 'Business = Designs and makes gold jewellery and sells it wholesale (B2B) to jewellers, in India and abroad',
+      so: 'Exports go to stores in Dubai, Singapore and Malaysia. Exports were ₹435 Cr in Q2 FY27 alone, against about ₹35 Cr in all of FY23.',
+      find: 'Q2 FY27 earnings call · investor presentation' },
+    { src: 'Growth', q: 'How fast is it growing?',
+      viz: { type: 'bars', b: [['₹1,484', 'Q2 FY26', 34], ['₹1,768', 'Q3 FY26', 41], ['₹1,912', 'Q4 FY26', 44], ['₹2,013', 'Q1 FY27', 46], ['₹2,391', 'Q2 FY27', 55, 1]] },
+      f: 'Sales growth, FY26 = ₹6,292 ÷ ₹3,548 − 1 = +77%',
+      so: 'Very fast. Sales rose every quarter, and Q2 FY27 was 61% above a year earlier.',
+      find: 'Quarterly results' },
+    { src: 'Margins', q: 'How much does it keep?', big: '₹8', bigNote: 'operating profit per ₹100 of sales',
+      f: 'Operating margin = Operating profit ÷ Sales ≈ 8% (Q2 FY27)',
+      so: 'Thin, like all gold businesses: most of the price is the gold itself. Margins improve when clients supply their own gold (16% of Q2 business).',
+      find: 'P&L · Q2 FY27 earnings call' },
+    { src: 'Cash flow', q: 'Where is the cash?', big: '−₹169 Cr', bigNote: 'FY26 cash after investing',
+      f: 'Cash from operations + Investing = −₹45 − ₹124 (FY26)',
+      so: 'Tied up in gold stock and dues from jewellers. Growth is funded by borrowings (₹964 Cr in Sep 2026) and new shares. The board approved raising up to ₹1,800 Cr.',
+      find: 'Cash flow statement · Borrowings · board outcome (27 Oct 2026)' },
+    { src: 'Price', q: 'What is the market paying?', big: '34.8×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹889 ÷ ₹25.57 (₹5.20 + ₹5.44 + ₹6.67 + ₹8.26)',
+      so: 'A growth multiple for an 8%-margin business. The price assumes fast growth continues and cash finally follows profit.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+77%', 'FY26 ÷ FY25 − 1 = ₹6,292 ÷ ₹3,548 − 1', 'Q2 FY27: +61%.', 'good'],
+      ['Profit growth', '+112%', 'FY26 ÷ FY25 − 1 = ₹282 ÷ ₹133 − 1', '', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '28.9%', 'Net profit ÷ Equity', '', 'good'],
+      ['Working capital', '34 days', 'Inventory 50 days + Debtors 33 days − Payables', 'Mar 2026.', 'watch'] ] },
+    { g: 'Cash', t: [
+      ['Cash from operations', '−₹45 Cr', 'FY26', 'FY25: −₹272 Cr. FY24: −₹158 Cr.', 'weak'],
+      ['Debt to equity', '0.69×', 'Borrowings ÷ Equity = ₹964 ÷ ₹1,406', 'Sep 2026.', 'watch'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '34.8×', 'Price ÷ TTM EPS = ₹889 ÷ ₹25.57', '', 'watch'],
+      ['Price to book', '9.8×', 'Price ÷ Book value per share = ₹889 ÷ ₹90.8', '', 'weak'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '45.8%', 'Promoter shares ÷ Total shares (Dec 2026)', 'Was 51.7% in Sep 2026.', 'watch'] ] }
+  ],
+  rdcf: { fcf: '₹406 Cr', r: '12%', g: '+9.2%', f: 'Market cap = Earnings × (1 + g) ÷ (r − g)  →  ₹15,555 = ₹406 × (1 + g) ÷ (12% − g)',
+    so: 'The price assumes earnings grow about 9% a year, forever. Easy on current growth, but only if profit starts turning into cash.',
+    note: 'Simple model: TTM net profit used as owner earnings (FCF is negative), 12% required return.' },
+  solved: 'One of the fastest-growing jewellery makers, with high ROE and rising exports. But the growth eats cash: three years of negative operating cash, paid for with debt and new shares. Health is mixed until cash follows profit.',
+  watch: ['Cash from operations turning positive', 'Use of the up-to-₹1,800 Cr fundraise', 'Advance-gold and export share of sales'],
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; exports, margins and fundraise from Q2 FY27 results, earnings call and board outcome (Oct 2026).'
+}, {
+  id: 'akums', health: 'mixed', no: 24, name: 'Akums Drugs & Pharmaceuticals', sym: 'AKUMS', sector: 'Pharma contract manufacturing (CDMO)',
+  price: '₹938', mcap: '₹14,756 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Quarterly profit up <span class="cg">168%</span>.', 'Yet return on equity is only about <span class="cg">10%</span>. Why so low?'],
+  teaser: 'Quarterly profit up 168%, yet return on equity is only about 10%. Why so low?',
+  stats: [['+168%', 'Q2 FY27 profit vs last year', ''], ['14.5%', 'EBITDA margin', ''], ['~10%', 'ROE (TTM)', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '83%', bigNote: 'of revenue from contract manufacturing',
+      f: 'Business = Makes medicines for other pharma brands under contract (CDMO), plus small API, trade generics and branded export businesses',
+      so: 'Customers own the brands; Akums develops and manufactures the tablets, syrups and other formulations. CDMO revenue was ₹1,115 Cr in Q2 FY27, up 38.6%.',
+      find: 'Q2 FY27 investor presentation' },
+    { src: 'Margins', q: 'Where did the profit jump come from?',
+      viz: { type: 'bars', b: [['9%', 'Q2 FY26', 33], ['13%', 'Q3 FY26', 48], ['13%', 'Q4 FY26', 48], ['15%', 'Q1 FY27', 55], ['15%', 'Q2 FY27', 55, 1]] },
+      f: 'EBITDA margin = EBITDA ÷ Revenue = ₹195 ÷ ₹1,342 = 14.5% (Q2 FY27)',
+      so: 'Higher CDMO volumes and smaller losses elsewhere. CDMO margin rose to 15.1% from 10.5%. The API unit still lost ₹5.7 Cr at EBITDA level.',
+      find: 'Quarterly results · segment data' },
+    { src: 'The equity', q: 'Why is ROE so low?', big: '₹3,503 Cr', bigNote: 'shareholders\' equity, Sep 2026',
+      f: 'ROE = TTM profit ÷ Equity = ₹365 ÷ ₹3,503 = 10.4%',
+      so: 'The equity base is large for the profit it earns, after the 2024 IPO and years of reinvestment. Borrowings are only ₹117 Cr, so ROE has to rise through more profit, not leverage.',
+      find: 'Balance sheet · Equity and reserves' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '₹1,181 Cr', bigNote: 'cash from operations, FY26',
+      f: 'Cash from operations − Investing outflow = ₹1,181 − ₹930 = ₹251 Cr (FY26)',
+      so: 'Operating cash was more than twice EBITDA in FY26, likely from working-capital release. Most of it was invested again. Debtor days are 67.',
+      find: 'Cash flow statement · notes to accounts' },
+    { src: 'Price', q: 'What is the market paying?', big: '40.6×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹938 ÷ ₹23.11 (₹4.21 + ₹5.38 + ₹6.35 + ₹7.17)',
+      so: 'The market is paying for the new margin level to hold and grow. On FY26 profit (₹256 Cr), the P/E would be 58×.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Revenue growth', '+31.9%', 'Q2 FY27 ÷ Q2 FY26 − 1 = ₹1,342 ÷ ₹1,018 − 1', 'FY26 full year: +5.9%.', 'good'],
+      ['CDMO growth', '+38.6%', 'Q2 FY27 CDMO revenue ₹1,115 Cr vs ₹804 Cr', '', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE (TTM)', '10.4%', 'TTM profit ÷ Equity = ₹365 ÷ ₹3,503', 'Low but rising.', 'watch'],
+      ['Debtor days', '67', 'Receivables ÷ Sales × 365', 'Mar 2026.', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Cash after investing', '₹251 Cr', 'Cash from operations − Investing outflow (FY26)', '', 'good'],
+      ['Borrowings', '₹117 Cr', 'Debt (Sep 2026)', 'Almost debt-free.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '40.6×', 'Price ÷ TTM EPS = ₹938 ÷ ₹23.11', '', 'watch'],
+      ['Price to book', '4.2×', 'Price ÷ Book value per share = ₹938 ÷ ₹223', '', 'watch'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '75.3%', 'Promoter shares ÷ Total shares', 'Unchanged for 4 quarters.', 'good'],
+      ['FII holding', '4.5%', 'Sep 2026', 'Up from 1.1% in Dec 2025.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹365 Cr', r: '12%', g: '+9.3%', f: 'Market cap = Earnings × (1 + g) ÷ (r − g)  →  ₹14,756 = ₹365 × (1 + g) ÷ (12% − g)',
+    so: 'The price assumes earnings grow about 9% a year, forever. Reasonable if the new margin holds and CDMO keeps growing.',
+    note: 'Simple model: TTM net profit used as owner earnings, 12% required return.' },
+  solved: 'India\'s largest contract medicine maker is in a sharp recovery: margins up from 9% to 15%, profit nearly tripled in a year, almost no debt. But the profit is still small for its big equity base, so ROE is only about 10%. Health is mixed, improving.',
+  watch: ['EBITDA margin holding near 15%', 'API unit reaching break-even (target: 3–4 quarters)', 'ROE rising above 12%'],
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; segment revenue and margins from Q2 FY27 results, investor presentation and earnings call (Nov 2026).'
+}, {
+  id: 'pngadgil', health: 'mixed', no: 25, name: 'P N Gadgil Jewellers', sym: 'PNGJL', sector: 'Jewellery retail',
+  price: '₹570', mcap: '₹8,394 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Profit up <span class="cg">53%</span> and a P/E of only <span class="cg">16</span>.', 'But it burned ₹717 Cr of operating cash last year. Cheap or a trap?'],
+  teaser: 'Profit up 53% and a P/E of only 16, but it burned ₹717 Cr of operating cash last year. Cheap or a trap?',
+  stats: [['16.2×', 'P/E', ''], ['25.5%', 'same-store sales growth, Q2', ''], ['−₹717 Cr', 'FY26 cash from operations', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '80', bigNote: 'stores, Sep 2026',
+      f: 'Business = Sells gold, silver and diamond jewellery through its own and franchise stores, mainly in Maharashtra',
+      so: 'One of India\'s oldest jewellery brands, started in 1832 in Pune. 79 stores in India and 1 in the USA; it plans about 103 by March 2027, mostly franchise-led.',
+      find: 'Annual report FY26 · Q2 FY27 update' },
+    { src: 'Growth', q: 'Is the growth real?', big: '25.5%', bigNote: 'same-store sales growth, Q2 FY27',
+      f: 'Revenue growth, Q2 FY27 = ₹2,666 ÷ ₹2,178 − 1 = +22.4%',
+      so: 'Yes. Old stores sold 25.5% more than a year ago, and retail revenue rose 31%. Part of it is the higher gold price, not only more jewellery sold.',
+      find: 'Q2 FY27 business update' },
+    { src: 'Inventory', q: 'Where is the cash going?',
+      viz: { type: 'bars', b: [['62', 'FY24', 24], ['106', 'FY25', 41], ['141', 'FY26', 55, 1]] },
+      f: 'Inventory days = Inventory ÷ Sales × 365',
+      so: 'Into gold stock for new stores. Inventory days more than doubled in two years, so operating cash was −₹675 Cr in FY25 and −₹717 Cr in FY26.',
+      find: 'Balance sheet · Cash flow statement' },
+    { src: 'Funding', q: 'How is the gap paid for?', big: '₹2,140 Cr', bigNote: 'borrowings, Sep 2026',
+      f: 'Debt to equity = Borrowings ÷ Equity = ₹2,140 ÷ ₹2,865 = 0.75×',
+      so: 'Debt plus new shares. Borrowings rose from ₹1,737 Cr in March. A ₹700 Cr QIP cut promoter holding to 76.6% from 83.1%.',
+      find: 'Balance sheet · Shareholding pattern · QIP filing' },
+    { src: 'Price', q: 'What is the market paying?', big: '16.2×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹570 ÷ ₹35.23 (₹12.59 + ₹6.65 + ₹7.76 + ₹8.23)',
+      so: 'Low for 50%+ profit growth. The discount is the cash: the market wants to see profit that does not need more debt and shares.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+38.0%', 'FY26 ÷ FY25 − 1 = ₹10,472 ÷ ₹7,586 − 1', 'FY27 target: ₹13,500 Cr.', 'good'],
+      ['Profit growth', '+88%', 'FY26 ÷ FY25 − 1 = ₹410 ÷ ₹218 − 1', 'Q2 FY27: +53%.', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE (new equity)', '17%', 'TTM profit ÷ Equity = ₹487 ÷ ₹2,865 (Sep 2026)', 'Reported ROE 23.5% is on the old, smaller equity.', 'good'],
+      ['Inventory days', '141', 'Inventory ÷ Sales × 365 (FY26)', 'Up from 62 in FY24.', 'weak'] ] },
+    { g: 'Cash', t: [
+      ['Cash from operations', '−₹717 Cr', 'FY26', 'FY25: −₹675 Cr.', 'weak'],
+      ['Debt to equity', '0.75×', 'Borrowings ÷ Equity = ₹2,140 ÷ ₹2,865', 'Sep 2026.', 'watch'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '16.2×', 'Price ÷ TTM EPS = ₹570 ÷ ₹35.23', '', 'good'],
+      ['Price to book', '2.9×', 'Price ÷ Book value per share = ₹570 ÷ ₹195', '', 'good'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '76.6%', 'Promoter shares ÷ Total shares (Sep 2026)', 'Was 83.1% before the QIP.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹487 Cr', r: '12%', g: '+5.9%', f: 'Market cap = Earnings × (1 + g) ÷ (r − g)  →  ₹8,394 = ₹487 × (1 + g) ÷ (12% − g)',
+    so: 'The price assumes earnings grow only about 6% a year, forever — far below today\'s growth. The doubt is about cash, not profit.',
+    note: 'Simple model: TTM net profit used as owner earnings (FCF is negative), 12% required return.' },
+  solved: 'A 194-year-old brand growing fast, with strong same-store sales and a low P/E. But each new store needs a lot of gold stock, so the business has burned cash two years in a row and leans on debt and new shares. Health is mixed until franchise growth eases the cash drain.',
+  watch: ['Inventory days falling from 141', 'Cash from operations turning positive', 'Store count vs the ~103 target'],
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; store count, SSSG, QIP and targets from the Q2 FY27 business update, results and earnings call (Oct 2026); history from annual report FY26.'
+}, {
+  id: 'shivalik', health: 'mixed', no: 26, name: 'Shivalik Bimetal Controls', sym: 'SBCL', sector: 'Precision electrical components',
+  price: '₹1,260', mcap: '₹7,258 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Sold <span class="cg">16%</span> less shunt metal, earned <span class="cg">22%</span> more from it.', 'And the stock costs 62× profit. What is the market paying for?'],
+  teaser: 'Sold 16% less shunt metal, earned 22% more from it, and the stock costs 62× profit. What is the market paying for?',
+  stats: [['+44%', 'Q2 FY27 sales vs last year', ''], ['25%', 'operating margin', ''], ['62.5×', 'P/E', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually make?', wide: true, big: '~50%', bigNote: 'of product revenue from shunt resistors',
+      f: 'Business = Precision thermostatic bimetals, low-ohmic shunt resistors, silver contacts and bus-bar connectors',
+      so: 'A shunt resistor measures current — in EV battery packs, smart meters and industrial systems. The company calls itself India\'s only fully integrated maker of these parts. Customers stay 20+ years.',
+      find: 'Investor presentation (May 2026)' },
+    { src: 'Pricing', q: 'How did less metal make more money?', big: '+46%', bigNote: 'average shunt price, Q2 FY27',
+      f: 'Shunt revenue = Volume × Price → ₹72.2 Cr = 241,453 kg (−16%) × realisation (+46%)',
+      so: 'A shift to higher-value parts. It sells more finished components and fewer raw strips, so each kilogram earns more.',
+      find: 'Q2 FY27 investor presentation' },
+    { src: 'Margins', q: 'Is profit keeping up?',
+      viz: { type: 'bars', b: [['23%', 'Q2 FY26', 51], ['24%', 'Q3 FY26', 53], ['22%', 'Q4 FY26', 48], ['24%', 'Q1 FY27', 53], ['25%', 'Q2 FY27', 55, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales (consolidated)',
+      so: 'Yes. Standalone EBITDA margin reached 29.9% in Q2 FY27, up 6 points in a year.',
+      find: 'Quarterly results' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '57%', bigNote: 'cash from operations ÷ profit, FY26',
+      f: 'Cash from operations ÷ Net profit = ₹55 ÷ ₹96 (FY26)',
+      so: 'Only partly. Specialty metals sit in stock for a long time (179 inventory days) and customers take 99 days to pay. After capex, FY26 free cash was about −₹13 Cr.',
+      find: 'Cash flow statement · Inventory and debtor days' },
+    { src: 'Price', q: 'What is the market paying?', big: '62.5×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹1,260 ÷ ₹20.15 (₹3.85 + ₹4.52 + ₹5.75 + ₹6.03)',
+      so: 'A premium for the EV and smart-meter story. A 2:1 bonus (record date 24 Dec 2026) will cut the share price and EPS by two-thirds; the P/E stays the same.',
+      find: 'P&L · EPS · EGM outcome (16 Dec 2026)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth (Q2)', '+44%', 'Q2 FY27 ÷ Q2 FY26 − 1 = ₹197.8 ÷ ₹137 − 1', 'Guidance: 20–30% a year.', 'good'],
+      ['Sales growth (FY26)', '+12.4%', 'FY26 ÷ FY25 − 1 = ₹571 ÷ ₹508 − 1', '', 'watch'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '21.8%', 'Net profit ÷ Equity', '', 'good'],
+      ['Inventory days', '179', 'Inventory ÷ Sales × 365 (FY26)', 'Debtor days: 99.', 'weak'] ] },
+    { g: 'Cash', t: [
+      ['Cash from operations', '₹55 Cr', 'FY26', 'FY25: ₹94 Cr.', 'watch'],
+      ['Debt to equity', '0.15×', 'Borrowings ÷ Equity = ₹78 ÷ ₹537', 'Low.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '62.5×', 'Price ÷ TTM EPS = ₹1,260 ÷ ₹20.15', '', 'weak'],
+      ['Price to book', '13.5×', 'Price ÷ Book value per share = ₹1,260 ÷ ₹93.1', '', 'weak'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '33.6%', 'Promoter shares ÷ Total shares', 'Low for a small company.', 'watch'],
+      ['DII holding', '10.9%', 'Sep 2026', 'Down from 19.7% in Dec 2025.', 'watch'] ] }
+  ],
+  rdcf: { fcf: '₹116 Cr', r: '12%', g: '+10.2%', f: 'Market cap = Earnings × (1 + g) ÷ (r − g)  →  ₹7,258 = ₹116 × (1 + g) ÷ (12% − g)',
+    so: 'The price assumes earnings grow about 10% a year, forever — close to the 12% required return. Little room for a slowdown.',
+    note: 'Simple model: TTM net profit used as owner earnings (FCF is negative), 12% required return. Very sensitive.' },
+  solved: 'A high-quality niche maker: rising margins, 22% ROE, little debt and a clear EV and smart-meter tailwind. But cash lags profit because stock and receivables are heavy, and the price already assumes years of strong growth. Health is mixed: a good business at a stretched price.',
+  watch: ['Cash from operations vs profit', 'Inventory days falling from 179', 'EV and smart-meter revenue vs 20–30% growth guidance'],
+  sources: 'Consolidated figures, price and holdings as of 18 Dec 2026; product mix, realisation and margins from Q2 FY27 results and investor presentation (Nov 2026); bonus terms from EGM outcome (16 Dec 2026).'
 }];
 window.CASEFILES = CASES;
 
