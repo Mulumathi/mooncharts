@@ -944,6 +944,213 @@ const CASES = [{
   solved: 'A company in transition: new owner, a big merger coming, and margins squeezed in Q2. Sales are growing, but profit and cash are thin today, and the price is a bet on what the merged business becomes. Health is mixed.',
   watch: ['Margin recovery by Q4 FY27', 'Deal completion and funding of ₹525 Cr', 'Combined results after the merger'],
   sources: 'Figures, price and holdings from Screener.in (18 Dec 2026); ownership, deal terms and margin outlook from Mahindra and company press releases (Jul–Oct 2026); Q2 FY27 results.'
+}, {
+  id: 'saksoft', health: 'mixed', no: 19, name: 'Saksoft', sym: 'SAKSOFT', sector: 'IT services (digital transformation)',
+  price: '₹147', mcap: '₹1,949 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Profit grew <span class="cg">25%</span> a year for five years.', 'Now sales have not grown for <span class="cg">five</span> quarters. Is the growth story over?'],
+  teaser: 'Profit grew 25% a year for five years. Now sales have not grown for five quarters. Is the growth story over?',
+  stats: [['15.4×', 'P/E', ''], ['−3.8%', 'Q2 FY27 sales vs last year', 'neg'], ['−32%', 'from 52-week high', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '51%', bigNote: 'of revenue from the USA',
+      f: 'Business = Digital transformation, cloud and data work for mid-sized companies, mostly in the USA (51%) and Europe (28%)',
+      so: 'H1 FY27 revenue mix: emerging verticals 45%, banking and financial services 30%, logistics 16%, digital commerce 9%. A Chennai company, founded in 1999.',
+      find: 'Q2 FY27 investor presentation · earnings call' },
+    { src: 'Growth', q: 'Where did the growth go?',
+      viz: { type: 'bars', b: [['₹258', 'Q2 FY26', 55], ['₹251', 'Q3 FY26', 53], ['₹249', 'Q4 FY26', 53], ['₹249', 'Q1 FY27', 53], ['₹249', 'Q2 FY27', 53, 1]] },
+      f: 'Quarterly sales (₹ Cr): flat at about ₹249 Cr for four quarters in a row',
+      so: 'Clients cut team sizes, and the company is offering free AI proof-of-concept work, which it says will reduce revenue in the near term. Management expects H2 FY27 to be better than H1.',
+      find: 'Quarterly results · Q2 FY27 earnings call' },
+    { src: 'Margins', q: 'Is profit holding up?', big: '17.6%', bigNote: 'EBITDA margin, Q2 FY27',
+      f: 'EBITDA margin = EBITDA ÷ Revenue = ₹43.8 ÷ ₹248.6',
+      so: 'Slipping. EBITDA fell 13.6% from a year earlier while sales fell 3.8%. In FY26 the margin was about 19%.',
+      find: 'Q2 FY27 results · P&L' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '129%', bigNote: 'cash from operations ÷ profit, FY26',
+      f: 'Cash from operations ÷ Net profit = ₹171 ÷ ₹133 (FY26)',
+      so: 'Yes. More cash came in than reported profit. Most of it went into investing (₹172 Cr), and borrowings fell to ₹44 Cr from ₹75 Cr.',
+      find: 'Cash flow statement · Borrowings' },
+    { src: 'Price', q: 'What is the market paying?', big: '15.4×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹147 ÷ ₹9.53 (₹2.19 + ₹2.71 + ₹2.21 + ₹2.42)',
+      so: 'A low price for a business with about 20% ROE. The market is pricing the slowdown, not the five-year record.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+14.0%', 'FY26 ÷ FY25 − 1 = ₹1,007 ÷ ₹883 − 1', 'TTM: +2%.', 'watch'],
+      ['Profit growth', '+22.0%', 'FY26 ÷ FY25 − 1 = ₹133 ÷ ₹109 − 1', 'TTM: +4%.', 'watch'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '19.6%', 'Net profit ÷ Equity', '', 'good'],
+      ['Debtor days', '70', 'Receivables ÷ Sales × 365', 'Down from 80 in FY25.', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Cash from operations', '₹171 Cr', 'FY26', 'Up from ₹111 Cr in FY25.', 'good'],
+      ['Borrowings', '₹44 Cr', 'Debt (Mar 2026)', 'Almost debt-free.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '15.4×', 'Price ÷ TTM EPS = ₹147 ÷ ₹9.53', '', 'good'],
+      ['Price to book', '2.3×', 'Price ÷ Book value per share = ₹147 ÷ ₹64.0', '', 'good'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '66.7%', 'Promoter shares ÷ Total shares', 'Steady over the last 4 quarters.', 'good'],
+      ['FII holding', '1.46%', 'Sep 2026', 'Down from 2.23% in Dec 2025.', 'watch'] ] }
+  ],
+  rdcf: { fcf: '₹126 Cr', r: '12%', g: '+5.2%', f: 'Market cap = Earnings × (1 + g) ÷ (r − g)  →  ₹1,949 = ₹126 × (1 + g) ÷ (12% − g)',
+    so: 'The price assumes earnings grow only about 5% a year, forever. That is below the company\'s own history, but close to what the last four quarters show.',
+    note: 'Simple model: TTM net profit used as owner earnings (investing cash flow mixes capex and other items), 12% required return.' },
+  solved: 'A clean business: almost no debt, strong cash, 20% returns and a low price. The problem is growth. Sales stopped rising five quarters ago and margins are slipping while it moves to an AI-first model. Health is mixed until revenue grows again.',
+  watch: ['Quarterly sales back above ₹258 Cr', 'EBITDA margin back toward 19%', 'Deal wins from the AI-first offer'],
+  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); revenue mix, margins and outlook from the Q2 FY27 results and earnings call (Nov 2026).'
+}, {
+  id: 'godfrey', health: 'mixed', no: 20, name: 'Godfrey Phillips India', sym: 'GODFRYPHLP', sector: 'Cigarettes & tobacco',
+  price: '₹1,656', mcap: '₹25,831 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Reported revenue <span class="cg">more than doubled</span>.', 'Yet profit fell about <span class="cg">40%</span>. Where did the money go?'],
+  teaser: 'Reported revenue more than doubled, yet profit fell about 40%. Where did the money go?',
+  stats: [['−41%', 'H1 FY27 profit vs last year', 'neg'], ['3.0%', 'dividend yield', ''], ['−43%', 'from 52-week high', 'neg']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '1,902 mn', bigNote: 'cigarettes a month, Q2 FY27',
+      f: 'Business = Makes and sells cigarettes (Four Square, Red & White, Cavanders, Marlboro), plus chewing products, tea and retail',
+      so: 'The flagship company of Modi Enterprises. Cigarettes are the business; the rest is small.',
+      find: 'Annual report FY26 · Q2 FY27 investor presentation' },
+    { src: 'The tax', q: 'Where did the money go?', viz: { type: 'split', a: 68, la: 'Excise duty ₹2,856 Cr', lb: 'Left for the company ₹1,346 Cr' },
+      f: 'Excise duty, Q2 FY27 = ₹2,856 Cr vs ₹343 Cr a year earlier (standalone)',
+      so: 'A new excise law took effect on 1 February 2026. Most of the "revenue growth" is tax collected for the government. Net of excise, Q1 FY27 revenue fell about 19%.',
+      find: 'Q2 FY27 results · Central Excise (Amendment) Act' },
+    { src: 'Margins', q: 'What did the tax do to margins?',
+      viz: { type: 'bars', b: [['24%', 'Q2 FY26', 42], ['21%', 'Q3 FY26', 37], ['31%', 'Q4 FY26', 55], ['15%', 'Q1 FY27', 27], ['16%', 'Q2 FY27', 28, 1]] },
+      f: 'Operating margin = Operating profit ÷ Sales (after excise)',
+      so: 'Margins roughly halved. The company raised prices, but not enough to pass on the whole tax. Volumes dipped and are now recovering slowly.',
+      find: 'Quarterly results · P&L' },
+    { src: 'Cash flow', q: 'Is the profit real cash?', big: '34%', bigNote: 'cash from operations ÷ profit, FY26',
+      f: 'Cash from operations ÷ Net profit = ₹518 ÷ ₹1,526 (FY26)',
+      so: 'Only partly. FY25 was weaker still (₹107 Cr on ₹1,072 Cr profit). Debtor days rose to 52 from 34. Cash is tied up in working capital.',
+      find: 'Cash flow statement · Debtors' },
+    { src: 'Price', q: 'What is the market paying?', big: '21× or 33×', bigNote: 'P/E, two ways',
+      f: 'TTM: ₹1,656 ÷ ₹80.34 EPS = 21×  ·  After the tax: ₹25,831 ÷ (₹388 H1 FY27 profit × 2) = 33×',
+      so: 'The trailing P/E still includes two quarters from before the new tax. On today\'s run-rate profit, the stock is not cheap.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth (FY26)', '+13.9%', 'FY26 ÷ FY25 − 1 = ₹6,391 ÷ ₹5,611 − 1', 'Before the new tax.', 'good'],
+      ['Profit growth (TTM)', '−2%', 'Last 4 quarters vs the 4 before', 'H1 FY27: −41%.', 'weak'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '24.5%', 'Net profit ÷ Equity', 'Will fall as lower profit flows through.', 'good'],
+      ['Debtor days', '52', 'Receivables ÷ Sales × 365', 'Up from 34 in FY25.', 'watch'] ] },
+    { g: 'Cash', t: [
+      ['Investments', '₹3,746 Cr', 'Treasury and other investments (Sep 2026)', 'A large cushion.', 'good'],
+      ['Borrowings', '₹222 Cr', 'Debt (Sep 2026)', 'Small against investments.', 'good'] ] },
+    { g: 'Valuation', t: [
+      ['P/E (run-rate)', '33×', 'Market cap ÷ (H1 FY27 profit × 2) = ₹25,831 ÷ ₹776', '', 'watch'],
+      ['Price to book', '4.2×', 'Price ÷ Book value per share = ₹1,656 ÷ ₹391', '', 'watch'],
+      ['Dividend yield', '3.0%', 'Dividend per share ÷ Price', 'Payout 51% in FY26.', 'good'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '72.6%', 'Promoter shares ÷ Total shares', 'Unchanged for 4 quarters.', 'good'] ] }
+  ],
+  rdcf: { fcf: '₹776 Cr', r: '12%', g: '+8.7%', f: 'Market cap = Earnings × (1 + g) ÷ (r − g)  →  ₹25,831 = ₹776 × (1 + g) ÷ (12% − g)',
+    so: 'On profit after the new tax, the price assumes about 9% growth a year, forever. That needs both volume recovery and more price hikes.',
+    note: 'Simple model: H1 FY27 profit × 2 used as owner earnings (cash conversion is weak), 12% required return.' },
+  solved: 'A strong brand owner with a big investment cushion and a 3% yield, hit by a one-time tax reset. Profit has stepped down to a new, lower level, and only part of the profit turns into cash. Health is mixed: the balance sheet is strong, the earnings base is smaller.',
+  watch: ['Monthly cigarette volumes vs the 2,190 mn peak', 'Further price hikes to pass on the tax', 'Cash from operations vs profit'],
+  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); excise duty, volumes and margins from the Q1 and Q2 FY27 results and investor presentation (Jul and Nov 2026).'
+}, {
+  id: 'sambhv', health: 'mixed', no: 21, name: 'Sambhv Steel Tubes', sym: 'SAMBHV', sector: 'Steel pipes & tubes',
+  price: '₹184', mcap: '₹5,419 Cr', date: '18 Dec 2026 close',
+  puzzle: ['Profit up <span class="cg">99%</span> in a year.', 'Yet free cash flow is <span class="cg">negative</span>. Where is the cash going?'],
+  teaser: 'Profit up 99% in a year, yet free cash flow is negative. Where is the cash going?',
+  stats: [['+99%', 'Q2 FY27 profit vs last year', ''], ['12.5%', 'EBITDA margin', ''], ['+128%', 'from 52-week low', '']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually make?', wide: true, big: '1,22,662 t', bigNote: 'sold in Q2 FY27',
+      f: 'Business = ERW steel pipes and hollow-section tubes, GI and GP pipes, and stainless-steel coils, made from its own sponge iron, slabs and HR coil',
+      so: 'Based in Raipur, Chhattisgarh. Making its own raw steel and narrow-width HR coil in one place keeps costs low.',
+      find: 'Annual report · investor presentation' },
+    { src: 'Growth', q: 'Where is the growth coming from?',
+      viz: { type: 'bars', b: [['₹580', 'Q2 FY26', 38], ['₹589', 'Q3 FY26', 39], ['₹685', 'Q4 FY26', 45], ['₹732', 'Q1 FY27', 48], ['₹836', 'Q2 FY27', 55, 1]] },
+      f: 'Sales growth, Q2 FY27 = ₹836 ÷ ₹580 − 1 = +44%',
+      so: 'Volume, not price. Tonnes sold rose 24% (98,768 → 1,22,662), and value-added products rose 27%.',
+      find: 'Quarterly results · sales volume update' },
+    { src: 'Margins', q: 'How much does it make per tonne?', big: '₹8,200', bigNote: 'EBITDA per tonne, Q2 FY27',
+      f: 'EBITDA per tonne = company\'s blended figure across its product lines (Q2 FY27 EBITDA ₹104.6 Cr on 1,22,662 t sold)',
+      so: 'Down from about ₹8,800 in Q1 FY27 (monsoon yield effects and Chinese stainless imports). EBITDA margin is still 12.5%.',
+      find: 'Q2 FY27 earnings call' },
+    { src: 'Cash flow', q: 'Where is the cash going?', big: '−₹184 Cr', bigNote: 'FY26 cash after investing',
+      f: 'Cash from operations − Investing outflow = ₹212 − ₹396 (FY26)',
+      so: 'Into new plants. Operating cash was strong (149% of profit), but capex took more. Borrowings rose to ₹558 Cr in Sep 2026 from ₹373 Cr in March, with ₹447 Cr of plant still under construction.',
+      find: 'Cash flow statement · Borrowings · CWIP' },
+    { src: 'Price', q: 'What is the market paying?', big: '27.8×', bigNote: 'P/E',
+      f: 'P/E = Price ÷ TTM EPS = ₹184 ÷ ₹6.63 (₹0.83 + ₹1.81 + ₹1.92 + ₹2.07)',
+      so: 'A growth multiple for a steel business. The price assumes the new capacity fills up at today\'s margins.',
+      find: 'P&L · EPS (last 4 quarters)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+59.7%', 'FY26 ÷ FY25 − 1 = ₹2,413 ÷ ₹1,511 − 1', 'Q2 FY27: +44%.', 'good'],
+      ['Stainless coil capacity', '476,000 t', '116,000 t today + 360,000 t new plant', 'Targeted for Q4 FY27.', 'watch'] ] },
+    { g: 'Quality', t: [
+      ['ROE', '18.7%', 'Net profit ÷ Equity', '', 'good'],
+      ['Debtor days', '34', 'Receivables ÷ Sales × 365', 'Down from 36.', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Cash from operations', '₹212 Cr', 'FY26', '149% of net profit.', 'good'],
+      ['Debt to equity', '0.48×', 'Borrowings ÷ Equity = ₹558 ÷ ₹1,170', 'Rising with capex.', 'watch'] ] },
+    { g: 'Valuation', t: [
+      ['P/E', '27.8×', 'Price ÷ TTM EPS = ₹184 ÷ ₹6.63', '', 'watch'],
+      ['Price to book', '4.6×', 'Price ÷ Book value per share = ₹184 ÷ ₹39.7', '', 'watch'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '56.1%', 'Promoter shares ÷ Total shares', 'Steady over 4 quarters.', 'good'],
+      ['Warrants', '86.95 lakh', 'Convertible warrants at ₹115 (≈ ₹100 Cr)', 'Adds shares when converted.', 'watch'] ] }
+  ],
+  rdcf: { fcf: '₹195 Cr', r: '12%', g: '+8.1%', f: 'Market cap = Earnings × (1 + g) ÷ (r − g)  →  ₹5,419 = ₹195 × (1 + g) ÷ (12% − g)',
+    so: 'The price assumes earnings grow about 8% a year, forever. That is modest next to current growth, but steel margins swing with the cycle.',
+    note: 'Simple model: TTM net profit used as owner earnings (FCF is negative during capex), 12% required return.' },
+  solved: 'A fast-growing, low-cost pipe maker: volumes up a quarter, profit doubling, healthy operating cash. But every rupee of cash and more is going into new plants, so debt is rising and free cash is negative. Health is mixed until the new capacity starts paying back.',
+  watch: ['Kesda plant commissioning in Q4 FY27', 'EBITDA per tonne vs the ₹7,500–8,500 guidance', 'Borrowings vs ₹558 Cr'],
+  sources: 'Consolidated figures, price and holdings from Screener.in (18 Dec 2026); volumes, EBITDA per tonne and capacity plans from company volume updates, Q2 FY27 results and earnings call (Oct–Nov 2026); warrant issue from exchange filing.'
+}, {
+  id: 'rentomojo', health: 'mixed', no: 22, name: 'Rentomojo', sym: 'RENTOMOJO', sector: 'Furniture & appliance rental',
+  price: '₹615', mcap: '₹6,404 Cr', date: '18 Dec 2026 close',
+  puzzle: ['FY26 profit: <span class="cg">₹104 Cr</span>.', 'But about <span class="cg">₹37 Cr</span> of it was a tax credit. What does the business really earn?'],
+  teaser: 'FY26 profit was ₹104 Cr, but about ₹37 Cr of it was a tax credit. What does the business really earn?',
+  stats: [['+46%', 'FY26 sales growth', ''], ['~122×', 'P/E on H1 FY27 run-rate', 'neg'], ['+52%', 'above IPO price', '']],
+  clues: [
+    { src: 'What it does', q: 'What does it actually do?', wide: true, big: '2,53,825', bigNote: 'live subscribers, Mar 2026',
+      f: 'Business = Rents furniture and appliances (beds, sofas, fridges, washing machines) on monthly plans, then collects, refurbishes and rents them again',
+      so: '29 cities, 20 warehouses, 82 stores and 8.51 lakh items on rent. Top 10 cities bring 89.5% of revenue. Listed on 17 Sep 2026 at an IPO price of ₹404.',
+      find: 'Red herring prospectus · annual report FY26' },
+    { src: 'The tax', q: 'How much of the profit is real?', viz: { type: 'split', a: 65, la: 'Pre-tax profit ₹67.5 Cr', lb: 'Tax credit ₹36.5 Cr' },
+      f: 'Pre-tax profit = Net profit ÷ (1 + 54%) = ₹104 ÷ 1.54  (tax rate −54% in FY26)',
+      so: 'Past losses created a deferred-tax credit. It boosts reported profit for now but will not repeat. Once normal tax applies, profit will look smaller.',
+      find: 'P&L · Tax line · RHP restated accounts' },
+    { src: 'Margins', q: 'Why is the EBITDA margin so high?', big: '42%', bigNote: 'EBITDA margin, FY26',
+      f: 'EBITDA − Depreciation = ₹163 − ₹70 = ₹93 Cr (FY26)',
+      so: 'Rental is like a small leasing company. Every sofa and fridge is an asset that wears out, so depreciation eats 43% of EBITDA. The EBIT margin is about 24%, not 42%.',
+      find: 'P&L · Depreciation' },
+    { src: 'Cash flow', q: 'Is there cash left over?', big: '₹15 Cr', bigNote: 'FY26 cash after investing',
+      f: 'Cash from operations − Investing outflow = ₹173 − ₹158 (FY26)',
+      so: 'Barely. Almost all operating cash goes back into buying new rental products. Borrowings rose to ₹302 Cr in Sep 2026 from ₹234 Cr in March.',
+      find: 'Cash flow statement · Borrowings' },
+    { src: 'Price', q: 'What is the market paying?', big: '~122×', bigNote: 'P/E on run-rate',
+      f: 'Price ÷ (H1 FY27 EPS × 2) = ₹615 ÷ ((₹0.78 + ₹1.75) × 2)',
+      so: 'Screener shows 82× because its trailing figure includes tax-boosted quarters. On the latest two quarters, the price is far higher. The market is paying for growth well into the future.',
+      find: 'P&L · EPS (Q1 and Q2 FY27)' }
+  ],
+  kit: [
+    { g: 'Growth', t: [
+      ['Sales growth', '+45.5%', 'FY26 ÷ FY25 − 1 = ₹387 ÷ ₹266 − 1', 'Q2 FY27: about +53%.', 'good'],
+      ['Occupancy', '83.3%', 'Items on rent ÷ Items owned (FY26)', '82.8% in FY25.', 'good'] ] },
+    { g: 'Quality', t: [
+      ['ROE (new equity)', '~11%', 'H1 FY27 profit × 2 ÷ Equity = ₹52 ÷ ₹466', 'Screener shows 45%, from pre-IPO small equity and the tax credit.', 'watch'],
+      ['Repeat orders', '50.4%', 'Orders from repeat subscribers (FY26)', 'Up from 46.6%.', 'good'] ] },
+    { g: 'Cash', t: [
+      ['Cash after investing', '₹15 Cr', 'Cash from operations − Investing outflow (FY26)', '', 'watch'],
+      ['Debt to equity', '0.65×', 'Borrowings ÷ Equity = ₹302 ÷ ₹466', 'Rising.', 'watch'] ] },
+    { g: 'Valuation', t: [
+      ['P/E (run-rate)', '~122×', 'Price ÷ (H1 FY27 EPS × 2)', '', 'weak'],
+      ['Price to book', '13.7×', 'Price ÷ Book value per share = ₹615 ÷ ₹44.8', '', 'weak'] ] },
+    { g: 'Ownership', t: [
+      ['Promoter holding', '19.8%', 'Promoter shares ÷ Total shares', 'Low. DIIs hold 37.9%.', 'watch'],
+      ['Pre-IPO lock-in', '6 months', 'SEBI rule for pre-IPO shareholders, from allotment (15 Sep 2026)', 'Ends around mid-March 2027 (verify).', 'watch'] ] }
+  ],
+  rdcf: { fcf: '₹15 Cr', r: '12%', g: '+11.7%', f: 'Market cap = FCF × (1 + g) ÷ (r − g)  →  ₹6,404 = ₹15 × (1 + g) ÷ (12% − g)',
+    so: 'With so little free cash today, the price only works if growth stays close to the 12% required return, forever. The market is betting on decades of growth.',
+    note: 'Simple model: FY26 cash after investing, 12% required return. With very small FCF the result is extremely sensitive.' },
+  solved: 'The market leader in home rental, growing sales over 40% a year with good occupancy. But reported profit was lifted by a one-time tax credit, depreciation takes a big bite, and almost no cash is left after buying new stock. Health is mixed: a real growth business at a very high price.',
+  watch: ['Profit once normal tax applies', 'Occupancy and repeat rate', 'Pre-IPO lock-in expiry (around Mar 2027)'],
+  sources: 'Standalone figures, price and holdings from Screener.in (18 Dec 2026); business data, occupancy and repeat rate from the RHP (Sep 2026) and annual report FY26; IPO terms and listing from exchange filings and press reports (Sep 2026).'
 }];
 window.CASEFILES = CASES;
 
