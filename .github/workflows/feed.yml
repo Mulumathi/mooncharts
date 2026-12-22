@@ -1,27 +1,36 @@
 name: Mooncharts feed
 on:
   schedule:
-    - cron: "25 3 * * 1-5"
-    - cron: "45 6 * * 1-5"
+    # GitHub often starts scheduled jobs hours late, so many attempts are made.
+    # The first one to arrive after 07:00 IST waits for the open and runs the day.
+    - cron: "7,37 20-23 * * 0-4"
+    - cron: "7,37 0-9 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: feed
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   feed:
     runs-on: ubuntu-latest
-    timeout-minutes: 215
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - env:
+      - id: feed
+        env:
           UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
         run: |
           git config user.name "mooncharts-feed"
           git config user.email "mooncharts-feed@users.noreply.github.com"
           python feed_auto.py
+      - name: Hand over to a fresh run
+        if: steps.feed.outputs.handover == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run feed.yml --ref main

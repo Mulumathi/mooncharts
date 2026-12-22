@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 INTERVAL = 180
+MAX_RUN_MIN = 325      # hand over to a fresh run before the GitHub job limit
 STRIKES_EACH_SIDE = 25
 BASE = "https://api.upstox.com/v2"
 RAW = "https://raw.githubusercontent.com/Mulumathi/mooncharts/data/"
@@ -423,6 +424,14 @@ if __name__ == "__main__":
                 fetch_published(n)
             publish()
         sys.exit()
+    started, n = time.time(), datetime.now(IST)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and "--once" not in sys.argv:
+        if n.weekday() > 4 or not (7, 0) <= (n.hour, n.minute) <= (15, 40):
+            sys.exit(0)    # an early or late scheduled start: nothing to do
+        wait = (n.replace(hour=8, minute=55, second=0, microsecond=0) - n).total_seconds()
+        if wait > 0:
+            print(f"waiting {wait / 60:.0f} min for 08:55 IST", flush=True)
+            time.sleep(wait)
     while True:
         try:
             build()
@@ -433,4 +442,9 @@ if __name__ == "__main__":
         n = datetime.now(IST)
         if not (n.weekday() < 5 and (8, 30) <= (n.hour, n.minute) <= (15, 40)):
             break          # outside market hours: one update, then stop
+        if time.time() - started > MAX_RUN_MIN * 60:
+            if os.environ.get("GITHUB_OUTPUT"):
+                with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+                    fh.write("handover=1\n")
+            break
         time.sleep(INTERVAL)
